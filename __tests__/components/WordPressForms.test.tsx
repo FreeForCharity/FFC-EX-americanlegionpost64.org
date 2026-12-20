@@ -104,10 +104,10 @@ describe('WordPress editor for the Contact form', () => {
 
   let isolatedAct: (work: () => Promise<void>) => Promise<void>
   let isolatedCleanup: () => void
+  let Forms: typeof import('@/components/post-64/WordPressForms')
+  let testing: typeof import('@testing-library/react/pure')
 
   function load(form: string) {
-    let Forms!: typeof import('@/components/post-64/WordPressForms')
-    let testing!: typeof import('@testing-library/react/pure')
     // A fresh copy of the component (and of React with it) each time, because the
     // component keeps the WordPress files it has loaded.
     jest.isolateModules(() => {
@@ -116,8 +116,13 @@ describe('WordPress editor for the Contact form', () => {
     })
     isolatedAct = testing.act as typeof isolatedAct
     isolatedCleanup = testing.cleanup
+    return show(form)
+  }
+
+  // The next page of the same visit: the component keeps what it has loaded.
+  function show(form: string, pageId = '1') {
     document.body.innerHTML = `<div class="post-wordpress-form" data-wordpress-form="${form}"></div>`
-    testing.render(<Forms.WordPressForms pageId="1" />)
+    testing.render(<Forms.WordPressForms pageId={pageId} />)
     return Forms.FORMS_BACKEND
   }
 
@@ -185,6 +190,38 @@ describe('WordPress editor for the Contact form', () => {
   it('still asks for the Contact form if an editor file fails', async () => {
     load('987530557')
     await answerScripts('/tinymce.min.js')
+    expect(steps).toContain('form requested')
+  })
+
+  it('asks again for a WordPress file that failed when the next form page opens', async () => {
+    const front = '/wp-content/plugins/forminator/build/front/front.multi.min.js'
+    load('987542841')
+    await answerScripts(front)
+    expect(steps).toContain('/wp-includes/js/jquery/jquery.min.js')
+    expect(steps).not.toContain('form requested')
+    expect(document.querySelector('.post-form-unavailable')).not.toBeNull()
+
+    // An in-site navigation to the Memorial Wall, without reloading the page.
+    isolatedCleanup()
+    steps = []
+    show('987543095', '2')
+    await answerScripts()
+    // Only the failed file is requested again; the files that loaded are reused.
+    expect(steps).toEqual([front, 'form requested'])
+    expect(document.querySelector('.post-form-unavailable')).toBeNull()
+  })
+
+  it('shares each WordPress file between forms that load at the same time', async () => {
+    load('987542841')
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      '<div class="post-wordpress-form" data-wordpress-form="987543095"></div>'
+    )
+    testing.render(<Forms.WordPressForms pageId="2" />)
+    await answerScripts()
+    const files = steps.filter((step) => step.startsWith('/'))
+    expect(files).toContain('/wp-includes/js/jquery/jquery.min.js')
+    expect(new Set(files).size).toBe(files.length)
     expect(steps).toContain('form requested')
   })
 })

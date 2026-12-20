@@ -126,6 +126,9 @@ type Forminator = Window & { jQuery?: (form: Element) => Loader; ForminatorFront
 
 let backend: Promise<void> | undefined
 let wordpressEditor: Promise<void> | undefined
+// Each WordPress file is requested once while it loads or after it has loaded. A
+// file that fails is forgotten, so a later form can ask for it again.
+const scriptLoads = new Map<string, Promise<void>>()
 
 function addStyle(href: string) {
   if (document.querySelector('link[href="' + href + '"]')) return
@@ -136,14 +139,22 @@ function addStyle(href: string) {
 }
 
 function addScript(src: string) {
-  return new Promise<void>((resolve, reject) => {
+  const loading = scriptLoads.get(src)
+  if (loading) return loading
+  const load = new Promise<void>((resolve, reject) => {
     const script = document.createElement('script')
     script.src = src
     script.async = false
     script.onload = () => resolve()
-    script.onerror = () => reject(new Error('Could not load ' + src))
+    script.onerror = () => {
+      script.remove()
+      scriptLoads.delete(src)
+      reject(new Error('Could not load ' + src))
+    }
     document.body.append(script)
   })
+  scriptLoads.set(src, load)
+  return load
 }
 
 function loadBackend() {
@@ -157,10 +168,20 @@ function loadBackend() {
     },
   }
   styles.forEach((path) => addStyle(FORMS_BACKEND + path))
-  backend ??= scripts.reduce(
-    (previous, path) => previous.then(() => addScript(FORMS_BACKEND + path)),
-    Promise.resolve()
-  )
+  if (!backend) {
+    // Pages share one load while it runs or once it has finished. After a failure
+    // the next form page starts again, reusing the files that did load.
+    const load: Promise<void> = scripts
+      .reduce(
+        (previous, path) => previous.then(() => addScript(FORMS_BACKEND + path)),
+        Promise.resolve()
+      )
+      .catch((error: unknown) => {
+        if (backend === load) backend = undefined
+        throw error
+      })
+    backend = load
+  }
   return backend
 }
 
