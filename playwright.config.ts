@@ -84,8 +84,12 @@ export default defineConfig({
 
   // Run local dev server before starting the tests
   webServer: {
-    command: 'pnpm run preview',
-    url: 'http://localhost:3000',
+    // serve-handler treats a project directory ending in .org as a file.
+    // Serve its real index.html instead of passing a directory listing to tests.
+    command: process.env.NEXT_PUBLIC_BASE_PATH?.includes('.')
+      ? 'python3 -m http.server 3000 --bind 127.0.0.1 --directory out'
+      : 'pnpm run preview',
+    url: 'http://localhost:3000' + (process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
   },

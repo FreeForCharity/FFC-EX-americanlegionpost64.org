@@ -1,4 +1,6 @@
+import { previewImages } from '@/lib/post-64-previews'
 import type { Metadata } from 'next'
+import { assetPath } from '@/lib/assetPath'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { PageHeader } from '@/components/ui/page-shell'
@@ -26,15 +28,18 @@ export async function generateMetadata({ params }: NewsPostPageProps): Promise<M
   return {
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/news/${post.slug}` },
+    alternates: { canonical: `/news/${post.slug}/` },
+    twitter: {
+      card: 'summary_large_image',
+      images: previewImages('/' + post.slug + '/').slice(0, 1),
+    },
     openGraph: {
       title: `${post.title} — American Legion Post 64`,
       description: post.excerpt,
       type: 'article',
       publishedTime: post.date,
-      images: post.coverImage
-        ? [{ url: post.coverImage, alt: post.coverAlt ?? post.title }]
-        : undefined,
+      url: '/news/' + post.slug + '/',
+      images: previewImages('/' + post.slug + '/'),
     },
   }
 }
@@ -47,18 +52,18 @@ export default async function NewsPostPage({ params }: NewsPostPageProps) {
   }
 
   return (
-    <>
+    <main>
       <PageHeader
         eyebrow={`Posted ${formatPostDate(post.date)}`}
         title={post.title}
         intro={post.author ? `By ${post.author}` : undefined}
       />
-      <main className="bg-white py-12 md:py-16">
+      <div className="bg-white py-12 md:py-16">
         <article className="mx-auto max-w-3xl px-6">
           {post.coverImage ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
-              src={post.coverImage}
+              src={assetPath(post.coverImage)}
               alt={post.coverAlt ?? post.title}
               loading="lazy"
               className="w-full h-auto rounded-lg shadow-sm mb-8"
@@ -72,17 +77,12 @@ export default async function NewsPostPage({ params }: NewsPostPageProps) {
 
           {post.sourceUrl ? (
             <p className="text-xs text-gray-500 mt-10 border-t border-gray-200 pt-4">
-              This article is a faithful retelling of the original post on our previous WordPress
-              site.{' '}
-              <a
-                href={post.sourceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href={new URL(post.sourceUrl).pathname}
                 className="text-[#b71c1c] underline hover:no-underline"
               >
-                View the archived original
-              </a>
-              .
+                Read the original Post 64 article
+              </Link>
             </p>
           ) : null}
 
@@ -101,7 +101,7 @@ export default async function NewsPostPage({ params }: NewsPostPageProps) {
             </Link>
           </div>
         </article>
-      </main>
-    </>
+      </div>
+    </main>
   )
 }

@@ -1,3 +1,5 @@
+import { socialMetadata } from '@/lib/post-64-previews'
+import Link from 'next/link'
 import type { Metadata } from 'next'
 import { PageHeader, PageBody } from '@/components/ui/page-shell'
 import { postInfo } from '@/lib/post-info'
@@ -6,20 +8,30 @@ export const metadata: Metadata = {
   title: 'Donate & Support',
   description:
     'Support American Legion Post 64 in Ahwatukee. Mail a check, donate online, contribute items for raffles and silent auctions, or make a planned gift.',
-  alternates: { canonical: '/donate' },
+  alternates: { canonical: '/donate/' },
+  ...socialMetadata('/donate/', '/support-veterans/donate/'),
 }
 
 export default function DonatePage() {
   return (
-    <>
+    <main>
       <PageHeader
         eyebrow="Support Our Veterans"
         title="Ways to Give"
         intro="Every gift — large or small — helps Post 64 stand with the veterans, service members, and families of Ahwatukee."
       />
       <PageBody>
+        <p>
+          <Link className="underline font-bold text-[#8b1024]" href="/support-veterans/donate/">
+            Post 64 donation information
+          </Link>
+        </p>
         <section aria-labelledby="check">
-          <h2 id="check" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
+          <h2
+            id="check"
+            tabIndex={-1}
+            className="scroll-mt-28 text-2xl md:text-3xl font-bold text-[#0a2647]"
+          >
             By Check (Mail-In)
           </h2>
           <p>
@@ -32,10 +44,6 @@ export default function DonatePage() {
             <br />
             {postInfo.address.line2}
           </address>
-          <p className="text-sm text-gray-600">
-            Please include a return address so we can send you a thank-you and contribution
-            acknowledgment.
-          </p>
         </section>
 
         <section aria-labelledby="online">
@@ -59,7 +67,11 @@ export default function DonatePage() {
         </section>
 
         <section aria-labelledby="in-kind">
-          <h2 id="in-kind" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
+          <h2
+            id="in-kind"
+            tabIndex={-1}
+            className="scroll-mt-28 text-2xl md:text-3xl font-bold text-[#0a2647]"
+          >
             In-Kind Gifts
           </h2>
           <p>
@@ -67,17 +79,16 @@ export default function DonatePage() {
             direct support of veterans:
           </p>
           <ul className="list-disc pl-6 space-y-1">
-            <li>Vehicles (cars, trucks, motorcycles, boats, RVs)</li>
+            <li>Vehicles</li>
             <li>Household items, clothing, blankets, and quilts</li>
-            <li>Medical equipment in good condition</li>
+            <li>Medical equipment</li>
             <li>Items for our raffle and silent-auction events</li>
             <li>Gift cards</li>
             <li>Corporate sponsorships</li>
           </ul>
           <p>
-            To arrange a pickup or drop-off, please contact our Commander,{' '}
-            {postInfo.leadership[0]?.name} at{' '}
-            <a href={`tel:${postInfo.leadership[0]?.tel}`} className="text-[#b71c1c] font-semibold">
+            To discuss a gift, contact our Commander, {postInfo.leadership[0]?.name} at{' '}
+            <a href={`tel:+${postInfo.leadership[0].tel}`} className="text-[#b71c1c] font-semibold">
               {postInfo.leadership[0]?.phone}
             </a>
             .
@@ -94,14 +105,14 @@ export default function DonatePage() {
             you help ensure that veterans will continue to be served long into the future.
           </p>
           <p>
-            <a
-              href={postInfo.externalLinks.plannedGiving}
+            <Link
+              href="/support-veterans/planned-giving/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[#b71c1c] font-bold uppercase tracking-wide hover:underline"
             >
               Learn about planned giving →
-            </a>
+            </Link>
           </p>
         </section>
 
@@ -117,7 +128,7 @@ export default function DonatePage() {
             {postInfo.leadership.map((p) => (
               <li key={p.name}>
                 <strong>{p.title}:</strong> {p.name} —{' '}
-                <a href={`tel:${p.tel}`} className="text-[#b71c1c] font-semibold">
+                <a href={`tel:+${p.tel}`} className="text-[#b71c1c] font-semibold">
                   {p.phone}
                 </a>
               </li>
@@ -139,6 +150,6 @@ export default function DonatePage() {
           advisor regarding the deductibility of any contribution.
         </p>
       </PageBody>
-    </>
+    </main>
   )
 }

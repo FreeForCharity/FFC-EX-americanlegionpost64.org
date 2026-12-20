@@ -1,0 +1,526 @@
+/* Packaged copies of the faces the live site loads, under Divi's family names:
+   Open Sans 400/700, Rubik 500/700, Nanum Myeongjo 400/700/800, PT Sans 400,
+   Arimo 700 and the Divi ETmodules icon font. The live site has no Open Sans 500
+   or 600 face, so text set to those weights renders with 400 or 700; declaring
+   the same faces keeps that. Declared here because every page has the header. */
+@font-face {
+  font-family: 'Rubik';
+  src: url('../../fonts/rubik/rubik-latin-wght-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nanum Myeongjo';
+  src: url('../../fonts/nanum-myeongjo/nanum-myeongjo-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nanum Myeongjo';
+  src: url('../../fonts/nanum-myeongjo/nanum-myeongjo-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PT Sans';
+  src: url('../../fonts/pt-sans/pt-sans-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Arimo';
+  src: url('../../fonts/arimo/arimo-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'ETmodules';
+  src: url('../../fonts/etmodules/modules.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nanum Myeongjo';
+  src: url('../../fonts/nanum-myeongjo/nanum-myeongjo-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Rubik';
+  src: url('../../fonts/rubik/rubik-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('../../fonts/open-sans/open-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Sans';
+  src: url('../../fonts/open-sans/open-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+.header,
+.footer {
+  font:
+    18px/1.7 Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+/* Live menu: Open Sans 18px, weight 500 (rendered with the 400 face), #4c4c4c. */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-weight: 500;
+  color: #4c4c4c;
+  background: #afafaf;
+  border-bottom: 5px solid #a19ca0;
+}
+.bar {
+  max-width: 1080px;
+  width: 90%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  height: 70px;
+  padding-top: 6px;
+  gap: clamp(10px, 2vw, 30px);
+}
+.brand {
+  flex: none;
+  filter: drop-shadow(6px 6px 10px #0005);
+}
+.header button {
+  cursor: pointer;
+  min-height: 38px;
+  min-width: 26px;
+  display: grid;
+  place-items: center;
+}
+.header .mobile {
+  display: none;
+}
+.search {
+  color: #9b061a;
+  margin-left: -18px;
+}
+.menu > ul,
+.menu > ul > li {
+  display: flex;
+  align-items: center;
+}
+.menu > ul {
+  gap: clamp(6px, 1vw, 18px);
+}
+.menu > ul > li {
+  position: relative;
+  height: 70px;
+}
+.menu > ul > li > a {
+  display: block;
+  line-height: 1.2;
+  padding: 18px 0;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #0004;
+}
+.menu > ul > li:hover {
+  color: #880b1b;
+}
+.submenu[data-open='false'] {
+  display: none;
+}
+.submenu {
+  position: absolute;
+  inset: 100% auto auto -12px;
+  z-index: 1;
+  background: #fff;
+  color: #002868;
+  width: 300px;
+  /* Keep the scrollable list between the sticky bar and first-visit notice. */
+  max-height: min(65dvh, 40rem, max(48px, calc(100dvh - 80px - var(--notice-space, 0px))));
+  scroll-padding-block: 6px;
+  overflow: auto;
+  border-top: 3px solid #bf0a30;
+  box-shadow: 0 6px 16px #0003;
+  font-size: 16px;
+  line-height: 1.35;
+  padding: 12px;
+}
+.menu > ul > li:nth-last-child(-n + 2) .submenu {
+  left: auto;
+  right: 0;
+}
+.submenu a,
+.dialog a {
+  display: block;
+  padding: 8px 12px;
+}
+.submenu ul ul {
+  margin-left: 14px;
+  border-left: 1px solid #afafaf;
+}
+.submenu a:hover,
+.dialog a:hover {
+  background: #eee;
+}
+.dialog {
+  width: min(90%, 600px);
+  margin: auto;
+  padding: 20px;
+  color: #002868;
+  max-height: 75dvh;
+}
+.dialog::backdrop {
+  background: #0009;
+}
+.dialog > div {
+  display: flex;
+  gap: 12px;
+}
+.dialog [role='status'] {
+  margin: 12px 0 0;
+}
+.results {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.results li + li {
+  border-top: 1px solid #ddd;
+}
+.results p {
+  margin: 0 12px 10px;
+  color: #4e4e4e;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.dialog input {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 2px solid;
+  padding: 6px;
+}
+.header :focus-visible,
+.footer :focus-visible,
+.social a:focus-visible {
+  outline: 3px solid #002868;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px white;
+}
+/* Live footer values, measured 2026-12-16 at 1440px and 390px once the live
+   site has finished loading (after its delayed theme stylesheets apply). The
+   footer takes its base text from the page: Divi's unresolved "Default" family
+   (the browser's sans-serif) at 18px, 16px below 981px, and Nanum Myeongjo 16px
+   on one archive page. Lines inherit the base line height (1.7em) unless set here. */
+.footer {
+  padding: clamp(50px, 9.375vw, 135px) 6% 80px;
+  background: #002868;
+  color: white;
+  font-family: 'Default', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.7em;
+  text-shadow: 1.44px 1.44px 1.44px rgb(0 0 0 / 40%);
+}
+:global(body:has(.post-body-serif)) .footer {
+  padding-top: clamp(50px, 9.375vw, 135px);
+  font-family: var(--post-serif), Georgia, serif;
+  font-size: 16px;
+}
+.footer > div {
+  background: #b51218;
+  max-width: 1080px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 5.5%;
+  padding: 46px 18px 0;
+}
+.footer h2 {
+  font-family: var(--post-serif), Georgia, serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.8;
+  font-variant: small-caps;
+  color: #f4f4f4;
+  text-decoration: underline #002868;
+  text-shadow: 2.88px 2.88px 2.88px rgb(0 0 0 / 40%);
+  text-align: center;
+}
+.footer p {
+  margin-bottom: 10px;
+}
+.footer section:first-child {
+  font-variant: small-caps;
+}
+.footer section:first-child h2 {
+  text-align: left;
+  font-family: 'Default', sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  color: #9aafb7;
+  text-decoration-color: currentColor;
+  text-shadow: 2.88px 2.88px 2.88px #6b6b6b;
+  font-variant: small-caps;
+  padding-bottom: 10px;
+}
+.footer section:first-child h2 + p {
+  text-shadow: 1.76px 1.76px 1.76px rgb(0 0 0 / 40%);
+  font-family: 'Default', sans-serif;
+  font-size: 22px;
+  margin-bottom: 29px;
+}
+:global(body:has(.post-body-serif)) .footer section:first-child h2,
+:global(body:has(.post-body-serif)) .footer section:first-child h2 + p {
+  font-weight: 700;
+}
+:global(body:has(.post-body-serif)) .footer section:nth-child(2) p:nth-of-type(2) {
+  font-size: 23px;
+  font-variant: small-caps;
+}
+:global(body:has(.post-body-serif)) .footer .host {
+  font-variant: small-caps;
+}
+.footer section > a[href^='mailto:'],
+.footer section:first-child p:last-of-type,
+.footer section:nth-child(2) h2 + p {
+  font-family: var(--post-serif), Georgia, serif;
+}
+.footer section > a[href^='mailto:'] {
+  display: block;
+  margin-bottom: 10px;
+}
+.footer section:nth-child(2) h2 + p {
+  font-variant: small-caps;
+  font-size: 23px;
+}
+/* Posts, projects and archives show the live footer without its menu column
+   links or copyright line; eight pages show only the first three links. */
+:global(body:has(.post-footer-entry)) .footer nav > :not(:last-child),
+:global(body:has(.post-footer-entry)) .footer .copyright {
+  display: none;
+}
+:global(body:has(.post-footer-short)) .footer nav > :nth-child(n + 4):not(:last-child) {
+  display: none;
+}
+.footer nav a {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+.footer nav a:first-child {
+  font-variant: small-caps;
+  font-weight: 800;
+}
+.footer nav img {
+  width: 100%;
+  max-width: 305px;
+  margin-top: 85px;
+}
+.footer small {
+  grid-column: 1/-1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 60px;
+  text-align: right;
+  font-size: 14px;
+}
+/* FFC policy links keep a 30px line so each target stays at least 24px tall. */
+.footer small > span:last-child {
+  line-height: 30px;
+}
+.footer small .copyright {
+  width: 415px;
+  max-width: 100%;
+  text-align: left;
+  text-shadow: 1.12px 1.12px 1.12px rgb(0 0 0 / 40%);
+}
+/* Wrap between policy links, keeping the focus ring around one hit area. */
+.footer small a,
+.footer small button {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.footer a:hover,
+.footer small a {
+  text-decoration: underline;
+}
+.host {
+  display: block;
+  border: 4px solid #8b8ba5;
+  background: #002868;
+  color: white;
+  text-decoration: underline;
+  text-align: center;
+  font:
+    bold 14px/1.7 var(--post-heading),
+    Arial,
+    sans-serif;
+  letter-spacing: 4px;
+  text-shadow: 0 1.4px 1.4px rgb(0 0 0 / 40%);
+  padding: 4.2px 14px;
+  margin-top: 29px;
+  text-transform: uppercase;
+}
+.host:first-of-type {
+  margin-top: 10px;
+}
+.social {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  height: 42px;
+  width: 42px;
+  font-size: 21px;
+  color: #002868;
+}
+.footer .social {
+  justify-content: flex-start;
+  margin: 30px 0 0;
+}
+.footer .social a {
+  height: 44px;
+  width: 44px;
+  color: #bf0a30;
+  background: white;
+  border: 2px solid #002868;
+  border-radius: 3px;
+  box-shadow: 10px 10px 12px 1px rgb(0 0 0 / 30%);
+  text-shadow: none;
+}
+
+@media (min-width: 1340px) {
+  .footer > div {
+    position: relative;
+    left: 25px;
+    padding-right: 1px;
+  }
+  .footer section:first-child h2 {
+    margin-left: -11px;
+  }
+  .footer section:first-child h2 + p {
+    margin-left: -11px;
+    margin-right: 35px;
+  }
+}
+@media (max-width: 1140px) {
+  .bar {
+    width: 80%;
+    justify-content: space-between;
+    padding: 11px 8px 0 0;
+    gap: 16px;
+  }
+  .header .mobile {
+    display: grid;
+    order: 3;
+    color: #002868;
+  }
+  .search {
+    margin-left: auto;
+  }
+  .menu {
+    position: absolute;
+    top: 100%;
+    left: 10%;
+    width: 80%;
+    max-height: max(48px, calc(100dvh - 80px - var(--notice-space, 0px)));
+    overflow: auto;
+    background: white;
+    box-shadow: 0 6px 16px #0003;
+    border-top: 3px solid #002868;
+    font-size: 16px;
+  }
+  .menu[data-open='false'] {
+    display: none;
+  }
+  .menu > ul {
+    display: block;
+    padding: 8px 16px;
+  }
+  .menu > ul > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    height: auto;
+  }
+  .menu > ul > li > a {
+    white-space: normal;
+    padding: 12px 4px;
+  }
+  .menu .submenu {
+    position: static;
+    grid-column: 1/-1;
+    width: 100%;
+    border-top: 1px solid #afafaf;
+    max-height: none;
+    box-shadow: none;
+    padding: 0;
+  }
+  .submenu ul ul {
+    margin-left: 8px;
+  }
+  .footer {
+    font-size: 16px;
+  }
+  .footer > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  .footer small {
+    grid-column: auto;
+    margin-top: 30px;
+  }
+  .footer nav img {
+    max-width: 311px;
+  }
+}
+
+@media (scripting: none) {
+  /* Let the fully expanded navigation scroll out of the way without JavaScript. */
+  .header {
+    position: relative;
+  }
+  .header .search,
+  .header .mobile,
+  .menu button {
+    display: none;
+  }
+  .bar {
+    height: auto;
+    display: block;
+    padding: 12px 0;
+  }
+  .menu[data-open='false'] {
+    display: block;
+    position: static;
+    width: 100%;
+    max-height: none;
+  }
+  .menu > ul {
+    flex-wrap: wrap;
+  }
+  .menu > ul > li {
+    height: auto;
+    display: block;
+  }
+  .menu > ul > li:is(:focus-within, :hover) .submenu {
+    display: block;
+  }
+}
+@media (scripting: none) and (max-width: 1140px) {
+  .menu .submenu[data-open='false'] {
+    display: block;
+  }
+}

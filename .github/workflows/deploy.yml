@@ -43,12 +43,11 @@ jobs:
           node-version: '20'
           cache: 'pnpm'
 
+      # Use the Pages path, but let next.config.ts control the exported URLs.
+      # Generator injection creates a competing next.config.js and drops trailingSlash.
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
-        with:
-          # Automatically inject basePath in your Next.js configuration file and disable
-          # server side image optimization (https://nextjs.org/docs/api-reference/next/image#unoptimized).
-          static_site_generator: next
 
       - name: Restore Next.js cache
         uses: actions/cache@v5
@@ -67,8 +66,7 @@ jobs:
       - name: Build with Next.js
         run: pnpm run build
         env:
-          # Empty basePath: deploys to custom domain at root.
-          NEXT_PUBLIC_BASE_PATH: ''
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Upload artifact for Pages
         uses: actions/upload-pages-artifact@v4

@@ -1,0 +1,13 @@
+/* On WordPress, Forminator's fields and buttons keep the browser's own font settings
+   and placeholder colour wherever Forminator sets none. This site's CSS reset makes them
+   inherit the page text instead (small caps on the giving pages) and tints placeholders,
+   so give those properties back to the browser. Forminator's own rules still win. */
+.forminator-ui :is(input, select, textarea, button) {
+  font-style: revert;
+  font-variant: revert;
+  letter-spacing: revert;
+}
+.forminator-ui ::placeholder {
+  color: revert;
+  opacity: revert;
+}

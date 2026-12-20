@@ -1,22 +1,13 @@
-import React from 'react'
-import Post64Hero from '@/components/home-page/Hero/post64-hero'
-import {
-  MissionPreview,
-  LeadershipPreview,
-  DonateCTA,
-} from '@/components/home-page/post64-sections'
-import LatestNews from '@/components/home-page/latest-news'
+import { LegacyPostQuery } from '@/components/post-64/LegacyPostQuery'
+import { PublicPage, pageMetadata } from '@/components/post-64/PublicPage'
 
-const HomePage = () => {
+export const metadata = pageMetadata('/')
+
+export default function HomePage() {
   return (
-    <main>
-      <Post64Hero />
-      <MissionPreview />
-      <LeadershipPreview />
-      <LatestNews />
-      <DonateCTA />
-    </main>
+    <>
+      <LegacyPostQuery />
+      <PublicPage path="/" />
+    </>
   )
 }
-
-export default HomePage

@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test'
 import { testConfig } from './test.config'
 
+const home = (process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/'
+
 /**
  * Cookie Consent Tests
  *
@@ -18,7 +20,7 @@ test.describe('Cookie Consent Banner', () => {
   test.beforeEach(async ({ page, context }) => {
     // Clear cookies and localStorage before each test
     await context.clearCookies()
-    await page.goto('/')
+    await page.goto(home)
     await page.evaluate(() => localStorage.clear())
     await page.reload()
   })
@@ -120,7 +122,7 @@ test.describe('Cookie Preferences Modal', () => {
   test.beforeEach(async ({ page, context }) => {
     // Clear cookies and localStorage before each test
     await context.clearCookies()
-    await page.goto('/')
+    await page.goto(home)
     await page.evaluate(() => localStorage.clear())
     await page.reload()
   })
@@ -296,7 +298,7 @@ test.describe('Cookie Preferences Modal', () => {
 test.describe('Cookie Consent Accessibility', () => {
   test.beforeEach(async ({ page, context }) => {
     await context.clearCookies()
-    await page.goto('/')
+    await page.goto(home)
     await page.evaluate(() => localStorage.clear())
     await page.reload()
   })

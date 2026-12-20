@@ -1,0 +1,162 @@
+import { expect, test } from '@playwright/test'
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+const landing = basePath + '/who-we-are/'
+const organization = landing + 'our-organization/'
+const mission = landing + 'our-mission/'
+const canonical = 'https://americanlegionpost64.org/who-we-are/'
+
+test('Who We Are opens at the WordPress address and appears in both sitemaps', async ({
+  page,
+  request,
+}) => {
+  const response = await page.goto(landing)
+  expect(response?.status()).toBe(200)
+  const main = page.getByRole('main')
+  await expect(main.getByRole('heading', { level: 1, name: 'Who We Are' })).toBeVisible()
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical)
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical)
+  await expect(main.getByRole('link', { name: 'Our Mission' })).toHaveCount(2)
+  await expect(main.getByRole('link', { name: 'Our Mission' }).first()).toHaveAttribute(
+    'href',
+    mission
+  )
+  await expect(main.getByRole('link', { name: 'Our Organization' })).toHaveAttribute(
+    'href',
+    organization
+  )
+
+  for (const from of ['/about/', '/sitemap/']) {
+    await page.goto(basePath + from)
+    const link = main.getByRole('link', { name: 'Who We Are', exact: true })
+    await expect(link).toHaveAttribute('href', landing)
+    await link.click()
+    await expect(page).toHaveURL(landing)
+  }
+  const xml = await request.get(basePath + '/sitemap.xml')
+  expect(xml.ok()).toBe(true)
+  expect((await xml.text()).split('<loc>' + canonical + '</loc>')).toHaveLength(2)
+})
+
+test('the mobile menu connects the landing page, organization and mission', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(landing)
+  await page.getByRole('button', { name: 'Decline All' }).click()
+  const header = page.getByRole('banner')
+  await header.getByRole('button', { name: 'Open menu' }).click()
+  await header.getByRole('button', { name: 'Who We Are submenu' }).click()
+  await header.getByRole('link', { name: 'Our organization' }).click()
+  await expect(page).toHaveURL(organization)
+  await page.getByRole('main').getByRole('link', { name: 'Who We Are', exact: true }).click()
+  await expect(page).toHaveURL(landing)
+  await header.getByRole('button', { name: 'Open menu' }).click()
+  await expect(header.getByRole('link', { name: 'Who We Are' })).toHaveAttribute(
+    'aria-current',
+    'page'
+  )
+  await header.getByRole('button', { name: 'Who We Are submenu' }).click()
+  await header.getByRole('link', { name: 'Our Mission' }).click()
+  await expect(page).toHaveURL(mission)
+  await expect(page.getByRole('heading', { level: 1, name: 'Our Mission' })).toBeVisible()
+})
+
+test('the skip link, work link, dialog and accordion support keyboard access', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.goto(landing)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#main')).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('link', { name: 'View Our Work' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('#our-work')).toBeFocused()
+  await page.keyboard.press('Tab')
+  const learn = page.getByRole('link', { name: 'Learn More', exact: true })
+  await expect(learn).toBeFocused()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Our Mission:' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole('button', { name: 'Close' })).toBeFocused()
+  await expect(dialog.getByRole('heading', { name: 'What We Do:' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toBeHidden()
+  await expect(learn).toBeFocused()
+  await expect(page).toHaveURL(landing)
+
+  const summaries = page.locator('main summary')
+  await expect(summaries).toHaveCount(5)
+  await summaries.filter({ hasText: 'POW/MIA' }).focus()
+  await page.keyboard.press('Space')
+  await expect(page.getByRole('heading', { name: 'POW/MIA Empty Chair' })).toBeVisible()
+  await expect(page.locator('details[open]')).toHaveCount(1)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+})
+
+test('direct visits keep the original fragment spellings and the WordPress contact popup', async ({
+  page,
+}) => {
+  for (const id of ['cotact_id', 'contact_id', 'Learn_More']) {
+    await page.goto(landing + '#' + id)
+    await page.reload()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    // Only the Post's own WordPress contact form, in the contact popup, as on WordPress.
+    await expect(
+      page.locator('main form:not([id^="forminator-module-"]), main iframe')
+    ).toHaveCount(0)
+    if (id === 'Learn_More') {
+      await expect(dialog).toHaveAccessibleName('Our Mission:')
+    } else {
+      await expect(dialog).toHaveAccessibleName('Contact Us')
+      await expect(dialog.locator('form#forminator-module-987530557')).toHaveCount(1)
+      // The WordPress popup lists the VSO at (480) 234-0755 (checked 2026-12-17).
+      await expect(dialog.getByRole('link', { name: '(480) 234-0755' })).toHaveAttribute(
+        'href',
+        'tel:+14802340755'
+      )
+    }
+    await dialog.getByRole('button', { name: 'Close' }).click()
+    await expect(page).toHaveURL(landing)
+    await expect(dialog).toBeHidden()
+  }
+})
+
+test('the Post menu stays available after scrolling on both restored pages', async ({ page }) => {
+  for (const [width, height] of [
+    [1440, 900],
+    [480, 320],
+  ]) {
+    await page.setViewportSize({ width, height })
+    for (const path of [landing, organization]) {
+      await page.goto(path)
+      const header = page.getByRole('banner')
+      await expect(header).toBeVisible()
+      await page.evaluate(() => window.scrollTo({ top: 1500, behavior: 'instant' }))
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1000)
+      await expect(header).toBeInViewport({ ratio: 1 })
+      if (width === 480) {
+        await header.getByRole('button', { name: 'Open menu' }).focus()
+        await page.keyboard.press('Enter')
+      }
+      const toggle = header.getByRole('button', { name: 'Who We Are submenu' })
+      await toggle.focus()
+      await page.keyboard.press('Enter')
+      await page.keyboard.press('Tab')
+      const first = header.getByRole('link', { name: 'Our Mission' })
+      await expect(first).toBeFocused()
+      await expect
+        .poll(() =>
+          first.evaluate((element) => {
+            const bounds = element.getBoundingClientRect()
+            return element.contains(
+              document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)
+            )
+          })
+        )
+        .toBe(true)
+      await page.keyboard.press('Escape')
+      await expect(toggle).toBeFocused()
+    }
+  }
+})

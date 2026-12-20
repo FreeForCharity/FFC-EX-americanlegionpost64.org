@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { socialMetadata } from '@/lib/post-64-previews'
 import type { Metadata } from 'next'
 import { PageHeader, PageBody } from '@/components/ui/page-shell'
 import { postInfo } from '@/lib/post-info'
@@ -6,18 +8,27 @@ export const metadata: Metadata = {
   title: 'ADA Compliance',
   description:
     'American Legion Post 64’s accessibility commitment and how to report barriers on americanlegionpost64.org.',
-  alternates: { canonical: '/ada-compliance' },
+  alternates: { canonical: '/ada-compliance/' },
+  ...socialMetadata('/ada-compliance/', '/home/privacy-policy/ada-compliance/'),
 }
 
 export default function AdaCompliancePage() {
   return (
-    <>
+    <main>
       <PageHeader
         eyebrow="Accessibility"
         title="ADA Compliance Statement"
         intro="American Legion Post 64 is committed to ensuring our website is accessible to every veteran, family member, and community member who visits us."
       />
       <PageBody>
+        <p>
+          <Link
+            className="underline font-bold text-[#8b1024]"
+            href="/home/privacy-policy/ada-compliance/"
+          >
+            Post 64 ADA Compliance
+          </Link>
+        </p>
         <section aria-labelledby="commitment">
           <h2 id="commitment" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
             Our Commitment
@@ -70,7 +81,7 @@ export default function AdaCompliancePage() {
             <li>
               <strong>Phone:</strong>{' '}
               <a
-                href={`tel:${postInfo.leadership[0]?.tel}`}
+                href={`tel:+${postInfo.leadership[0].tel}`}
                 className="text-[#b71c1c] font-semibold"
               >
                 {postInfo.leadership[0]?.phone}
@@ -95,6 +106,6 @@ export default function AdaCompliancePage() {
           </p>
         </section>
       </PageBody>
-    </>
+    </main>
   )
 }

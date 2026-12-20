@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { socialMetadata } from '@/lib/post-64-previews'
 import type { Metadata } from 'next'
 import { ShieldCheck, ExternalLink, Mail, UserPlus } from 'lucide-react'
 import { PageHeader, PageBody } from '@/components/ui/page-shell'
@@ -7,22 +9,31 @@ export const metadata: Metadata = {
   title: 'Members',
   description:
     'Member resources for American Legion Post 64. Sign in to your membership through the national myLegion portal, or renew and join through the national American Legion.',
-  alternates: { canonical: '/members' },
+  alternates: { canonical: '/members/' },
+  ...socialMetadata('/members/', '/membership/members-resources/'),
 }
 
-const myLegionUrl = 'https://www.legion.org/myLegion'
+const myLegionUrl = 'https://mylegion.org/'
 const joinUrl = 'https://www.legion.org/join'
 const renewUrl = 'https://www.legion.org/renew'
 
 export default function MembersPage() {
   return (
-    <>
+    <main>
       <PageHeader
         eyebrow="For Members"
         title="Member Resources"
-        intro="Member sign-in, dues renewal, and the national membership portal are all handled through The American Legion at legion.org. Post 64 does not maintain a separate login."
+        intro="Member sign-in, dues renewal, and the national membership portal are all handled through The American Legion at legion.org."
       />
       <PageBody>
+        <p>
+          <Link
+            className="underline font-bold text-[#8b1024]"
+            href="/membership/members-resources/"
+          >
+            Member’s Resources
+          </Link>
+        </p>
         <section aria-labelledby="mylegion-section">
           <h2 id="mylegion-section" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
             Sign In to myLegion
@@ -49,10 +60,7 @@ export default function MembersPage() {
           <h2 id="renew-section" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
             Renew Your Membership
           </h2>
-          <p>
-            Annual dues renewals are processed through The American Legion. Renewing online credits
-            your membership to Post 64 automatically when you select us as your home post.
-          </p>
+          <p>Annual dues renewals are processed through The American Legion.</p>
           <p>
             <a
               href={renewUrl}
@@ -71,10 +79,12 @@ export default function MembersPage() {
             Not a Member Yet?
           </h2>
           <p>
-            If you have served honorably in the United States Armed Forces during a designated
-            wartime era — which today includes anyone who has served since December 7, 1941 — you
-            are eligible to join. Select <strong>Post 64, Ahwatukee</strong> as your home post when
-            you sign up.
+            The American Legion lists membership eligibility and handles online applications. For
+            local membership and transfer questions,{' '}
+            <Link href="/who-we-are/contact-us/" className="underline">
+              contact Post 64
+            </Link>
+            .
           </p>
           <p>
             <a
@@ -101,7 +111,7 @@ export default function MembersPage() {
             {postInfo.leadership.map((p) => (
               <li key={p.name}>
                 <strong>{p.title}:</strong> {p.name} —{' '}
-                <a href={`tel:${p.tel}`} className="text-[#b71c1c] font-semibold">
+                <a href={`tel:+${p.tel}`} className="text-[#b71c1c] font-semibold">
                   {p.phone}
                 </a>
               </li>
@@ -126,6 +136,6 @@ export default function MembersPage() {
           All member authentication is handled by The American Legion at legion.org.
         </p>
       </PageBody>
-    </>
+    </main>
   )
 }

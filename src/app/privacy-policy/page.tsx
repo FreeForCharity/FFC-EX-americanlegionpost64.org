@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { socialMetadata } from '@/lib/post-64-previews'
 import type { Metadata } from 'next'
 import { PageHeader, PageBody } from '@/components/ui/page-shell'
 import { postInfo } from '@/lib/post-info'
@@ -6,14 +8,20 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
     'How American Legion Post 64 collects, uses, and protects information from visitors to americanlegionpost64.org.',
-  alternates: { canonical: '/privacy-policy' },
+  alternates: { canonical: '/privacy-policy/' },
+  ...socialMetadata('/privacy-policy/', '/home/privacy-policy/'),
 }
 
 export default function PrivacyPolicy() {
   return (
-    <>
+    <main>
       <PageHeader eyebrow="Legal" title="Privacy Policy" intro="Effective Date: May 18, 2024" />
       <PageBody>
+        <p>
+          <Link className="underline font-bold text-[#8b1024]" href="/home/privacy-policy/">
+            Post 64 Privacy Policy
+          </Link>
+        </p>
         <section aria-labelledby="introduction">
           <h2 id="introduction" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
             1. Introduction
@@ -180,6 +188,6 @@ export default function PrivacyPolicy() {
           </ul>
         </section>
       </PageBody>
-    </>
+    </main>
   )
 }

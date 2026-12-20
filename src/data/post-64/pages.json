@@ -1,0 +1,1100 @@
+[
+  {
+    "path": "/",
+    "id": "home",
+    "title": "American Legion Ahwatukee Post 64",
+    "description": "At American Legion Post 64, we believe in the power of camaraderie and unwavering support for our esteemed veterans and their beloved families in Ahwatukee. With a strong commitment to our community, we stand tall as the only veteran organization within the Ahwatukee community to veterans seeking aid and connection. Through our dedication and service, we strive to create a thriving environment where veterans can find the support they deserve. Join us and be a part of our mission to empower and honor those who have selflessly served our nation. Veterans helping veterans is our motto, and together, we can make a difference.",
+    "classes": "home page-template-default page page-id-68 page-parent et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/support-veterans/",
+    "id": "support-veterans",
+    "title": "Support Veterans",
+    "description": "Every veteran deserves support in career training, and support for reintegrating into the community and assistance overcoming mental health challenges. They ...",
+    "classes": "page-template-default page page-id-987525316 page-parent et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/american-legion-post-honor-guard-and-color-guard/",
+    "id": "american-legion-post-honor-guard-and-color-guard",
+    "title": "American Legion Post Honor Guard & Color Guard",
+    "description": "Post Honor Guard & Color Guard The American Legion Post Color Guard and Honor Guard proudly represent our Post. The Color Guard presents and protects th ...",
+    "classes": "page-template-default page page-id-987542491 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/home/privacy-policy/",
+    "id": "home--privacy-policy",
+    "title": "Privacy Policy",
+    "description": "Our commitment to safeguarding your personal information is paramount. Learn how we collect, use, and protect your data. We gather information to enhance yo ...",
+    "classes": "page-template-default page page-id-3 page-parent page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/home/privacy-policy/data-collection-data-usage/",
+    "id": "home--privacy-policy--data-collection-data-usage",
+    "title": "Data Collection & Data Usage",
+    "description": "What Information Does the American Legion Post 64 Collect About Me, And How Is It Used? The American Legion Post 64 may collect information about you in a v ...",
+    "classes": "page-template-default page page-id-987538203 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/home/privacy-policy/ada-compliance/",
+    "id": "home--privacy-policy--ada-compliance",
+    "title": "ADA Compliance",
+    "description": "The American Legion website, americanlegionpost64.org, is in the process of being updated to ensure compliance with the Americans with Disabilities Act (ADA ...",
+    "classes": "page-template-default page page-id-987538176 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/home/privacy-policy/we-dont-share-your-information/",
+    "id": "home--privacy-policy--we-dont-share-your-information",
+    "title": "How We Don't Share Your Information",
+    "description": "How Does the American Legion Post 64 Share My Information with Others? The American Legion Post 64 does NOT share, sell, rent or otherwise disclose your Per ...",
+    "classes": "page-template-default page page-id-987538188 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/home/privacy-policy/terms-conditions/",
+    "id": "home--privacy-policy--terms-conditions",
+    "title": "Terms & Conditions",
+    "description": "The American Legion Post 64  Terms & Conditions Effective May 18, 2024 1. Acceptance of Terms The following agreement outlines your obligations when usi ...",
+    "classes": "page-template-default page page-id-987520425 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/how-we-can-help/helping-you-access-va-healthcare/",
+    "id": "how-we-can-help--helping-you-access-va-healthcare",
+    "title": "Helping You Access VA Healthcare",
+    "description": "Helping You Access VA Benefits & VA Healthcare It is vital for veterans to utilize their VA benefits, as these resources are designed to support their h ...",
+    "classes": "page-template-default page page-id-987525340 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/how-we-can-help/national-resources/",
+    "id": "how-we-can-help--national-resources",
+    "title": "National American Legion Headquarters Resources",
+    "description": "National American Legion Headquarters  The American Legion is the largest U.S. veterans organization with more than 1.6 million members who strengthen the n ...",
+    "classes": "page-template-default page page-id-987525352 page-parent page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/how-we-can-help/national-resources/national-american-legion-advocacy/",
+    "id": "how-we-can-help--national-resources--national-american-legion-advocacy",
+    "title": "National American Legion Advocacy",
+    "description": "National American Legion Advocacy The American Legion advocates on behalf of veterans and their families while addressing critical issues to support a stron ...",
+    "classes": "page-template-default page page-id-987525344 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/how-we-can-help/post-resources/",
+    "id": "how-we-can-help--post-resources",
+    "title": "Post Resources",
+    "description": "Post 64's Resources Post 64 is dedicated to helping veterans access available benefits from various orgaZASnizations. We know that navigating these res ...",
+    "classes": "page-template-default page page-id-987531720 page-parent page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/how-we-can-help/national-resources/national-temporary-financial-assistance/",
+    "id": "how-we-can-help--national-resources--national-temporary-financial-assistance",
+    "title": "National Temporary Financial Assistance",
+    "description": "Since 1925, The American Legion's Temporary Financial Assistance (TFA) program has provided cash grants to support the minor children of active duty se ...",
+    "classes": "page-template-default page page-id-987525348 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/how-we-can-help/post-resources/post-64s-list-of-financial-resources/",
+    "id": "how-we-can-help--post-resources--post-64s-list-of-financial-resources",
+    "title": "Post 64's List of Financial Resources",
+    "description": "",
+    "classes": "page-template-default page page-id-987532093 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/membership/benefits-of-membership/",
+    "id": "membership--benefits-of-membership",
+    "title": "Benefits of Membership",
+    "description": "Benefits of Membership Membership at American Legion Post 64 allows you to honor your service while connecting with fellow veterans in a supportive communit ...",
+    "classes": "page-template-default page page-id-987525354 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/membership/meet-our-members/",
+    "id": "membership--meet-our-members",
+    "title": "Meet Our Members",
+    "description": "Meet Our Members Meet Our Members The members of American Legion Post 64 in Ahwatukee, Arizona, are a proud community of veterans and families who honor ser ...",
+    "classes": "page-template-default page page-id-987525360 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/how-we-can-help/national-resources/national-emergency-fund/",
+    "id": "how-we-can-help--national-resources--national-emergency-fund",
+    "title": "National Emergency Fund",
+    "description": "Throughout their military career and beyond, veterans can face various types of disasters. While some resources may be exclusive to American Legion members, ...",
+    "classes": "page-template-default page page-id-987525346 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/membership/membership-types/",
+    "id": "membership--membership-types",
+    "title": "Membership Types",
+    "description": "Membership Types The American Legion is a family welcoming veterans, their families, and supporters to unite in service, camaraderie, and community. Each me ...",
+    "classes": "page-template-default page page-id-987525356 page-parent page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/membership/members-resources/",
+    "id": "membership--members-resources",
+    "title": "Member's Resources",
+    "description": "Member's Resources At American Legion Post 64, we are committed to ensuring every member has the tools, support, and information they need to thrive. W ...",
+    "classes": "page-template-default page page-id-987525350 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/membership/membership-types/renew-your-membership/",
+    "id": "membership--membership-types--renew-your-membership",
+    "title": "Renew your Membership",
+    "description": "Renew Your Membership You can renew your American Legion membership online at legion.org/renew, by logging into your myLegion.org account to access \"Re ...",
+    "classes": "page-template-default page page-id-987525358 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/membership/membership-types/join-today/",
+    "id": "membership--membership-types--join-today",
+    "title": "Join Today!",
+    "description": "Join Today! Are you looking to join Ahwatukee Post 64 American legion JOIN NOW 1) Camaraderie and Connection – Be part of a community of fellow veterans who ...",
+    "classes": "page-template-default page page-id-987525425 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/memorial-wall/",
+    "id": "memorial-wall",
+    "title": "Memorial Wall",
+    "description": "Veterans' Memorial Wall If you would like to honor a veteran by adding their name to our memorial wall and recognizing their service during our annual  ...",
+    "classes": "page-template-default page page-id-987543031 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/newsroom/",
+    "id": "newsroom",
+    "title": "Newsroom",
+    "description": "Newsroom: Discover the extensive offerings of American Legion Post 64, the committed local veteran organization in Ahwatukee, where you can access details o ...",
+    "classes": "page-template-default page page-id-987525320 page-parent et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/newsroom/post-64-in-the-news/",
+    "id": "newsroom--post-64-in-the-news",
+    "title": "Ahwatukee Post 64 in the News",
+    "description": "Ahwatukee Post 64 in the News Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public, fostering awar ...",
+    "classes": "page-template-default page page-id-987525382 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/newsroom/ahwatukee-post-64-press-releases-and-blogs/",
+    "id": "newsroom--ahwatukee-post-64-press-releases-and-blogs",
+    "title": "Ahwatukee Post 64 Press Releases & Blogs",
+    "description": "Ahwatukee Post 64 Press Releases & Blogs Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public, ...",
+    "classes": "et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_left_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/newsroom/post-64s-monthly-newsletter/",
+    "id": "newsroom--post-64s-monthly-newsletter",
+    "title": "Post 64's Monthly Newsletter",
+    "description": "Ahwatukee Post 64's Monthly Newsletter Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public,  ...",
+    "classes": "page-template-default page page-id-987525380 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/support-veterans/donate/",
+    "id": "support-veterans--donate",
+    "title": "Donate",
+    "description": "Donate Your donation helps us continue serving veterans, their families, and the Ahwatukee community. Every contribution—large or small—directly supports ou ...",
+    "classes": "page-template-default page page-id-987525362 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/support-veterans/planned-giving/",
+    "id": "support-veterans--planned-giving",
+    "title": "Planned Giving",
+    "description": "Planned Giving What is Planned Giving? Planned giving is a meaningful and deliberate approach to incorporating a charitable contribution within your estate  ...",
+    "classes": "page-template-default page page-id-987525366 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/what-we-do/",
+    "id": "what-we-do",
+    "title": "What We Do",
+    "description": "What We Do Empowering Veterans in our community to contribute to something larger than themselves and inspires others to serve and strengthen America. What  ...",
+    "classes": "page-template-default page page-id-987525307 page-parent et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/support-veterans/volunteer/",
+    "id": "support-veterans--volunteer",
+    "title": "Volunteer",
+    "description": "",
+    "classes": "page-template-default page page-id-987525364 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/what-we-do/in-ahwatukee/",
+    "id": "what-we-do--in-ahwatukee",
+    "title": "In Ahwatukee",
+    "description": "In Ahwatukee Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public, fostering awareness, support, a ...",
+    "classes": "page-template-default page page-id-987525338 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/what-we-do/engaging-young-leaders/",
+    "id": "what-we-do--engaging-young-leaders",
+    "title": "Engaging Young Leaders",
+    "description": "",
+    "classes": "page-template-default page page-id-987525334 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/what-we-do/legislative-priorities/",
+    "id": "what-we-do--legislative-priorities",
+    "title": "Legislative Priorities",
+    "description": "Legislative Priorities Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public, fostering awareness,  ...",
+    "classes": "page-template-default page page-id-987525336 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/membership/",
+    "id": "membership",
+    "title": "Membership",
+    "description": "The American Legion meets the unique needs of local communities, celebrates all who contribute to something larger than themselves and inspires others to se ...",
+    "classes": "page-template-default page page-id-987525314 page-parent et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/what-we-do/serving-veterans-military/",
+    "id": "what-we-do--serving-veterans-military",
+    "title": "Serving Veterans & Military",
+    "description": "American Legion If you are a veteran in need of assistance, please contact Post 64 via email, or call our VSO. admin@americanlegionpost64.org Commander: (71 ...",
+    "classes": "page-template-default page page-id-987525332 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/who-we-are/contact-us/",
+    "id": "who-we-are--contact-us",
+    "title": "Contact Us",
+    "description": "",
+    "classes": "page-template-default page page-id-987525330 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/how-we-can-help/benefits-from-the-department-of-veterans-affairs/",
+    "id": "how-we-can-help--benefits-from-the-department-of-veterans-affairs",
+    "title": "Benefits from the Department of Veterans Affairs",
+    "description": "Department of Veterans Affairs - Benefits To qualify for most VA benefits, you must have served in a U.S. military branch, have a discharge that isn’t disho ...",
+    "classes": "page-template-default page page-id-987525342 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/support-veterans/peter-h-meier/",
+    "id": "support-veterans--peter-h-meier",
+    "title": "Peter H Meier",
+    "description": "Peter H. Meier 12/12/1942 - 12/04/2025 He may be gone, but he'll never be forgotten! Peter H. Meier It is with heavy hearts that we announce the passin ...",
+    "classes": "page-template-default page page-id-987541574 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/spring-fling/",
+    "id": "spring-fling",
+    "title": "Spring Fling",
+    "description": "Spring Fling Silent Auction - Raffles Ticket Prices American Legion If you are a veteran in need of assistance, please contact Post 64 via email, or call ou ...",
+    "classes": "page-template-default page page-id-987547197 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/who-we-are/our-mission/",
+    "id": "who-we-are--our-mission",
+    "title": "Our Mission",
+    "description": "Our Mission   Our Mission, Our Motto, Out commitment to each other. “To enhance the well-being of America’s veterans, their families, our military, and ...",
+    "classes": "page-template-default page page-id-987525322 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/who-we-are/our-leadership/",
+    "id": "who-we-are--our-leadership",
+    "title": "Our Leadership",
+    "description": "Our Leadership Leadership involves the ability to inspire and guide individuals toward a shared vision or common objective, including the skill to establish ...",
+    "classes": "page-template-default page page-id-987525324 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/how-we-can-help/",
+    "id": "how-we-can-help",
+    "title": "How We Can Help",
+    "description": "Ahwatukee Post 64 is dedicated to supporting veterans in various facets of their lives, helping them to maximize their opportunities for contributing positi ...",
+    "classes": "page-template-default page page-id-987525309 page-parent et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/who-we-are/our-partnerships/",
+    "id": "who-we-are--our-partnerships",
+    "title": "Our Partnerships",
+    "description": "Our Partnerships Collaboration between the American Legion Post 64 and local businesses is essential for providing vital support to veterans and enhancing c ...",
+    "classes": "page-template-default page page-id-987525328 page-child et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/landing-page/",
+    "id": "landing-page",
+    "title": "Landing Page",
+    "description": "Ahwatukee Post 64 American Legion Post 64, where veterans are at the heart of everything we do. As a dedicated 501(c)(19) nonprofit organization, our enduri ...",
+    "classes": "page-template-default page page-id-987526227 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/day-of-infamy/",
+    "id": "day-of-infamy",
+    "title": "Day of Infamy",
+    "description": "December 7, 2023 - Post 64 solemnly gathered for their annual tribute and remembrance of Pearl Harbor, a Day of Infamy etched deeply in our nation's hi ...",
+    "classes": "single single-post postid-2585 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-12-07T10:00:42"
+  },
+  {
+    "path": "/arc-craft-show/",
+    "id": "arc-craft-show",
+    "title": "ARC Craft Show",
+    "description": "",
+    "classes": "single single-post postid-3196 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-11-18T09:59:52"
+  },
+  {
+    "path": "/4-20-street-clean-up-day/",
+    "id": "4-20-street-clean-up-day",
+    "title": "4/20 Street Clean Up Day",
+    "description": "Your enthusiastic participation in our 2nd Quarter Adopt-a-Street event has not only elevated the beauty of our neighborhood, but it has also fostered a str ...",
+    "classes": "single single-post postid-987517892 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_pb_side_nav_page et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-04-20T20:55:45"
+  },
+  {
+    "path": "/annoucment-of-candidates-for-the-2024-2025-year/",
+    "id": "annoucment-of-candidates-for-the-2024-2025-year",
+    "title": "Annoucment of Candidates for the 2024-2025 year",
+    "description": "We are excited to announce the nominations for the upcoming 2024-2025 elections. This year brings new opportunities for leadership within our community. You ...",
+    "classes": "single single-post postid-987517831 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-04-23T13:52:45"
+  },
+  {
+    "path": "/purchase-tickets-for-auxiliary-merry-christmas-concert/",
+    "id": "purchase-tickets-for-auxiliary-merry-christmas-concert",
+    "title": "Purchase Tickets for Auxiliary Merry Christmas Concert",
+    "description": "Join us for an unforgettable evening of festive music and community spirit at the American Legion Post 64. December 11th - December 15th Experience the joy  ...",
+    "classes": "single single-post postid-987519523 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-12-06T16:37:20"
+  },
+  {
+    "path": "/national-poppy-day/",
+    "id": "national-poppy-day",
+    "title": "National Poppy Day 2024",
+    "description": "Join us in commemorating the brave men and women who have served our nation. Wear a red poppy to honor their sacrifices and support those who continue to pr ...",
+    "classes": "single single-post postid-987520687 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-05-24T07:45:38"
+  },
+  {
+    "path": "/elections-2024/",
+    "id": "elections-2024",
+    "title": "Elections 2024",
+    "description": "Election of our new officers for the 2023–2024-year period with Tamma Notaro elected as the new commander of the Post 64.",
+    "classes": "single single-post postid-987520324 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-05-16T21:48:08"
+  },
+  {
+    "path": "/community-engagement-brandon-riggs/",
+    "id": "community-engagement-brandon-riggs",
+    "title": "Community Engagement-Brandon Riggs",
+    "description": "The American Legion Post 64 enjoys working with other nonprofits like My Special World. We are dedicated to creating inclusive opportunities for autistic ch ...",
+    "classes": "single single-post postid-987520570 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-05-21T10:04:29"
+  },
+  {
+    "path": "/afn-article-second-female-commander/",
+    "id": "afn-article-second-female-commander",
+    "title": "AFN Article - Second Female Commander",
+    "description": "Join us in recognizing the historic election of Tamma Notaro as our second female commander, marking a significant milestone in our journey towards inclusiv ...",
+    "classes": "single single-post postid-987520806 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-05-22T09:38:35"
+  },
+  {
+    "path": "/remembering-legionnarie-jack-armstrong/",
+    "id": "remembering-legionnarie-jack-armstrong",
+    "title": "AFN Article Remembering Legionnarie Jack Armstrong",
+    "description": "Remembering the brave hearts of American Legion Post 64 who served and sacrificed for our nation. Jack Armstrong, a cherished member of American Legion Post ...",
+    "classes": "single single-post postid-987519801 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-05-08T10:32:07"
+  },
+  {
+    "path": "/memorial-day-2023/",
+    "id": "memorial-day-2023",
+    "title": "Memorial Day 2023",
+    "description": "Join us as we commemorate the courage and sacrifice of those who gave their lives for our freedom. This Memorial Day, we pay homage to the brave souls at th ...",
+    "classes": "single single-post postid-987520727 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-05-27T22:17:57"
+  },
+  {
+    "path": "/post-64s-first-female-commander/",
+    "id": "post-64s-first-female-commander",
+    "title": "Post 64's First Female Commander",
+    "description": "    Brenda Smull became the First Female Commander for Ahwatukee Post 64, 06/20/2023.   \"For the first time in its 40-year history, a wo ...",
+    "classes": "single single-post postid-2934 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-06-15T16:12:13"
+  },
+  {
+    "path": "/veteran-social-mixer-april-2023/",
+    "id": "veteran-social-mixer-april-2023",
+    "title": "Veteran Social Mixer - April 2023",
+    "description": "Reconnect with fellow veterans and make new friends at our upcoming social mixer. Enjoy a night filled with fun activities, delicious food, and great camara ...",
+    "classes": "single single-post postid-987521067 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-04-05T21:04:01"
+  },
+  {
+    "path": "/certificate-for-post-growth/",
+    "id": "certificate-for-post-growth",
+    "title": "Certificate for Post Growth",
+    "description": "Ahwatukee Post 64 is proud to announce that it has been recognized with the prestigious Certificate of Achievement by the Department of Arizona, District 12 ...",
+    "classes": "single single-post postid-987519858 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-05-13T00:01:09"
+  },
+  {
+    "path": "/adopt-a-street-1st-quarter-2024/",
+    "id": "adopt-a-street-1st-quarter-2024",
+    "title": "Adopt-A-Street - 1st Quarter 2024",
+    "description": "Is a Phoenix City Program that was setup to allow Company's and Originations to take apart in their community by helping to keep the city clean.  The p ...",
+    "classes": "single single-post postid-2864 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-01-20T10:22:58"
+  },
+  {
+    "path": "/alice-maynards-celebration-of-life/",
+    "id": "alice-maynards-celebration-of-life",
+    "title": "Alice Maynard's Celebration of Life",
+    "description": "Remembering Alice - By Brenda Smull   American Legion If you are a veteran in need of assistance, please contact Post 64 via email, or call our VSO Cra ...",
+    "classes": "single single-post postid-3206 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-01-07T13:00:29"
+  },
+  {
+    "path": "/somebody-cares/",
+    "id": "somebody-cares",
+    "title": "'Somebody Cares'",
+    "description": "'Somebody Cares' - legion.org Our very own VSO Craig Annis has been recognized by our National American Legion for his exceptional implementation  ...",
+    "classes": "single single-post postid-2581 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-12-20T10:30:29"
+  },
+  {
+    "path": "/press-release-buddy-check-program/",
+    "id": "press-release-buddy-check-program",
+    "title": "Press Release Buddy Check Program",
+    "description": "Introducing our innovative solution - the Buddy Check Program: an inclusive and empowering community initiative. Join us as we make a positive impact, foste ...",
+    "classes": "single single-post postid-2646 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-11-29T21:29:15"
+  },
+  {
+    "path": "/auxiliarys-merry-christmas-concert-ft-marcos-de-niza-choir/",
+    "id": "auxiliarys-merry-christmas-concert-ft-marcos-de-niza-choir",
+    "title": "Auxiliary's Merry Christmas Concert ft. Marcos De Niza Choir",
+    "description": "Auxiliary Unit 64 proudly presented the Merry Christmas Concert, showcasing the remarkable talents of the Marcos De Niza Choir. In line with their noble cau ...",
+    "classes": "single single-post postid-965 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-12-20T22:33:55"
+  },
+  {
+    "path": "/afn-article-saying-farewell/",
+    "id": "afn-article-saying-farewell",
+    "title": "AFN Article - Saying Farewell",
+    "description": "THE GOAT Steve, your presence will be deeply missed, and the unforgettable moments captured through your lens at our events will always hold a special place ...",
+    "classes": "single single-post postid-987520984 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-05-16T01:12:55"
+  },
+  {
+    "path": "/brenda-smulls-final-salute-2023-2024/",
+    "id": "brenda-smulls-final-salute-2023-2024",
+    "title": "Brenda Smull's Final Salute 2023-2024",
+    "description": "Join us in celebrating the remarkable journey and accomplishments of Brenda Smull as she concludes her tenure as the 2023-2024 Commander. Brenda Smull has l ...",
+    "classes": "single single-post postid-987521347 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-06-13T20:41:56"
+  },
+  {
+    "path": "/first-meeting-back-for-the-year-2024-2025/",
+    "id": "first-meeting-back-for-the-year-2024-2025",
+    "title": "First Meeting Back for the Year 2024-2025!",
+    "description": "",
+    "classes": "single single-post postid-987523251 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-09-30T20:28:58"
+  },
+  {
+    "path": "/ahwatukee-veterans-day-car-show/",
+    "id": "ahwatukee-veterans-day-car-show",
+    "title": "Ahwatukee Veteran's Day Car Show",
+    "description": "",
+    "classes": "single single-post postid-3186 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-11-11T09:46:20"
+  },
+  {
+    "path": "/arc-open-house/",
+    "id": "arc-open-house",
+    "title": "ARC Open House",
+    "description": "",
+    "classes": "single single-post postid-3190 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-11-04T09:52:51"
+  },
+  {
+    "path": "/veteran-social-mixer-09-2023/",
+    "id": "veteran-social-mixer-09-2023",
+    "title": "Veteran Social Mixer - 09/2023",
+    "description": "",
+    "classes": "single single-post postid-3218 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-09-27T17:00:30"
+  },
+  {
+    "path": "/medical-equipment-donations/",
+    "id": "medical-equipment-donations",
+    "title": "Medical Equipment Donations",
+    "description": "",
+    "classes": "single single-post postid-3202 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-01-15T10:21:26"
+  },
+  {
+    "path": "/american-legion-medallion-program-2024/",
+    "id": "american-legion-medallion-program-2024",
+    "title": "American Legion Medallion Program 2024",
+    "description": "Celebrating students who exemplify courage, patriotism, honor, scholarship, leadership, and service. Demonstrating bravery in the face of adversity, and the ...",
+    "classes": "single single-post postid-987520645 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-05-22T13:17:30"
+  },
+  {
+    "path": "/post-64-announces-change-to-annual-fundraising-events/",
+    "id": "post-64-announces-change-to-annual-fundraising-events",
+    "title": "Post 64 Announces Change to Annual Fundraising Events",
+    "description": "",
+    "classes": "single single-post postid-987532789 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2025-10-03T11:19:59"
+  },
+  {
+    "path": "/the-power-of-presence/",
+    "id": "the-power-of-presence",
+    "title": "The Power of Presence:",
+    "description": "You don’t need long speeches or grand gestures to make a difference. Just showing up—being present, listening, and expressing sincere appreciation—can speak ...",
+    "classes": "single single-post postid-987534208 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_pb_side_nav_page et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2025-10-26T17:20:56"
+  },
+  {
+    "path": "/press-releasee-announcement-of-meeting-time-change1630hrs/",
+    "id": "press-releasee-announcement-of-meeting-time-change1630hrs",
+    "title": "PRESS RELEASE: Announcement of Meeting Time Change: 1630hrs",
+    "description": "PRESS RELEASE:   Announcement of Meeting Time Change: 1630hrs (4:30 PM) American Legion Post 64 is pleased to announce that our regular monthly meeting ...",
+    "classes": "single single-post postid-987534023 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_pb_side_nav_page et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2025-10-23T18:42:56"
+  },
+  {
+    "path": "/annual-remembrance-ceremony-2024/",
+    "id": "annual-remembrance-ceremony-2024",
+    "title": "Annual Remembrance Ceremony 2024",
+    "description": "Remembering the brave hearts of American Legion Post 64 who served and sacrificed for our nation. Participate in our upcoming memorial events, contribute to ...",
+    "classes": "single single-post postid-987519828 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_pb_side_nav_page et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-04-17T18:39:03"
+  },
+  {
+    "path": "/the-forever-gi-bill/",
+    "id": "the-forever-gi-bill",
+    "title": "The “Forever GI Bill”:",
+    "description": "The Forever GI Bill: Expanding Educational Freedom for Veterans The Harry W. Colmery Veterans Educational Assistance Act of 2017, known as the Forever GI Bi ...",
+    "classes": "single single-post postid-987534152 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2025-10-25T19:55:35"
+  },
+  {
+    "path": "/the-deeper-meaning-of-veterans-day/",
+    "id": "the-deeper-meaning-of-veterans-day",
+    "title": "The Deeper Meaning of Veterans' Day",
+    "description": "The Deeper Meaning Of Veterans' Day Every year, when Veterans Day comes around, I find myself sitting quietly for a moment before the noise begins — th ...",
+    "classes": "single single-post postid-987534062 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_pb_side_nav_page et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_full_width_page et_divi_theme et-db",
+    "kind": "post",
+    "date": "2025-11-11T00:01:57"
+  },
+  {
+    "path": "/american-flag-retirement-boxes/",
+    "id": "american-flag-retirement-boxes",
+    "title": "American Flag Retirement Boxes",
+    "description": "New Flag Retirement Program Box Location American Legion Ahwatukee Post 64's American Flag Retirement Boxes for Veterans & Ahwatukee Community memb ...",
+    "classes": "single single-post postid-987545235 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_pb_side_nav_page et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2026-01-19T14:04:16"
+  },
+  {
+    "path": "/fifth-friday-veterans-social-mixer/",
+    "id": "fifth-friday-veterans-social-mixer",
+    "title": "Fifth Friday Veteran's Social Mixer",
+    "description": "Fifth Friday Veteran Social Mixer of Jan 2026 All You Need to do is Show Up  On Friday, January 30th, 2026, veterans from across the Ahwatukee community cam ...",
+    "classes": "single single-post postid-987545825 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2026-01-31T18:00:19"
+  },
+  {
+    "path": "/veterans-legislative-outlook-for-2026/",
+    "id": "veterans-legislative-outlook-for-2026",
+    "title": "Veterans Legislative Outlook for 2026",
+    "description": "Veterans Legislative Outlook for 2026 What American Legion members should know about upcoming federal and Arizona laws affecting veterans As we move into 20 ...",
+    "classes": "single single-post postid-987542500 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2026-01-09T19:41:26"
+  },
+  {
+    "path": "/letters-received-from-mark-kelly-and-mayor-kate-gallego/",
+    "id": "letters-received-from-mark-kelly-and-mayor-kate-gallego",
+    "title": "Letters Received from Mark Kelly and Mayor Kate Gallego",
+    "description": " Letters Received from an Az State Senator & City of Phoenix Mayor Senator Mark Kelly City Of Phoenix Mayor Kelly Gallego American Legion If you are a v ...",
+    "classes": "single single-post postid-987548545 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2026-04-12T21:23:29"
+  },
+  {
+    "path": "/april-2026-events-highlights/",
+    "id": "april-2026-events-highlights",
+    "title": "April 2026 Events Highlights",
+    "description": "April 2026 Events Highlights April 1, Happy Hour Connections, 3:30 PM Philly's Sports Bar April 4, Easter Parade, Honor Guard leads parade April 8, Cof ...",
+    "classes": "single single-post postid-987547896 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2026-04-12T21:42:44"
+  },
+  {
+    "path": "/2681-2/",
+    "id": "2681-2",
+    "title": "Autumn Fest",
+    "description": "",
+    "classes": "single single-post postid-2681 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-10-14T01:40:20"
+  },
+  {
+    "path": "/fathers-day-2019/",
+    "id": "fathers-day-2019",
+    "title": "Father's Day 2019",
+    "description": "Sunday, June 16, 2019, was Father’s Day.",
+    "classes": "single single-post postid-1070 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2019-06-16T19:48:55"
+  },
+  {
+    "path": "/2019-june-executive-meeting/",
+    "id": "2019-june-executive-meeting",
+    "title": "2019 June Executive Meeting",
+    "description": "Wednesday, June 12, 2019, was the Post #64 Executive Committee Meeting. The meeting was held in the Ahwatukee Recreation Center from 1505 hours until 1550 h ...",
+    "classes": "single single-post postid-1060 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2019-06-12T16:18:01"
+  },
+  {
+    "path": "/2019-boys-state/",
+    "id": "2019-boys-state",
+    "title": "2019 Boys State",
+    "description": "Saturday, June 1, 2019, Counselors and Staff arrived at the campus of Northern Arizona University for the 2019 session of Arizona Boys State. All Counselor  ...",
+    "classes": "single single-post postid-1051 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2019-06-01T12:38:43"
+  },
+  {
+    "path": "/veteran-social-mixer-11-2023/",
+    "id": "veteran-social-mixer-11-2023",
+    "title": "Veteran Social Mixer - 11/2023",
+    "description": "",
+    "classes": "single single-post postid-3209 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-11-29T17:00:12"
+  },
+  {
+    "path": "/veteran-social-mixer-01-2024/",
+    "id": "veteran-social-mixer-01-2024",
+    "title": "Veteran Social Mixer - 01/2024",
+    "description": "",
+    "classes": "single single-post postid-3214 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-01-31T17:51:37"
+  },
+  {
+    "path": "/run-for-the-fallen/",
+    "id": "run-for-the-fallen",
+    "title": "Run for the Fallen",
+    "description": "",
+    "classes": "single single-post postid-950 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2019-04-23T16:00:24"
+  },
+  {
+    "path": "/stand-tall-stand-bright-be-the-light/",
+    "id": "stand-tall-stand-bright-be-the-light",
+    "title": "Stand Tall, Stand Bright: Be the Light",
+    "description": "As the coolness of winter settles in, many holiday traditions seek to counter the shorter days and the growing darkness with symbols of light. Whether it’s  ...",
+    "classes": "single single-post postid-2591 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-12-21T10:00:12"
+  },
+  {
+    "path": "/afn-article-alice/",
+    "id": "afn-article-alice",
+    "title": "AFN Article - Alice",
+    "description": "",
+    "classes": "single single-post postid-987520711 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2023-08-30T16:30:58"
+  },
+  {
+    "path": "/veteran-social-mixer-january-31-2025/",
+    "id": "veteran-social-mixer-january-31-2025",
+    "title": "Veteran Social Mixer January 31, 2025",
+    "description": "Ahwatukee Post 64 Veteran Social Mixer @ The Hub Bar and Grill Ahwatukee Location   Starts @ 5:00pm   14205 S. 50th St. Phoenix, Az 85044. All Vet ...",
+    "classes": "single single-post postid-987525209 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2025-01-29T16:57:42"
+  },
+  {
+    "path": "/fall-fest-2024/",
+    "id": "fall-fest-2024",
+    "title": "Fall Fest 2024",
+    "description": "facebook X instagram linkedin",
+    "classes": "single single-post postid-987524968 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2024-12-23T01:21:37"
+  },
+  {
+    "path": "/afn-article-50th-arc/",
+    "id": "afn-article-50th-arc",
+    "title": "AFN Article -50th ARC",
+    "description": "A",
+    "classes": "single single-post postid-987520718 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_full_width_page et_divi_theme et-db",
+    "kind": "post",
+    "date": "2022-01-21T19:41:46"
+  },
+  {
+    "path": "/a-place-to-write-memories-of-pete/",
+    "id": "a-place-to-write-memories-of-pete",
+    "title": "A Place to Write Memories of Pete",
+    "description": "  Legionnaires,   It is with heavy hearts that American Legion Post 64 announces the passing of our longtime member, leader, and friend, Pete Meier. Pe ...",
+    "classes": "single single-post postid-987542152 single-format-standard et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_pb_side_nav_page et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_no_sidebar et_divi_theme et-db",
+    "kind": "post",
+    "date": "2025-12-20T16:45:17"
+  },
+  {
+    "path": "/project/the-fifth-fridays-veterans-social-mixer/",
+    "id": "project--the-fifth-fridays-veterans-social-mixer",
+    "title": "The Fifth Friday's Veterans' Social Mixer",
+    "description": "",
+    "classes": "single single-project postid-987526651 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-04-11T20:28:21"
+  },
+  {
+    "path": "/project/post_commander/",
+    "id": "project--post_commander",
+    "title": "Post Commander",
+    "description": "Post Commander The ability to lead is recognized by election to the office of post commander. Now, draw on that ability and experience while developing new  ...",
+    "classes": "single single-project postid-987531201 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-12T22:28:49"
+  },
+  {
+    "path": "/project/chaplain/",
+    "id": "project--chaplain",
+    "title": "Chaplain",
+    "description": "Chaplain The chaplain need not necessarily be a clergyman, but must be a person capable of moral and intellectual leadership and one who gives dignity and r ...",
+    "classes": "single single-project postid-987531215 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-12T22:32:44"
+  },
+  {
+    "path": "/project/treasurer/",
+    "id": "project--treasurer",
+    "title": "Treasurer",
+    "description": "Treasurer The finance officer should be honest and have experience in handling financial affairs. The post depends on fiduciary integrity and should acquire ...",
+    "classes": "single single-project postid-987531213 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-12T22:32:20"
+  },
+  {
+    "path": "/project/1st-vice-commander/",
+    "id": "project--1st-vice-commander",
+    "title": "1st Vice Commander",
+    "description": "1st Vice Commander In most posts, a first and second vice commander are elected, with membership and retention being the primary concern of the first vice c ...",
+    "classes": "single single-project postid-987531206 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-12T22:30:15"
+  },
+  {
+    "path": "/project/2nd-vice-commander/",
+    "id": "project--2nd-vice-commander",
+    "title": "2nd Vice Commander",
+    "description": "2nd Vice Commander The second vice commander is responsible for building an atmosphere in which Legionnaires have fun while accomplishing the mission of the ...",
+    "classes": "single single-project postid-987531208 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-12T22:30:50"
+  },
+  {
+    "path": "/project/monthly-meetings/",
+    "id": "project--monthly-meetings",
+    "title": "Monthly Meetings",
+    "description": "",
+    "classes": "single single-project postid-987527001 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-04-11T20:27:57"
+  },
+  {
+    "path": "/project/allied-missions/",
+    "id": "project--allied-missions",
+    "title": "Allied Missions",
+    "description": "",
+    "classes": "single single-project postid-987526992 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-04-11T20:28:03"
+  },
+  {
+    "path": "/project/capitol-hill-actions/",
+    "id": "project--capitol-hill-actions",
+    "title": "Capitol Hill Actions",
+    "description": "Capital Hill Actions Congress convenes on Capitol Hill year-round for its legislative sessions, although the specific timetable differs between the House an ...",
+    "classes": "single single-project postid-987526995 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-04-11T20:28:00"
+  },
+  {
+    "path": "/project/national-american-legion-2/",
+    "id": "project--national-american-legion-2",
+    "title": "National American Legion",
+    "description": "",
+    "classes": "single single-project postid-987527007 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-04-11T20:28:16"
+  },
+  {
+    "path": "/project/public-affairs-officer/",
+    "id": "project--public-affairs-officer",
+    "title": "Public Affairs Officer",
+    "description": "Public Affairs Officers & Webmaster Elevates awareness in the veterans community and the community of American Legion advocacy of veterans issues, natio ...",
+    "classes": "single single-project postid-987531220 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-12T22:35:45"
+  },
+  {
+    "path": "/project/memorial-day-veterans-day-poppy-drive-frys/",
+    "id": "project--memorial-day-veterans-day-poppy-drive-frys",
+    "title": "Memorial Day/Veterans Day Poppy Drive @ Fry's",
+    "description": "Months: Memorial & Veterans Day weekends Organizer: Jewish War Veterans Post 619 Project Type: Fundraising Memorial Day/Veterans Day Poppy Drive @ Fry&# ...",
+    "classes": "single single-project postid-987527749 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-05-03T10:40:06"
+  },
+  {
+    "path": "/project/veteran-service-officer/",
+    "id": "project--veteran-service-officer",
+    "title": "Veteran Service Officer",
+    "description": "Veteran Service Officer The value of a post service officer increases with length of service. As the service officer’s reputation grows, so will the value o ...",
+    "classes": "single single-project postid-987531217 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-12T22:33:27"
+  },
+  {
+    "path": "/project/annual-honor-remembrance/",
+    "id": "project--annual-honor-remembrance",
+    "title": "Annual Honor & Remembrance",
+    "description": "",
+    "classes": "single single-project postid-987527039 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-04-12T17:30:41"
+  },
+  {
+    "path": "/project/adjutant/",
+    "id": "project--adjutant",
+    "title": "Adjutant",
+    "description": "Adjutant The adjutant is the primary administrative officer for the post. Post activities revolve around the adjutant. Most posts retain a good adjutant ove ...",
+    "classes": "single single-project postid-987531211 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-12T22:31:34"
+  },
+  {
+    "path": "/project/post-history/",
+    "id": "project--post-history",
+    "title": "Post History",
+    "description": "",
+    "classes": "single single-project postid-987530933 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-10T23:01:23"
+  },
+  {
+    "path": "/project/sgt-arms/",
+    "id": "project--sgt-arms",
+    "title": "SGT @ Arms",
+    "description": "SGT @ Arms The sergeant-at-arms arranges the meeting hall and assists the post commander and adjutant in preliminary arrangements for meetings, including le ...",
+    "classes": "single single-project postid-987531219 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-12T22:34:36"
+  },
+  {
+    "path": "/project/post-64-calendar/",
+    "id": "project--post-64-calendar",
+    "title": "Post 64 Calendar",
+    "description": "Post 64 Calendar The calendar showcases a comprehensive list of Post 64's meetings, Honor Flights, fundraising events, social mixers, community gatheri ...",
+    "classes": "single single-project postid-987531644 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-09-20T23:30:47"
+  },
+  {
+    "path": "/project/national-state-conventions/",
+    "id": "project--national-state-conventions",
+    "title": "National & State Conventions",
+    "description": "",
+    "classes": "single single-project postid-987527004 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-04-11T20:26:04"
+  },
+  {
+    "path": "/project/school-award-medal-program/",
+    "id": "project--school-award-medal-program",
+    "title": "School Award Medal Program",
+    "description": "",
+    "classes": "single single-project postid-987526369 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-03-30T10:57:45"
+  },
+  {
+    "path": "/project/quaterly-phoenix-street-cleaning/",
+    "id": "project--quaterly-phoenix-street-cleaning",
+    "title": "Quaterly Phoenix Street Cleaning",
+    "description": "",
+    "classes": "single single-project postid-987526653 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_right_sidebar et_divi_theme et-db",
+    "kind": "project",
+    "date": "2025-04-11T20:28:30"
+  },
+  {
+    "path": "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/2/",
+    "id": "newsroom--ahwatukee-post-64-press-releases-and-blogs--page--2",
+    "title": "Ahwatukee Post 64 Press Releases & Blogs — 2",
+    "description": "Ahwatukee Post 64 Press Releases & Blogs Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public, ...",
+    "classes": "paged paged-2 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_left_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/3/",
+    "id": "newsroom--ahwatukee-post-64-press-releases-and-blogs--page--3",
+    "title": "Ahwatukee Post 64 Press Releases & Blogs — 3",
+    "description": "Ahwatukee Post 64 Press Releases & Blogs Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public, ...",
+    "classes": "paged paged-3 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_left_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/4/",
+    "id": "newsroom--ahwatukee-post-64-press-releases-and-blogs--page--4",
+    "title": "Ahwatukee Post 64 Press Releases & Blogs — 4",
+    "description": "Ahwatukee Post 64 Press Releases & Blogs Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public, ...",
+    "classes": "paged paged-4 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_pb_side_nav_page et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_left_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/5/",
+    "id": "newsroom--ahwatukee-post-64-press-releases-and-blogs--page--5",
+    "title": "Ahwatukee Post 64 Press Releases & Blogs — 5",
+    "description": "Ahwatukee Post 64 Press Releases & Blogs Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public, ...",
+    "classes": "paged paged-5 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_left_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/6/",
+    "id": "newsroom--ahwatukee-post-64-press-releases-and-blogs--page--6",
+    "title": "Ahwatukee Post 64 Press Releases & Blogs — 6",
+    "description": "Ahwatukee Post 64 Press Releases & Blogs Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public, ...",
+    "classes": "paged paged-6 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_left_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  },
+  {
+    "path": "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/7/",
+    "id": "newsroom--ahwatukee-post-64-press-releases-and-blogs--page--7",
+    "title": "Ahwatukee Post 64 Press Releases & Blogs — 7",
+    "description": "Ahwatukee Post 64 Press Releases & Blogs Keeping veterans in the news ensures their service, sacrifices, and ongoing needs remain visible to the public, ...",
+    "classes": "paged paged-7 et-tb-has-template et-tb-has-header et-tb-has-footer et_bloom et_button_custom_icon et_pb_button_helper_class et_cover_background et_pb_gutter et_pb_gutters3 et_pb_pagebuilder_layout et_smooth_scroll et_left_sidebar et_divi_theme et-db",
+    "kind": "page",
+    "date": ""
+  }
+]

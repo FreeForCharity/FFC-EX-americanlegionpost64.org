@@ -1,0 +1,178 @@
+[
+  {
+    "label": "Who We Are",
+    "href": "/who-we-are/",
+    "children": [
+      {
+        "label": "Our Mission",
+        "href": "/who-we-are/our-mission/"
+      },
+      {
+        "label": "Our Leadership",
+        "href": "/who-we-are/our-leadership/"
+      },
+      {
+        "label": "Our organization",
+        "href": "/who-we-are/our-organization/"
+      },
+      {
+        "label": "Our Partnerships",
+        "href": "/who-we-are/our-partnerships/"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/who-we-are/contact-us/"
+      }
+    ]
+  },
+  {
+    "label": "What We Do",
+    "href": "/what-we-do/",
+    "children": [
+      {
+        "label": "In Ahwatukee",
+        "href": "/what-we-do/in-ahwatukee/"
+      },
+      {
+        "label": "Engaging Young Leaders",
+        "href": "/what-we-do/engaging-young-leaders/"
+      },
+      {
+        "label": "Serving Veterans & Military",
+        "href": "/what-we-do/serving-veterans-military/"
+      },
+      {
+        "label": "American Legion Post Honor Guard & Color Guard",
+        "href": "/american-legion-post-honor-guard-and-color-guard/"
+      },
+      {
+        "label": "Legislative Priorities",
+        "href": "/what-we-do/legislative-priorities/"
+      }
+    ]
+  },
+  {
+    "label": "How We Can Help",
+    "href": "/how-we-can-help/",
+    "children": [
+      {
+        "label": "National American Legion Headquarters Resources",
+        "href": "/how-we-can-help/national-resources/",
+        "children": [
+          {
+            "label": "National’s Disaster Relief Resources",
+            "href": "/how-we-can-help/national-resources/national-emergency-fund/"
+          },
+          {
+            "label": "National Temporary Financial Assistance",
+            "href": "/how-we-can-help/national-resources/national-temporary-financial-assistance/"
+          },
+          {
+            "label": "National American Legion Advocacy",
+            "href": "/how-we-can-help/national-resources/national-american-legion-advocacy/"
+          }
+        ]
+      },
+      {
+        "label": "Post Resources",
+        "href": "/how-we-can-help/post-resources/",
+        "children": [
+          {
+            "label": "Post 64’s List of Financial Resources",
+            "href": "/how-we-can-help/post-resources/post-64s-list-of-financial-resources/"
+          }
+        ]
+      },
+      {
+        "label": "Helping You Access VA Healthcare",
+        "href": "/how-we-can-help/helping-you-access-va-healthcare/"
+      },
+      {
+        "label": "Benefits from the Department of Veterans Affairs",
+        "href": "/how-we-can-help/benefits-from-the-department-of-veterans-affairs/"
+      }
+    ]
+  },
+  {
+    "label": "Membership",
+    "href": "/membership/",
+    "children": [
+      {
+        "label": "Benefits of Membership",
+        "href": "/membership/benefits-of-membership/"
+      },
+      {
+        "label": "Meet Our Members",
+        "href": "/membership/meet-our-members/"
+      },
+      {
+        "label": "Member’s Resources",
+        "href": "/membership/members-resources/",
+        "children": [
+          {
+            "label": "Post 64’s List of Financial Resources",
+            "href": "/how-we-can-help/post-resources/post-64s-list-of-financial-resources/"
+          }
+        ]
+      },
+      {
+        "label": "Membership Types",
+        "href": "/membership/membership-types/",
+        "children": [
+          {
+            "label": "Join Today!",
+            "href": "/membership/membership-types/join-today/"
+          },
+          {
+            "label": "Renew your Membership",
+            "href": "/membership/membership-types/renew-your-membership/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Support Veterans",
+    "href": "/support-veterans/",
+    "children": [
+      {
+        "label": "Spring Fling",
+        "href": "/spring-fling/"
+      },
+      {
+        "label": "Donate",
+        "href": "/support-veterans/donate/"
+      },
+      {
+        "label": "Peter H Meier",
+        "href": "/support-veterans/peter-h-meier/"
+      },
+      {
+        "label": "Volunteer",
+        "href": "/support-veterans/volunteer/"
+      },
+      {
+        "label": "Planned Giving",
+        "href": "/support-veterans/planned-giving/"
+      }
+    ]
+  },
+  {
+    "label": "Newsroom",
+    "href": "/newsroom/",
+    "children": [
+      {
+        "label": "Ahwatukee Post 64 Press Releases & Blogs",
+        "href": "/newsroom/ahwatukee-post-64-press-releases-and-blogs/"
+      },
+      {
+        "label": "Ahwatukee Post 64 in the News",
+        "href": "/newsroom/post-64-in-the-news/"
+      },
+      {
+        "label": "Post 64’s Monthly Newsletter",
+        "href": "/newsroom/post-64s-monthly-newsletter/"
+      }
+    ]
+  }
+]

@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { socialMetadata } from '@/lib/post-64-previews'
 import type { Metadata } from 'next'
 import { PageHeader, PageBody } from '@/components/ui/page-shell'
 import { postInfo } from '@/lib/post-info'
@@ -6,18 +8,27 @@ export const metadata: Metadata = {
   title: 'Leadership',
   description:
     'Meet the officers and Veteran Service Officer of American Legion Post 64 in Ahwatukee, Phoenix, Arizona.',
-  alternates: { canonical: '/leadership' },
+  alternates: { canonical: '/leadership/' },
+  ...socialMetadata('/leadership/', '/membership/members-resources/'),
 }
 
 export default function LeadershipPage() {
   return (
-    <>
+    <main>
       <PageHeader
         eyebrow="Officers & Service"
         title="Post 64 Leadership"
-        intro="Our officers are veterans themselves — fellow members elected to serve and to keep Post 64 running for the next generation."
+        intro="Contact the Commander or Veteran Service Officer at Ahwatukee Post 64."
       />
       <PageBody>
+        <p>
+          <Link
+            className="underline font-bold text-[#8b1024]"
+            href="/membership/members-resources/"
+          >
+            Chain of command contacts and member resources
+          </Link>
+        </p>
         <section aria-labelledby="post-officers">
           <h2 id="post-officers" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
             Post Officers
@@ -53,7 +64,7 @@ export default function LeadershipPage() {
                       <dt className="sr-only">Phone</dt>
                       <dd>
                         <a
-                          href={`tel:${p.tel}`}
+                          href={`tel:+${p.tel}`}
                           className="text-[#0a2647] hover:text-[#b71c1c] font-semibold"
                         >
                           {p.phone}
@@ -72,10 +83,8 @@ export default function LeadershipPage() {
             About the Veteran Service Officer (VSO)
           </h2>
           <p>
-            Our Veteran Service Officer is an accredited representative who helps veterans and their
-            families navigate Department of Veterans Affairs (VA) benefits — disability
-            compensation, healthcare enrollment, pensions, education, and survivor benefits. The
-            service is free and confidential.
+            The Veteran Service Officer helps veterans and their families find information about
+            Department of Veterans Affairs (VA) benefits.
           </p>
           <p>
             If you or a loved one needs help understanding or filing for VA benefits, please call
@@ -87,20 +96,9 @@ export default function LeadershipPage() {
           <h2 id="get-involved" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
             Want to Get Involved?
           </h2>
-          <p>
-            Officer elections, committee work, and volunteer opportunities are open to all members.
-            Visit a monthly business meeting (3rd Wednesday at 4:30 PM) or contact the Commander to
-            learn how you can serve.
-          </p>
+          <p>Contact the Commander to ask about committee work or volunteering.</p>
         </section>
-
-        <p className="text-sm text-gray-600 border-t border-gray-200 pt-4">
-          <em>
-            This roster lists the officers currently published on americanlegionpost64.org. If you
-            see an out-of-date entry, please contact the Commander.
-          </em>
-        </p>
       </PageBody>
-    </>
+    </main>
   )
 }
