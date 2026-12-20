@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { archives } from '../src/lib/post-64-archives'
 
 const mount = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const wordpress = 'https://americanlegionpost64.org'
@@ -69,4 +70,53 @@ test('a form page after a failed WordPress file loads its form without a reload'
   expect(requested.filter((path) => path === front)).toHaveLength(2)
   expect(requested.filter((path) => path.endsWith('/jquery.min.js'))).toHaveLength(1)
   expect(blocked).toEqual([])
+})
+
+// These posts asked visitors to submit a form that is not on the page (nor on
+// WordPress). Each now links to the Contact Us page, on either export mount.
+test('the Questions? sections link to the Contact Us page and its form', async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  await page.route('**/*', (route) => {
+    const request = route.request()
+    return request.method() === 'GET' && new URL(request.url()).origin === new URL(baseURL!).origin
+      ? route.continue()
+      : route.abort()
+  })
+  const posts = ['/fall-fest-2024/', '/veteran-social-mixer-january-31-2025/']
+  const listings = archives
+    .filter((archive) => archive.members.some((member) => posts.includes(member)))
+    .map((archive) => [archive.path, archive.members.filter((m) => posts.includes(m)).length])
+  expect(listings.length).toBeGreaterThan(0)
+  const contact = mount + '/who-we-are/contact-us/'
+  for (const [path, count] of [
+    [posts[0], 1],
+    [posts[1], 1],
+    ['/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/2/', 2],
+    ...listings,
+  ] as [string, number][]) {
+    await page.goto(mount + path)
+    const main = page.locator('main')
+    const links = main.locator('.dvmd_simple_heading_subheading').getByRole('link', {
+      name: 'Contact Us',
+      exact: true,
+    })
+    await expect(links, path).toHaveCount(count)
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('href', contact)
+      await expect(link.locator('xpath=..')).toHaveText('Get In Touch on our Contact Us page.')
+    }
+    await expect(main.getByText(/form below/i)).toHaveCount(0)
+  }
+
+  const response = await request.get(contact, { maxRedirects: 0 })
+  expect(response.status()).toBe(200)
+  expect(await response.text()).toContain('data-wordpress-form="987530557"')
+  await page.goto(mount + posts[0])
+  await page.getByRole('button', { name: 'Decline All' }).click()
+  await page.locator('main .dvmd_simple_heading_subheading a').click()
+  await expect(page).toHaveURL(contact)
+  await expect(page.locator('main form#forminator-module-987530557')).toHaveCount(1)
 })

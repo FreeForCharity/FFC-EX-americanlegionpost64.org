@@ -1,6 +1,6 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { activeContent, publicArticle, readArticle } from '@/lib/post-64-articles'
+import { activeContent, publicArticle, readArchiveEntry, readArticle } from '@/lib/post-64-articles'
 
 const root = process.env.NEXT_PUBLIC_BASE_PATH
 
@@ -86,3 +86,26 @@ test('every reviewed article and the shared sidebar pass the check', () => {
   expect(files.length).toBeGreaterThan(100)
   for (const file of files) expect(() => readArticle(file.replace(/\.html$/, ''))).not.toThrow()
 })
+
+// These posts asked visitors to submit a form that neither WordPress nor this
+// site shows below them. They point to the Contact Us page instead.
+test.each(['', '/FFC-EX-americanlegionpost64.org'])(
+  'Questions? sections link to Contact Us on %s',
+  (base) => {
+    process.env.NEXT_PUBLIC_BASE_PATH = base
+    const link =
+      'Get In Touch on our <a href="' + base + '/who-we-are/contact-us/">Contact Us</a> page.'
+    for (const [id, count] of [
+      ['fall-fest-2024', 1],
+      ['veteran-social-mixer-january-31-2025', 1],
+      ['newsroom--ahwatukee-post-64-press-releases-and-blogs--page--2', 2],
+    ] as const) {
+      const article = readArticle(id)
+      expect(article.split(link)).toHaveLength(count + 1)
+      expect(article).not.toMatch(/form below/i)
+    }
+    for (const id of ['fall-fest-2024', 'veteran-social-mixer-january-31-2025']) {
+      expect(readArchiveEntry(id).body).toContain(link)
+    }
+  }
+)
