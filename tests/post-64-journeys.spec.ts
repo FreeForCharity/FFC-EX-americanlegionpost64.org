@@ -37,10 +37,19 @@ test('WordPress short links keep the mount, unrelated query parameters and fragm
     ['page_id=987525326', '/who-we-are/our-organization/'],
     ['post_type=project&p=987531644', '/project/post-64-calendar/'],
     ['category_name=2023', '/topics/2023/'],
+    // WordPress's page number for a category selects the matching archive page.
+    ['category_name=2023&paged=1', '/topics/2023/'],
+    ['category_name=2023&paged=2', '/topics/2023/page/2/'],
+    ['category_name=2023&paged=3', '/topics/2023/'],
+    ['category_name=2023&paged=two', '/topics/2023/'],
   ]) {
     await page.goto(mount + '/?ref=archive&' + key + '&ref=post#main')
     await expect(page).toHaveURL(mount + destination + '?ref=archive&ref=post#main')
     await expect(page.locator('main h1')).toBeVisible()
+    if (destination.startsWith('/topics/2023/'))
+      await expect(page.locator('main #left-area > article')).toHaveCount(
+        destination.endsWith('/page/2/') ? 6 : 8
+      )
   }
   await page.goto(
     mount + '/page/2/?post_type=tribe_events&eventDisplay=day&tribe_events_cat=all-events&paged=2'

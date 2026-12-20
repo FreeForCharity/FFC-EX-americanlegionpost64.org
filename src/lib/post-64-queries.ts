@@ -3,8 +3,10 @@ import categories from '@/data/post-64/category-queries.json'
 import { assetPath } from '@/lib/assetPath'
 
 // Only WordPress IDs and category names present in the public source can resolve.
-// Nothing in the query string is used as a URL or a path segment.
-export function legacyPostPath(search: string, hash: string) {
+// Nothing in the query string is used as a URL or a path segment. A category
+// link's page number (WordPress's `paged`) selects one of the static archive
+// pages listed in archivePages; any other value opens the category's first page.
+export function legacyPostPath(search: string, hash: string, archivePages: readonly string[] = []) {
   const query = new URLSearchParams(search)
   const keys = ['p', 'page_id', 'category_name'].filter((key) => query.has(key))
   if (keys.length !== 1) return null
@@ -15,7 +17,7 @@ export function legacyPostPath(search: string, hash: string) {
   const known: Record<string, string> = key === 'category_name' ? categories : shortlinks
   const value = values[0]
   if (!Object.hasOwn(known, value)) return null
-  const path = known[value]
+  let path = known[value]
   if (query.has('post_type')) {
     if (
       key !== 'p' ||
@@ -25,6 +27,13 @@ export function legacyPostPath(search: string, hash: string) {
     )
       return null
     query.delete('post_type')
+  }
+  if (key === 'category_name' && query.has('paged')) {
+    const pages = query.getAll('paged')
+    const page = path + 'page/' + pages[0] + '/'
+    if (pages.length === 1 && /^[1-9]\d*$/.test(pages[0]) && archivePages.includes(page))
+      path = page
+    query.delete('paged')
   }
   query.delete(key)
   const remaining = query.toString()
