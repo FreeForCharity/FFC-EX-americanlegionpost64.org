@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { defaultTreeAdapter, html, parseFragment, type DefaultTreeAdapterMap } from 'parse5'
 import { assetPath } from '@/lib/assetPath'
 
 // WordPress also serves each page's per-page "used CSS" ahead of every other
@@ -25,13 +26,12 @@ export function readArticle(id: string) {
       readFileSync(join(directory, 'blog-sidebar.html'), 'utf8') +
       '</aside>'
   )
-  if (
-    /<(?:script|form|object|embed|link|base|meta|style|input|svg|math)\b|\s(?:on\w+|srcdoc)\s*=|(?:href|src)="(?:javascript:|data:|\/\/)/i.test(
-      article
-    )
-  ) {
-    throw new Error('Unsafe public article: ' + id)
-  }
+  return publicArticle(id, article)
+}
+
+export function publicArticle(id: string, article: string) {
+  const problem = activeContent(article)
+  if (problem) throw new Error('Unsafe public article: ' + id + ' (' + problem + ')')
   // The newsroom listings, like taxonomy archives, contain several long
   // articles in one scroll. Keep a focused link in view as photos load.
   const content = id.startsWith('newsroom--ahwatukee-post-64-press-releases-and-blogs')
@@ -41,6 +41,53 @@ export function readArticle(id: string) {
     /\b(href|src)="(\/[^"]*)"/g,
     (_, attr, url) => attr + '="' + assetPath(url) + '"'
   )
+}
+
+// The elements and attributes the reviewed articles use. Anything else, active
+// or not, stops the build until someone reviews it and adds it here.
+const articleElements = new Set(
+  'a address article aside b blockquote br details div em figcaption figure h1 h2 h3 h4 h5 h6 hr i iframe img li nav ol p section span strong summary u ul wbr'.split(
+    ' '
+  )
+)
+const articleAttributes = new Set(
+  'allowfullscreen alt class height href id loading open referrerpolicy rel role src start style tabindex target title width'.split(
+    ' '
+  )
+)
+
+// Checks the body as a browser parses it, so quoting, letter case, character
+// references and spacing cannot hide a script, a handler or a script link.
+// Returns what is wrong, or '' for an inert body.
+export function activeContent(body: string) {
+  const context = defaultTreeAdapter.createElement('div', html.NS.HTML, [])
+  const pending: DefaultTreeAdapterMap['parentNode'][] = [parseFragment(context, body, {})]
+  for (let node = pending.pop(); node; node = pending.pop()) {
+    for (const child of node.childNodes) {
+      if (!('tagName' in child)) continue
+      const element = child.tagName
+      if (child.namespaceURI !== html.NS.HTML || !articleElements.has(element))
+        return '<' + element + '>'
+      for (const { name, value } of child.attrs) {
+        if (!articleAttributes.has(name) && !/^(?:aria|data)-[a-z0-9-]+$/.test(name))
+          return element + ' ' + name
+        if ((name === 'href' || name === 'src') && !safeUrl(name, value))
+          return element + ' ' + name + '="' + value + '"'
+      }
+      pending.push(child)
+    }
+  }
+  return ''
+}
+
+// Site paths and fragments, and web, email and phone links. Images and embeds
+// load only over HTTPS. A browser drops surrounding spaces and control
+// characters, and tabs and newlines inside a URL, before it reads the scheme.
+function safeUrl(name: string, value: string) {
+  const url = value.replace(/^[\0-\x20]+|[\0-\x20]+$/g, '').replace(/[\t\n\r]/g, '')
+  if (/^\/(?![/\\])/.test(url) || (name === 'href' && url.startsWith('#'))) return true
+  const scheme = /^([a-z][a-z\d+.-]*):/i.exec(url)?.[1].toLowerCase() ?? ''
+  return name === 'src' ? scheme === 'https' : ['https', 'http', 'mailto', 'tel'].includes(scheme)
 }
 
 // A paragraph or list item that is nothing but one link (WordPress's
