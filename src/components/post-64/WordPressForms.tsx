@@ -135,6 +135,8 @@ function addStyle(href: string) {
   const link = document.createElement('link')
   link.rel = 'stylesheet'
   link.href = href
+  // A stylesheet that fails is taken out, so the next form page asks for it again.
+  link.onerror = () => link.remove()
   document.head.append(link)
 }
 
@@ -194,7 +196,14 @@ async function runEditorSteps(win: EditorWindow) {
 
 function loadEditor() {
   editorStyles.forEach((path) => addStyle(FORMS_BACKEND + path))
-  wordpressEditor ??= runEditorSteps(window as unknown as EditorWindow).catch(() => undefined)
+  if (!wordpressEditor) {
+    // If an editor file fails, this page's Message box stays a plain text box and
+    // the form still works; the next Contact form page tries the editor again.
+    const load: Promise<void> = runEditorSteps(window as unknown as EditorWindow).catch(() => {
+      if (wordpressEditor === load) wordpressEditor = undefined
+    })
+    wordpressEditor = load
+  }
   return wordpressEditor
 }
 

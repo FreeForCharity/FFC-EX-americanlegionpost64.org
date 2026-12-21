@@ -211,6 +211,42 @@ describe('WordPress editor for the Contact form', () => {
     expect(document.querySelector('.post-form-unavailable')).toBeNull()
   })
 
+  it('asks again for a WordPress stylesheet that failed when the next form page opens', async () => {
+    const backend = load('987542841')
+    await answerScripts()
+    const href =
+      backend + '/wp-content/plugins/forminator/assets/forminator-ui/css/forminator-icons.min.css'
+    const link = document.head.querySelector(`link[href="${href}"]`)
+    expect(link).not.toBeNull()
+    link!.dispatchEvent(new Event('error'))
+    expect(document.head.querySelector(`link[href="${href}"]`)).toBeNull()
+
+    isolatedCleanup()
+    show('987543095', '2')
+    await answerScripts()
+    expect(document.head.querySelectorAll(`link[href="${href}"]`)).toHaveLength(1)
+  })
+
+  it('tries the editor again on the next Contact page after an editor file failed', async () => {
+    const tinymce = '/wp-includes/js/tinymce/tinymce.min.js'
+    load('987530557')
+    await answerScripts(tinymce)
+    // This page still gets its form, with a plain Message box.
+    expect(steps).toContain('form requested')
+
+    isolatedCleanup()
+    steps = []
+    show('987530557', '3')
+    await answerScripts()
+    // The failed editor file and the one after it load now; the rest are reused.
+    expect(steps).toEqual([
+      tinymce,
+      '/wp-includes/js/tinymce/plugins/compat3x/plugin.min.js',
+      'form requested',
+    ])
+    expect(win.tinymce).toBeDefined()
+  })
+
   it('shares each WordPress file between forms that load at the same time', async () => {
     load('987542841')
     document.body.insertAdjacentHTML(
