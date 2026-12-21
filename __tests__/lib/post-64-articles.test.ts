@@ -1,6 +1,12 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { activeContent, publicArticle, readArchiveEntry, readArticle } from '@/lib/post-64-articles'
+import {
+  activeContent,
+  archiveEntry,
+  publicArticle,
+  readArchiveEntry,
+  readArticle,
+} from '@/lib/post-64-articles'
 
 const root = process.env.NEXT_PUBLIC_BASE_PATH
 
@@ -45,17 +51,20 @@ const unsafe = [
   '<noscript><p>fallback</p></noscript>',
 ]
 
-test.each(unsafe)('rejects active or unreviewed content: %s', (body) => {
+test.each(unsafe)('rejects active or unreviewed content on both mounts: %s', (body) => {
   const wrapped = '<article><p>Before</p>' + body + '<p>After</p></article>'
   expect(activeContent(wrapped)).not.toBe('')
-  expect(() => publicArticle('synthetic', wrapped)).toThrow('Unsafe public article: synthetic')
+  for (const base of ['', '/FFC-EX-americanlegionpost64.org']) {
+    process.env.NEXT_PUBLIC_BASE_PATH = base
+    expect(() => publicArticle('synthetic', wrapped)).toThrow('Unsafe public article: synthetic')
+  }
 })
 
 const safe = `<article id="post-1">
 <p>Questions? <a href="/who-we-are/contact-us/">Contact Us</a>, <a href="https://www.legion.org">The American Legion</a>,
 <a href="mailto:admin@americanlegionpost64.org">email</a>, <a href="tel:+14807577779">call</a>
 or go <a href="#top">back to the top</a>. Typing javascript: or onclick= in prose is only text.</p>
-<p><a href='/memorial-wall/'>Memorial Wall</a></p>
+<p><a href="/memorial-wall/">Memorial Wall</a></p>
 <figure><img src="/wp-content/uploads/2024/10/flag.jpg" alt="Flag" width="300" height="200" loading="lazy">
 <figcaption>Flag</figcaption></figure>
 <iframe src="https://www.youtube.com/embed/abc?feature=oembed" title="Video" allowfullscreen></iframe>
@@ -70,6 +79,7 @@ test.each(['', '/FFC-EX-americanlegionpost64.org'])(
     const article = publicArticle('synthetic', safe)
     expect(article).toContain('<a href="' + base + '/who-we-are/contact-us/">Contact Us</a>')
     expect(article).toContain('src="' + base + '/wp-content/uploads/2024/10/flag.jpg"')
+    expect(article).toContain('<a href="' + base + '/memorial-wall/">Memorial Wall</a>')
     expect(article).toContain('href="https://www.legion.org"')
     expect(article).toContain('href="mailto:admin@americanlegionpost64.org"')
     expect(article).toContain('href="tel:+14807577779"')
@@ -78,6 +88,36 @@ test.each(['', '/FFC-EX-americanlegionpost64.org'])(
     expect(article).toContain('data-wordpress-form="987530557"')
   }
 )
+
+// An archive lists a post by cutting its body out of the page at a text marker.
+// Text that is inert in the whole page (a comment, an attribute) must not become
+// active once cut, so the cut-out body is checked as well.
+test.each([
+  '<article id="post-1"><!-- <div class="entry-content"><script>alert(1)</script> -->' +
+    '<div class="entry-content"><p>x</p><!-- end-post-body --></article>',
+  '<article id="post-1"><p title=\'<div class="entry-content"><a href=javascript:alert(1)>x</a>\'>t</p>' +
+    '<div class="entry-content"><p>x</p><!-- end-post-body --></article>',
+])('rejects an archive body that only becomes active once cut out: %s', (page) => {
+  expect(activeContent(page)).toBe('')
+  expect(() => archiveEntry('synthetic', publicArticle('synthetic', page))).toThrow(
+    'Unsafe public article: synthetic'
+  )
+})
+
+// The project-path rewrite reads plain double-quoted site paths. Any other
+// spelling would stay outside the mount, so it stops the build instead.
+test.each([
+  "<a href='/memorial-wall/'>x</a>",
+  '<a href=/memorial-wall/>x</a>',
+  '<img src="&#47;a.png" alt="">',
+])('rejects a site path the project mount would miss: %s', (link) => {
+  process.env.NEXT_PUBLIC_BASE_PATH = ''
+  expect(() => publicArticle('synthetic', '<p>' + link + '</p>')).not.toThrow()
+  process.env.NEXT_PUBLIC_BASE_PATH = '/FFC-EX-americanlegionpost64.org'
+  expect(() => publicArticle('synthetic', '<p>' + link + '</p>')).toThrow(
+    'Unsafe public article: synthetic'
+  )
+})
 
 test('every reviewed article and the shared sidebar pass the check', () => {
   const files = readdirSync(join(process.cwd(), 'src/data/post-64')).filter((file) =>

@@ -30,17 +30,26 @@ export function readArticle(id: string) {
 }
 
 export function publicArticle(id: string, article: string) {
-  const problem = activeContent(article)
-  if (problem) throw new Error('Unsafe public article: ' + id + ' (' + problem + ')')
   // The newsroom listings, like taxonomy archives, contain several long
   // articles in one scroll. Keep a focused link in view as photos load.
   const content = id.startsWith('newsroom--ahwatukee-post-64-press-releases-and-blogs')
     ? article.replace(/<img\b[^>]*>/g, archiveImage)
     : article
-  return markLinkOnly(content).replace(
-    /\b(href|src)="(\/[^"]*)"/g,
-    (_, attr, url) => attr + '="' + assetPath(url) + '"'
+  return checked(
+    id,
+    markLinkOnly(content).replace(
+      /\b(href|src)="(\/[^"]*)"/g,
+      (_, attr, url) => attr + '="' + assetPath(url) + '"'
+    )
   )
+}
+
+// Check the HTML exactly as a page will render it, after every rewrite, so text
+// that was inert in the whole file cannot become active in a cut-out part.
+function checked(id: string, body: string) {
+  const problem = activeContent(body, assetPath(''))
+  if (problem) throw new Error('Unsafe public article: ' + id + ' (' + problem + ')')
+  return body
 }
 
 // The elements and attributes the reviewed articles use. Anything else, active
@@ -58,8 +67,9 @@ const articleAttributes = new Set(
 
 // Checks the body as a browser parses it, so quoting, letter case, character
 // references and spacing cannot hide a script, a handler or a script link.
-// Returns what is wrong, or '' for an inert body.
-export function activeContent(body: string) {
+// With a project mount, site paths must also be inside it. Returns what is
+// wrong, or '' for an inert body.
+export function activeContent(body: string, mount = '') {
   const context = defaultTreeAdapter.createElement('div', html.NS.HTML, [])
   const pending: DefaultTreeAdapterMap['parentNode'][] = [parseFragment(context, body, {})]
   for (let node = pending.pop(); node; node = pending.pop()) {
@@ -71,7 +81,7 @@ export function activeContent(body: string) {
       for (const { name, value } of child.attrs) {
         if (!articleAttributes.has(name) && !/^(?:aria|data)-[a-z0-9-]+$/.test(name))
           return element + ' ' + name
-        if ((name === 'href' || name === 'src') && !safeUrl(name, value))
+        if ((name === 'href' || name === 'src') && !safeUrl(name, value, mount))
           return element + ' ' + name + '="' + value + '"'
       }
       pending.push(child)
@@ -83,9 +93,13 @@ export function activeContent(body: string) {
 // Site paths and fragments, and web, email and phone links. Images and embeds
 // load only over HTTPS. A browser drops surrounding spaces and control
 // characters, and tabs and newlines inside a URL, before it reads the scheme.
-function safeUrl(name: string, value: string) {
+function safeUrl(name: string, value: string, mount: string) {
   const url = value.replace(/^[\0-\x20]+|[\0-\x20]+$/g, '').replace(/[\t\n\r]/g, '')
-  if (/^\/(?![/\\])/.test(url) || (name === 'href' && url.startsWith('#'))) return true
+  // A site path, inside the mount, that a browser won't read as another host
+  // ("//host" or "/\\host"), on either export mount.
+  if (url.startsWith('/'))
+    return url.startsWith(mount + '/') && /^\/(?![/\\])/.test(url.slice(mount.length))
+  if (name === 'href' && url.startsWith('#')) return true
   const scheme = /^([a-z][a-z\d+.-]*):/i.exec(url)?.[1].toLowerCase() ?? ''
   return name === 'src' ? scheme === 'https' : ['https', 'http', 'mailto', 'tel'].includes(scheme)
 }
@@ -131,9 +145,9 @@ export function readArchiveSidebar(path: string) {
     return link.replace('<a ', '<a aria-current="' + state + '" ')
   })
   if (!label) throw new Error('Missing category label for ' + path)
-  return marked.replace(
-    'Select Category</summary>',
-    () => 'Select Category — ' + label + '</summary>'
+  return checked(
+    'blog-sidebar',
+    marked.replace('Select Category</summary>', () => 'Select Category — ' + label + '</summary>')
   )
 }
 
@@ -154,7 +168,10 @@ function archiveImage(tag: string) {
 // an article (National Poppy Day), a trailing byline or project navigation.
 // Never take the rest of the page or a second copy of its sidebar.
 export function readArchiveEntry(id: string) {
-  const source = readArticle(id)
+  return archiveEntry(id, readArticle(id))
+}
+
+export function archiveEntry(id: string, source: string) {
   const post = source.match(/<article\b[^>]*\sid="(post-\d+)"/)?.[1]
   const start = '<div class="entry-content">'
   const end = '<!-- end-post-body -->'
@@ -189,5 +206,5 @@ export function readArchiveEntry(id: string) {
         : ' data-divi-level="' + level + '"'
       return '<' + tag + attributes + style + '>'
     })
-  return { post, body }
+  return { post, body: checked(id, body) }
 }
