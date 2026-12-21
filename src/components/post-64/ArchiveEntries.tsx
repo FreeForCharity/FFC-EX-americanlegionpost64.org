@@ -81,6 +81,8 @@ function Article({ item }: { item: ReturnType<typeof member> }) {
         )}
       </p>
       <div className="entry-content" dangerouslySetInnerHTML={{ __html: body }} />
+      {/* As on live, the newsletter's bottom trigger ends each archive entry. */}
+      <span className="et_bloom_bottom_trigger" />
     </article>
   )
 }

@@ -5,6 +5,7 @@ import { PostLink } from '@/components/post-64/PostLink'
 import { FooterCopy } from '@/components/post-64/FooterCopy'
 import { SocialLinks } from '@/components/post-64/PostNavigation'
 import { postFonts } from '@/components/post-64/PostFonts'
+import { Newsletter } from '@/components/post-64/Newsletter'
 import { assetPath } from '@/lib/assetPath'
 import styles from './Organization.module.css'
 
@@ -243,6 +244,9 @@ export default function OrganizationPage() {
         <h2>We’ve Been Helping Veterans in the Ahwatukee Community for Over 32 Years!</h2>
       </div>
       <FooterCopy id="who-we-are--our-organization--footer-copy" />
+      {/* Where the live page ends its content, before the theme footer. */}
+      <span className="et_bloom_bottom_trigger" />
+      <Newsletter path="/who-we-are/our-organization/" />
     </main>
   )
 }

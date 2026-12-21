@@ -13,8 +13,9 @@ export function showsNewsletter(path: string) {
 }
 
 export interface NewsletterSignup {
-  // The "action" address of the list's Mailchimp sign-up form:
-  // https://<account>.us<N>.list-manage.com/subscribe/post?u=<user>&id=9d31dd9d1c
+  // The "action" address of the list's Mailchimp sign-up form, as Mailchimp's
+  // embed code gives it (an &amp; is read as &):
+  // https://<account>.us<N>.list-manage.com/subscribe/post?u=<user>&id=9d31dd9d1c&f_id=<form>
   action: string
 }
 
@@ -31,8 +32,9 @@ export function newsletterSignup(value: unknown, testBuild = false): NewsletterS
   const keys = Object.keys(value)
   if (keys.length === 0) return null
   if (keys.length !== 1 || keys[0] !== 'action') fail('only "action" is allowed')
-  const { action } = value as { action: unknown }
-  if (typeof action !== 'string') fail('"action" must be a string')
+  const given = (value as { action: unknown }).action
+  if (typeof given !== 'string') fail('"action" must be a string')
+  const action = given.trim().replaceAll('&amp;', '&')
   let url: URL
   try {
     url = new URL(action)
@@ -46,9 +48,12 @@ export function newsletterSignup(value: unknown, testBuild = false): NewsletterS
   if (url.hostname.startsWith('fixture.') && !testBuild)
     fail('a fictional test form is not allowed outside a test build')
   if (url.pathname !== '/subscribe/post') fail('"action" must end in /subscribe/post')
-  const params = [...url.searchParams.keys()].sort()
-  if (params.join() !== 'id,u') fail('"action" must have only the u and id values')
+  const params = [...url.searchParams.keys()].sort().join()
+  if (params !== 'id,u' && params !== 'f_id,id,u')
+    fail('"action" must have only the u, id and f_id values')
   if (!/^[0-9a-f]{10,32}$/.test(url.searchParams.get('u')!)) fail('"u" is not a Mailchimp account')
+  if (url.searchParams.has('f_id') && !/^[0-9a-f]{6,32}$/.test(url.searchParams.get('f_id')!))
+    fail('"f_id" is not a Mailchimp form')
   if (url.searchParams.get('id') !== newsletterListId)
     fail('"id" must be the live list ' + newsletterListId)
   return { action }
@@ -74,14 +79,73 @@ export function signupRequest(
   return url.href
 }
 
-// Mailchimp's errors start with a field number ("0 - ") and may contain markup.
-export function signupError(message: unknown) {
-  const text = typeof message === 'string' ? message : ''
-  return (
-    text
-      .replace(/^\d+ - /, '')
-      .replace(/<[^>]*>/g, '')
-      .replace(/\s+/g, ' ')
-      .trim() || 'Invalid input. Please try again.'
+// WordPress's sanitize_email() and is_email(), which Bloom runs on the address
+// before it calls Mailchimp. An address they refuse gets "Invalid email".
+const wordpressWhitespace = ' \t\n\r\0\x0B'
+function trimChars(text: string, chars: string) {
+  let start = 0
+  let end = text.length
+  while (start < end && chars.includes(text[start])) start++
+  while (end > start && chars.includes(text[end - 1])) end--
+  return text.slice(start, end)
+}
+const localChars = /[^a-zA-Z0-9!#$%&'*+/=?^_`{|}~.-]/g
+
+// PHP's strlen() counts UTF-8 bytes.
+function byteLength(text: string) {
+  let bytes = 0
+  for (const char of text) {
+    const code = char.codePointAt(0)!
+    bytes += code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4
+  }
+  return bytes
+}
+
+function sanitizeEmail(email: string) {
+  if (byteLength(email) < 6 || email.indexOf('@', 1) < 0) return ''
+  const at = email.indexOf('@')
+  const local = email.slice(0, at).replace(localChars, '')
+  if (local === '') return ''
+  let domain = email.slice(at + 1).replace(/\.{2,}/g, '')
+  domain = trimChars(domain, wordpressWhitespace + '.')
+  if (domain === '') return ''
+  const subs = domain.split('.')
+  if (subs.length < 2) return ''
+  const kept = subs
+    .map((sub) => trimChars(sub, wordpressWhitespace + '-').replace(/[^a-z0-9-]+/gi, ''))
+    .filter((sub) => sub !== '')
+  if (kept.length < 2) return ''
+  return local + '@' + kept.join('.')
+}
+
+function isEmail(email: string) {
+  if (email.length < 6 || email.indexOf('@', 1) < 0) return false
+  const at = email.indexOf('@')
+  const local = email.slice(0, at)
+  const domain = email.slice(at + 1)
+  if (!/^[a-zA-Z0-9!#$%&'*+/=?^_`{|}~.-]+$/.test(local)) return false
+  if (/\.{2,}/.test(domain) || trimChars(domain, wordpressWhitespace + '.') !== domain) return false
+  const subs = domain.split('.')
+  if (subs.length < 2) return false
+  return subs.every(
+    (sub) => trimChars(sub, wordpressWhitespace + '-') === sub && /^[a-z0-9-]+$/i.test(sub)
   )
+}
+
+export function wordpressAcceptsEmail(email: string) {
+  return isEmail(sanitizeEmail(email))
+}
+
+// What Bloom's Mailchimp connection shows for each answer: an address already
+// on the list counts as a sign-up, too many recent sign-ups has its own
+// message, and any other problem shows one general message.
+export function signupOutcome(reply: { result?: unknown; msg?: unknown }) {
+  const message = typeof reply.msg === 'string' ? reply.msg : ''
+  if (reply.result === 'success' || /is already subscribed/i.test(message)) return { ok: true }
+  if (/signed up to a lot of lists|too many recent signup requests/i.test(message))
+    return {
+      ok: false,
+      error: 'You have signed up to a lot of lists very recently, please try again later',
+    }
+  return { ok: false, error: 'An error occurred, please try later.' }
 }

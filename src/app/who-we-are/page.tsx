@@ -463,6 +463,8 @@ export default function WhoWeArePage() {
       <PostFigures />
       <FooterCopy id="who-we-are--footer-copy" />
       <LearnMore />
+      {/* Where the live page ends its content, before the theme footer. */}
+      <span className="et_bloom_bottom_trigger" />
       <ContactUs />
       <Newsletter path="/who-we-are/" />
     </main>

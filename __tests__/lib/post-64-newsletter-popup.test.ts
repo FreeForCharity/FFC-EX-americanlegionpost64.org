@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs'
 import {
   newsletterSignup,
   showsNewsletter,
-  signupError,
+  signupOutcome,
   signupRequest,
   subscribedCookie,
+  wordpressAcceptsEmail,
 } from '@/lib/post-64-newsletter-popup'
 import { loadNewsletterSignup } from '@/lib/post-64-newsletter-signup'
 
@@ -55,6 +56,13 @@ test('a Mailchimp form for the live list is accepted', () => {
   expect(newsletterSignup({ action: real })).toEqual({ action: real })
 })
 
+test('the action is accepted as Mailchimp’s embed code writes it', () => {
+  const embedded = real.replace('&', '&amp;') + '&amp;f_id=00e5c2e1f0'
+  expect(newsletterSignup({ action: ' ' + embedded + ' ' })).toEqual({
+    action: real + '&f_id=00e5c2e1f0',
+  })
+})
+
 test.each<[unknown, string]>([
   [[], 'must hold an object'],
   [null, 'must hold an object'],
@@ -72,8 +80,10 @@ test.each<[unknown, string]>([
   [{ action: real.replace('post.us21.', '') }, 'Mailchimp'],
   [{ action: fictional }, 'fictional test form'],
   [{ action: real.replace('/subscribe/post', '/subscribe') }, '/subscribe/post'],
-  [{ action: real + '&f_id=1' }, 'only the u and id'],
-  [{ action: real.replace('u=0123456789abcdef01234567&', '') }, 'only the u and id'],
+  [{ action: real + '&f_id=xyz123' }, 'not a Mailchimp form'],
+  [{ action: real + '&x=1' }, 'only the u, id and f_id'],
+  [{ action: real + '&f_id=00e5c2e1f0&x=1' }, 'only the u, id and f_id'],
+  [{ action: real.replace('u=0123456789abcdef01234567&', '') }, 'only the u, id and f_id'],
   [{ action: real.replace('0123456789abcdef01234567', 'not-hex') }, 'not a Mailchimp account'],
   [{ action: real.replace('9d31dd9d1c', 'ffffffffff') }, 'live list 9d31dd9d1c'],
 ])('refuses %j', (value, message) => {
@@ -100,12 +110,53 @@ test('the request goes to the same list, the way Mailchimp’s own forms send it
   })
 })
 
-test('Mailchimp errors are shown as plain text without the field number', () => {
-  expect(signupError('0 - An email address must contain a single @.')).toBe(
-    'An email address must contain a single @.'
+test('the form id from the embed code is sent along', () => {
+  const url = new URL(
+    signupRequest(real + '&f_id=00e5c2e1f0', { first: '', last: '', email: 'a@b.co' }, 'cb2')
   )
-  expect(signupError('pat@example.org is already subscribed. <a href="https://x">Update</a>')).toBe(
-    'pat@example.org is already subscribed. Update'
-  )
-  expect(signupError(undefined)).toBe('Invalid input. Please try again.')
+  expect(url.searchParams.get('f_id')).toBe('00e5c2e1f0')
+})
+
+// WordPress's sanitize_email() then is_email(), as Bloom runs them.
+test.each<[string, boolean]>([
+  ['pat@example.org', true],
+  ['pat+news@mail.example.org', true],
+  ['p a t@example.org', true],
+  ['pat@exa_mple.org', true],
+  ['a@b.co', true],
+  ['a@b.c', false],
+  ['pat@example', false],
+  ['@example.org', false],
+  ['pat example.org', false],
+  ['pat@-.org', false],
+  ['pat@x.$-org', false],
+  ['ü@example.org', false],
+  ['', false],
+])('WordPress accepts %j: %s', (email, accepted) => {
+  expect(wordpressAcceptsEmail(email)).toBe(accepted)
+})
+
+test('answers show what Bloom’s Mailchimp connection shows', () => {
+  expect(signupOutcome({ result: 'success', msg: 'Thank you for subscribing!' })).toEqual({
+    ok: true,
+  })
+  expect(
+    signupOutcome({
+      result: 'error',
+      msg: 'pat@example.org is already subscribed to list Ahwatukee Post 64. <a href="https://x">Click here to update your profile</a>',
+    })
+  ).toEqual({ ok: true })
+  expect(
+    signupOutcome({ result: 'error', msg: 'Recipient "x" has too many recent signup requests' })
+  ).toEqual({
+    ok: false,
+    error: 'You have signed up to a lot of lists very recently, please try again later',
+  })
+  expect(
+    signupOutcome({ result: 'error', msg: '0 - An email address must contain a single @.' })
+  ).toEqual({
+    ok: false,
+    error: 'An error occurred, please try later.',
+  })
+  expect(signupOutcome({})).toEqual({ ok: false, error: 'An error occurred, please try later.' })
 })

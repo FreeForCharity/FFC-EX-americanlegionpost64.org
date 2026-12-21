@@ -10,6 +10,8 @@ const file = process.env.POST64_NEWSLETTER_SIGNUP
 const mount = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const shots = process.env.POST64_NEWSLETTER_SHOTS
 test.skip(!file, 'Needs a build with a fictional newsletter sign-up form')
+// Start as a new visitor, without the signed-up cookie the other tests carry.
+test.use({ storageState: { cookies: [], origins: [] } })
 
 const action = file ? new URL(JSON.parse(readFileSync(file, 'utf8')).action) : undefined
 const cookie = 'et_bloom_subscribed_to_optin_29d31dd9d1c'
@@ -46,18 +48,32 @@ async function guard(page: Page, baseURL: string, reply = { result: 'success', m
   return seen
 }
 
+const popup = (page: Page) => page.locator('body > .et_bloom > .et_bloom_popup')
+
 async function open(page: Page, path: string) {
   await page.clock.install()
   const response = await page.goto(mount + path)
   expect(response?.status()).toBe(200)
-  const decline = page.getByRole('button', { name: 'Decline All' })
-  if (await decline.isVisible()) await decline.click()
 }
 
-const popup = (page: Page) => page.locator('body > .et_bloom > .et_bloom_popup')
+// Live holds the pop-up back until the visitor's first key, click, mouse move,
+// wheel or touch. Wait for the page to hydrate and its fonts to load, and decline
+// the cookie banner; then a mouse move starts the 8 seconds and fixes where the
+// end of the page is, as on live.
+async function visit(page: Page, path: string) {
+  await open(page, path)
+  await expect(popup(page)).toBeAttached()
+  await page.waitForLoadState('networkidle')
+  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+  await page.waitForTimeout(300)
+  // A plain click event: Playwright's own click would first scroll the sticky
+  // banner into view, which a visitor's click doesn't do.
+  const decline = page.getByRole('button', { name: 'Decline All' })
+  if (await decline.isVisible()) await decline.dispatchEvent('click')
+  await expect(decline).toBeHidden()
+  await page.mouse.move(1, 1)
+}
 
-// The pop-up starts its 8-second timer once the page has hydrated. Wait for it to
-// be in the page, and give its effect a moment, before moving the page clock.
 // Screenshots for review, with the pop-up's 1-second fade-in finished.
 async function shoot(page: Page, name: string) {
   if (!shots) return
@@ -65,9 +81,10 @@ async function shoot(page: Page, name: string) {
   await page.screenshot({ path: join(shots, name), animations: 'disabled' })
 }
 
-async function armed(page: Page) {
-  await expect(popup(page)).toBeAttached()
-  await page.waitForTimeout(300)
+async function subscribe(page: Page, email: string) {
+  const box = popup(page)
+  await box.getByPlaceholder('Email').fill(email)
+  await box.getByRole('button', { name: 'SUBSCRIBE!' }).click()
 }
 
 test('home shows the live pop-up 8 seconds in, and a sign-up reaches the Post’s list', async ({
@@ -75,8 +92,7 @@ test('home shows the live pop-up 8 seconds in, and a sign-up reaches the Post’
   baseURL,
 }) => {
   const seen = await guard(page, baseURL!)
-  await open(page, '/')
-  await armed(page)
+  await visit(page, '/')
   await expect(popup(page)).toBeHidden()
   await page.clock.fastForward(7000)
   await expect(popup(page)).toBeHidden()
@@ -97,6 +113,19 @@ test('home shows the live pop-up 8 seconds in, and a sign-up reaches the Post’
   await expect(header).toHaveCSS('background-color', 'rgb(0, 40, 104)')
   await expect(box.locator('button')).toHaveCSS('background-color', 'rgb(191, 10, 48)')
   await expect(box.locator('h2').first()).toHaveCSS('font-family', /PT Sans/)
+  // Live loads PT Sans bold, so the heading uses the real bold face.
+  expect(
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      return (
+        document.fonts.check('700 30px "PT Sans"') &&
+        [...document.fonts].some(
+          (face) =>
+            face.family.includes('PT Sans') && face.weight === '700' && face.status === 'loaded'
+        )
+      )
+    })
+  ).toBe(true)
   const rect = await box.boundingBox()
   const size = page.viewportSize()!
   expect(rect!.y).toBeGreaterThanOrEqual(0)
@@ -139,27 +168,58 @@ for (const path of ['/support-veterans/donate/', '/support-veterans/peter-h-meie
     await open(page, path)
     await page.waitForLoadState('networkidle')
     await page.waitForTimeout(300)
-    await page.clock.fastForward(10000)
+    await page.mouse.move(1, 1)
+    await page.clock.fastForward(30000)
     await expect(popup(page)).toHaveCount(0)
     await expect(page.locator('link[href$="/post-64/newsletter/bloom.min.css"]')).toHaveCount(0)
   })
 }
 
-for (const path of ['/memorial-wall/', '/who-we-are/', '/topics/community-events/', '/tag/2026/']) {
+for (const path of [
+  '/memorial-wall/',
+  '/who-we-are/',
+  '/who-we-are/our-organization/',
+  '/topics/community-events/',
+  '/tag/2026/',
+]) {
   test(`${path} shows the pop-up, as on live`, async ({ page, baseURL }) => {
     await guard(page, baseURL!)
-    await open(page, path)
-    await armed(page)
+    await visit(page, path)
     await page.clock.fastForward(8000)
     await expect(popup(page)).toBeVisible()
   })
 }
 
-test('reaching the end of the page opens it without waiting', async ({ page, baseURL }) => {
+test('scrolling with the wheel to the end of the page opens it without waiting', async ({
+  page,
+  baseURL,
+}) => {
   await guard(page, baseURL!)
   await open(page, '/')
-  await armed(page)
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  await expect(popup(page)).toBeAttached()
+  await page.waitForTimeout(300)
+  await page.mouse.move(400, 300)
+  await page.mouse.wheel(0, 100000)
+  await expect(popup(page)).toBeVisible()
+})
+
+test('on a post it opens where the post ends, as on live, before the footer', async ({
+  page,
+  baseURL,
+}) => {
+  await guard(page, baseURL!)
+  await visit(page, '/2019-boys-state/')
+  const trigger = page.locator('#et-main-area .et_bloom_bottom_trigger')
+  await expect(trigger).toHaveCount(1)
+  const end = await trigger.evaluate((element) => {
+    const top = element.getBoundingClientRect().top + window.scrollY
+    const footer = document.querySelector('footer')
+    return { top, footer: footer ? footer.getBoundingClientRect().top + window.scrollY : Infinity }
+  })
+  expect(end.top).toBeLessThan(end.footer)
+  await page.evaluate((top) => window.scrollTo(0, top - window.innerHeight - 40), end.top)
+  await expect(popup(page)).toBeHidden()
+  await page.evaluate((top) => window.scrollTo(0, top - window.innerHeight + 40), end.top)
   await expect(popup(page)).toBeVisible()
 })
 
@@ -168,8 +228,7 @@ test('the close button removes it until the next page, by mouse or keyboard', as
   baseURL,
 }) => {
   await guard(page, baseURL!)
-  await open(page, '/memorial-wall/')
-  await armed(page)
+  await visit(page, '/memorial-wall/')
   await page.clock.fastForward(8000)
   await popup(page).locator('.et_bloom_close_button').click()
   await page.clock.fastForward(400)
@@ -178,7 +237,9 @@ test('the close button removes it until the next page, by mouse or keyboard', as
   await expect(popup(page)).toHaveCount(0)
 
   await page.reload()
-  await armed(page)
+  await expect(popup(page)).toBeAttached()
+  await page.waitForTimeout(300)
+  await page.mouse.move(2, 2)
   await page.clock.fastForward(8000)
   const close = popup(page).getByRole('button', { name: 'Close' })
   await close.focus()
@@ -187,31 +248,51 @@ test('the close button removes it until the next page, by mouse or keyboard', as
   await expect(popup(page)).toHaveCount(0)
 })
 
-test('a problem from the list is shown above the fields', async ({ page, baseURL }) => {
+test('an address WordPress refuses shows "Invalid email" and is not sent', async ({
+  page,
+  baseURL,
+}) => {
+  const seen = await guard(page, baseURL!)
+  await visit(page, '/')
+  await page.clock.fastForward(8000)
+  await subscribe(page, 'pat')
+  await expect(popup(page).locator('.et_bloom_error_message')).toHaveText('Invalid email')
+  await subscribe(page, '')
+  await expect(popup(page).getByPlaceholder('Email')).toHaveClass('et_bloom_warn_field')
+  expect(seen.signups).toHaveLength(0)
+})
+
+test('a problem from the list shows Bloom’s message above the fields', async ({
+  page,
+  baseURL,
+}) => {
+  await guard(page, baseURL!, { result: 'error', msg: 'This email cannot be added to this list.' })
+  await visit(page, '/')
+  await page.clock.fastForward(8000)
+  await subscribe(page, 'pat@example.org')
+  await expect(popup(page).locator('.et_bloom_error_message')).toHaveText(
+    'An error occurred, please try later.'
+  )
+})
+
+test('an address already on the list is thanked, as on live', async ({ page, baseURL }) => {
   await guard(page, baseURL!, {
     result: 'error',
-    msg: '0 - An email address must contain a single @.',
+    msg: 'pat@example.org is already subscribed to list Ahwatukee Post 64. <a href="https://x">Click here to update your profile</a>',
   })
-  await open(page, '/')
-  await armed(page)
+  await visit(page, '/')
   await page.clock.fastForward(8000)
-  const box = popup(page)
-  await box.getByPlaceholder('Email').fill('pat')
-  await box.getByRole('button', { name: 'SUBSCRIBE!' }).click()
-  await expect(box.locator('.et_bloom_error_message')).toHaveText(
-    'An email address must contain a single @.'
-  )
-  await box.getByPlaceholder('Email').fill('')
-  await box.getByRole('button', { name: 'SUBSCRIBE!' }).click()
-  await expect(box.getByPlaceholder('Email')).toHaveClass('et_bloom_warn_field')
+  await subscribe(page, 'pat@example.org')
+  await expect(popup(page).locator('.et_bloom_success_message')).toBeVisible()
+  const cookies = await page.context().cookies()
+  expect(cookies.find((item) => item.name === cookie)?.value).toBe('true')
 })
 
 for (const width of [320, 375, 414]) {
   test(`fits a ${width}px phone`, async ({ page, baseURL }) => {
     await page.setViewportSize({ width, height: 740 })
     await guard(page, baseURL!)
-    await open(page, '/')
-    await armed(page)
+    await visit(page, '/')
     await page.clock.fastForward(8000)
     const box = popup(page).locator('.et_bloom_form_container')
     await expect(box).toBeVisible()

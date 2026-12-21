@@ -20,8 +20,17 @@ async function settle() {
   await act(async () => {})
 }
 
+// Live holds Bloom back until the visitor's first key, click, mouse move, wheel
+// or touch.
+function interact(type = 'mousemove') {
+  act(() => {
+    window.dispatchEvent(new Event(type))
+  })
+}
+
 function open() {
   render(<NewsletterPopup action={action} />)
+  interact()
   act(() => jest.advanceTimersByTime(8000))
   return popup()!
 }
@@ -46,7 +55,7 @@ describe('newsletter pop-up', () => {
     document.cookie = cookie + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'
   })
 
-  test('has the live wording and stays hidden for the first 8 seconds', () => {
+  test('has the live wording and opens 8 seconds after the visitor first moves', () => {
     render(<NewsletterPopup action={action} />)
     const element = popup()!
     expect(element.parentElement!.className).toBe('et_bloom')
@@ -55,7 +64,9 @@ describe('newsletter pop-up', () => {
       'Subscribe To Our NewsletterJoin our mailing list to receive our monthly newsletter.' +
         'SUBSCRIBE!You have Successfully Subscribed!Veterans Helping Veterans'
     )
+    act(() => jest.advanceTimersByTime(5000))
     expect(element.className).not.toContain('et_bloom_visible')
+    interact()
     act(() => jest.advanceTimersByTime(7999))
     expect(element.className).not.toContain('et_bloom_visible')
     act(() => jest.advanceTimersByTime(1))
@@ -63,11 +74,40 @@ describe('newsletter pop-up', () => {
     expect(document.body.classList).toContain('et_bloom_popup_active')
   })
 
+  test('with no visitor activity it starts 20 seconds into the page, as live does', () => {
+    render(<NewsletterPopup action={action} />)
+    const start = Math.max(0, 20000 - performance.now())
+    act(() => jest.advanceTimersByTime(start + 7999))
+    expect(popup()!.className).not.toContain('et_bloom_visible')
+    act(() => jest.advanceTimersByTime(1))
+    expect(popup()!.className).toContain('et_bloom_visible')
+  })
+
+  test.each(['keydown', 'mousedown', 'wheel', 'touchmove', 'touchstart', 'touchend'])(
+    '%s starts it too',
+    (type) => {
+      render(<NewsletterPopup action={action} />)
+      interact(type)
+      act(() => jest.advanceTimersByTime(8000))
+      expect(popup()!.className).toContain('et_bloom_visible')
+    }
+  )
+
+  test('so does showing or hiding the tab', () => {
+    render(<NewsletterPopup action={action} />)
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+    act(() => jest.advanceTimersByTime(8000))
+    expect(popup()!.className).toContain('et_bloom_visible')
+  })
+
   test('opens straight away when the visitor scrolls to the bottom trigger', () => {
     document.body.innerHTML = '<span class="et_bloom_bottom_trigger"></span>'
     const trigger = document.querySelector('.et_bloom_bottom_trigger')!
     trigger.getBoundingClientRect = () => ({ top: 2000 }) as DOMRect
     render(<NewsletterPopup action={action} />)
+    interact('wheel')
     act(() => {
       window.scrollY = 600
       window.dispatchEvent(new Event('scroll'))
@@ -137,13 +177,39 @@ describe('newsletter pop-up', () => {
     expect(popup()).toBeNull()
   })
 
-  test('a problem from the list shows its message above the fields', async () => {
+  test('an address WordPress refuses shows "Invalid email", as on live', () => {
     open()
     fill('pat')
-    answer({ result: 'error', msg: '0 - An email address must contain a single @.' })
+    expect(request()).toBeNull()
+    expect(document.querySelector('form .et_bloom_error_message')!.textContent).toBe(
+      'Invalid email'
+    )
+    expect(document.querySelector('.et_bloom_form_header')!.className).toContain(
+      'et_bloom_with_error'
+    )
+  })
+
+  test('an address already on the list counts as a sign-up, as on live', async () => {
+    open()
+    fill('pat@example.org')
+    answer({
+      result: 'error',
+      msg: 'pat@example.org is already subscribed to list Ahwatukee Post 64. <a href="https://x">Click here to update your profile</a>',
+    })
+    await settle()
+    expect(document.querySelector('.et_bloom_success_message')!.className).toContain(
+      'et_bloom_animate_message'
+    )
+    expect(document.cookie).toContain(cookie + '=true')
+  })
+
+  test('a problem from the list shows Bloom’s message above the fields', async () => {
+    open()
+    fill('pat@example.org')
+    answer({ result: 'error', msg: 'This email cannot be added to this list.' })
     await settle()
     expect(document.querySelector('form .et_bloom_error_message')!.textContent).toBe(
-      'An email address must contain a single @.'
+      'An error occurred, please try later.'
     )
     expect(document.querySelector('.et_bloom_form_header')!.className).toContain(
       'et_bloom_with_error'

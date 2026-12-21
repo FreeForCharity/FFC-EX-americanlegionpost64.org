@@ -65,6 +65,25 @@ export default defineConfig({
     baseURL: 'http://localhost:3000',
     // Collect trace when retrying the failed test
     trace: 'on-first-retry',
+    // Once the Post's Mailchimp sign-up form is set, Post 64 pages show the
+    // newsletter pop-up. The Bloom plugin's own cookie marks the test visitor as
+    // signed up so it stays out of other checks; tests/post-64-newsletter.spec.ts
+    // starts without it.
+    storageState: {
+      cookies: [
+        {
+          name: 'et_bloom_subscribed_to_optin_29d31dd9d1c',
+          value: 'true',
+          domain: 'localhost',
+          path: '/',
+          expires: -1,
+          httpOnly: false,
+          secure: false,
+          sameSite: 'Lax',
+        },
+      ],
+      origins: [],
+    },
   },
 
   // Configure projects for different browsers

@@ -11,14 +11,6 @@ const mount = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const shots = process.env.POST64_ZEFFY_SHOTS
 test.skip(!file, 'Needs a build with fictional Zeffy campaigns')
 
-// The fixture build also has the newsletter pop-up. Bloom's own cookie marks this
-// visitor as signed up, so the pop-up stays out of these checks.
-test.beforeEach(async ({ context, baseURL }) => {
-  await context.addCookies([
-    { name: 'et_bloom_subscribed_to_optin_29d31dd9d1c', value: 'true', url: baseURL! },
-  ])
-})
-
 const fictional = file ? JSON.parse(readFileSync(file, 'utf8')) : {}
 const embed = 'https://www.zeffy.com/embed/donation-form/'
 const pageUrl = 'https://www.zeffy.com/en-US/donation-form/'

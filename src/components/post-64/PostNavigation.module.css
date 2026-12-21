@@ -1,5 +1,5 @@
 /* Packaged copies of the faces the live site loads, under Divi's family names:
-   Open Sans 400/700, Rubik 500/700, Nanum Myeongjo 400/700/800, PT Sans 400,
+   Open Sans 400/700, Rubik 500/700, Nanum Myeongjo 400/700/800, PT Sans 400/700,
    Arimo 700 and the Divi ETmodules icon font. The live site has no Open Sans 500
    or 600 face, so text set to those weights renders with 400 or 700; declaring
    the same faces keeps that. Declared here because every page has the header. */
@@ -25,6 +25,12 @@
   font-family: 'PT Sans';
   src: url('../../fonts/pt-sans/pt-sans-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PT Sans';
+  src: url('../../fonts/pt-sans/pt-sans-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {

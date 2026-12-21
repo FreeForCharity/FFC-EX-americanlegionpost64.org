@@ -104,7 +104,12 @@ export function Archive() {
 
 export function PublicPage({ path }: { path: string }) {
   const page = findPage(path)
-  const article = readArticle(page.id)
+  // The export marks where each post's body ends; live has the newsletter
+  // pop-up's bottom trigger there.
+  const article = readArticle(page.id).replace(
+    '<!-- end-post-body -->',
+    '<span class="et_bloom_bottom_trigger"></span>'
+  )
   const usedCss = usedCssHref(page.id)
   return (
     <main className={postFonts + ' ' + styles.page}>

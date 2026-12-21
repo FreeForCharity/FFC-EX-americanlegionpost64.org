@@ -13,20 +13,34 @@ import { createPortal } from 'react-dom'
 import {
   newsletterListId,
   newsletterOptin,
-  signupError,
+  signupOutcome,
   signupRequest,
   subscribedCookie,
+  wordpressAcceptsEmail,
 } from '@/lib/post-64-newsletter-popup'
 
 // The live newsletter pop-up: the same markup, classes and steps as the Bloom
 // plugin's script (bloom/js/custom.js) as the live site served it on 21 Dec 2026.
-// - It opens 8 seconds after the page loads, or when the visitor scrolls to the
+// - The live site holds Bloom's script back until the visitor first presses a
+//   key, clicks, moves the mouse, scrolls with a wheel or touches the screen, or
+//   the tab is shown or hidden, or 20 seconds after the page starts loading.
+// - From then on it opens 8 seconds later, or when the visitor scrolls to the
 //   page's bottom trigger, whichever comes first, on every page view.
 // - The close button removes it until the next page.
 // - A sign-up shows "You have Successfully Subscribed!", is remembered for 365
 //   days with Bloom's own cookie, and closes the pop-up 1.4 seconds later.
-// - An empty email only marks the field; any other problem shows the list's
-//   message above the fields. A request that fails shows nothing, as on live.
+// - An empty email only marks the field; other problems show Bloom's messages
+//   above the fields. A request that fails shows nothing, as on live.
+const startEvents = [
+  'keydown',
+  'mousedown',
+  'mousemove',
+  'wheel',
+  'touchmove',
+  'touchstart',
+  'touchend',
+] as const
+const startTimeout = 20000
 const openDelay = 8000
 const exitAnimation = 400
 const autoClose = 1400
@@ -70,19 +84,34 @@ function jsonp(address: (callback: string) => string) {
   })
 }
 
-// Bloom's define_popup_position for this pop-up, a bottom form with a border.
-function position(popup: HTMLElement, justLoaded: boolean) {
+// jQuery's .height(): the content box, without padding or border.
+function contentHeight(element: HTMLElement) {
+  const style = getComputedStyle(element)
+  const edges = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth'] as const
+  return edges.reduce(
+    (height, edge) => height - (parseFloat(style[edge]) || 0),
+    element.getBoundingClientRect().height
+  )
+}
+
+// Bloom's define_popup_position for this pop-up, a bottom form: opening adds
+// 5px to the measured height, as live does.
+function position(popup: HTMLElement, opening: boolean) {
   const container = popup.querySelector<HTMLElement>('.et_bloom_form_container')
   const wrapper = popup.querySelector<HTMLElement>('.et_bloom_form_container_wrapper')
   const header = popup.querySelector<HTMLElement>('.et_bloom_form_header')
   const content = popup.querySelector<HTMLElement>('.et_bloom_form_content')
   if (!container || !wrapper || !header || !content) return
-  const maxHeight = viewport() - 40
-  container.style.maxHeight = maxHeight + 'px'
-  container.style.top = viewport() / 2 - container.clientHeight / 2 + 'px'
-  wrapper.style.maxHeight = maxHeight - 20 + 'px'
-  const height = header.clientHeight + content.clientHeight + 30 + (justLoaded ? 5 : 0)
-  wrapper.classList.toggle('et_bloom_vertical_scroll', height > maxHeight)
+  const room = viewport() - 40
+  header.style.height = ''
+  content.style.minHeight = ''
+  wrapper.style.height = ''
+  wrapper.style.maxHeight = ''
+  const height = contentHeight(wrapper) + 30 + (opening ? 5 : 0)
+  wrapper.style.maxHeight = room - 20 + 'px'
+  const top = viewport() / 2 - container.clientHeight / 2
+  if (top > 0) container.style.top = top + 'px'
+  wrapper.classList.toggle('et_bloom_vertical_scroll', room < height)
   document.body.classList.add('et_bloom_popup_active')
 }
 
@@ -112,22 +141,35 @@ export function NewsletterPopup({ action }: { action: string }) {
 
   useEffect(() => {
     if (!active) return
-    const timer = window.setTimeout(show, openDelay)
-    const anchor = document.querySelector('.et_bloom_bottom_trigger')
-    const trigger = anchor
-      ? anchor.getBoundingClientRect().top + window.scrollY
-      : Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - 500
+    let timer = 0
     let triggered = false
+    let trigger = 0
     const scrolled = () => {
       if (!triggered && window.scrollY + viewport() > trigger) {
         triggered = true
         show()
       }
     }
-    window.addEventListener('scroll', scrolled, { passive: true })
+    const start = () => {
+      window.clearTimeout(waiting)
+      startEvents.forEach((name) => window.removeEventListener(name, start))
+      document.removeEventListener('visibilitychange', start)
+      timer = window.setTimeout(show, openDelay)
+      const anchor = document.querySelector('.et_bloom_bottom_trigger')
+      trigger = anchor
+        ? anchor.getBoundingClientRect().top + window.scrollY
+        : Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - 500
+      window.addEventListener('scroll', scrolled, { passive: true })
+    }
+    const waiting = window.setTimeout(start, Math.max(0, startTimeout - performance.now()))
+    startEvents.forEach((name) => window.addEventListener(name, start, { passive: true }))
+    document.addEventListener('visibilitychange', start)
     return () => {
+      window.clearTimeout(waiting)
       window.clearTimeout(timer)
       window.clearTimeout(closer.current)
+      startEvents.forEach((name) => window.removeEventListener(name, start))
+      document.removeEventListener('visibilitychange', start)
       window.removeEventListener('scroll', scrolled)
       document.body.classList.remove('et_bloom_popup_active')
     }
@@ -158,6 +200,11 @@ export function NewsletterPopup({ action }: { action: string }) {
       setWarn(true)
       return
     }
+    if (!wordpressAcceptsEmail(address)) {
+      setError('Invalid email')
+      setHadError(true)
+      return
+    }
     setLoading(true)
     try {
       const fields = {
@@ -165,13 +212,15 @@ export function NewsletterPopup({ action }: { action: string }) {
         last: last.current?.value ?? '',
         email: address,
       }
-      const reply = await jsonp((callback) => signupRequest(action, fields, callback))
-      if (reply.result === 'success') {
+      const outcome = signupOutcome(
+        await jsonp((callback) => signupRequest(action, fields, callback))
+      )
+      if (outcome.ok) {
         remember()
         setDone(true)
         closer.current = window.setTimeout(close, autoClose)
       } else {
-        setError(signupError(reply.msg))
+        setError(outcome.error ?? '')
         setHadError(true)
       }
     } catch {
