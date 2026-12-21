@@ -448,7 +448,7 @@
   font-weight: bold;
   text-decoration: underline;
 }
-/* A confirmed Zeffy campaign in the place of a WordPress form (post-64-zeffy.ts).
+/* The Post's Zeffy form or contact link in the place of a WordPress form (post-64-zeffy.ts).
    Some forms sit inside a heading on a coloured section, so the box sets its own
    text and background, like the Meier memorial form. */
 .page :global(#main-content) :global(.post-zeffy-form) {

@@ -10,12 +10,12 @@ import editor from '@/data/post-64/wordpress-editor.json'
 // emails and the Stripe and PayPal accounts. Each page marks where WordPress shows
 // a form (data-wordpress-form); this loader puts WordPress's own empty placeholder
 // there and asks WordPress to render the form into it, the same way the WordPress
-// page does (Forminator's "load form with AJAX"). Once the Post confirms a Zeffy
-// campaign for Donate or Memorial Wall, that page shows the campaign instead and
-// no longer loads this (src/lib/post-64-zeffy.ts).
+// page does (Forminator's "load form with AJAX"). A form named in
+// src/data/post-64/zeffy-campaigns.json shows the Post's Zeffy instead and no longer
+// loads this (src/lib/post-64-zeffy.ts); today every form is named there.
 //
-// After the domain moves to GitHub Pages, these paths on this origin must still
-// reach WordPress: /wp-admin/admin-ajax.php, /wp-admin/js/editor.min.js,
+// If a form goes back to WordPress after the domain moves to GitHub Pages, these
+// paths on this origin must reach WordPress: /wp-admin/admin-ajax.php, /wp-admin/js/editor.min.js,
 // /wp-content/plugins/forminator/, /wp-content/plugins/forminator-addons-geolocation/
 // (every form's response loads its script) and /wp-includes/ (jQuery and the
 // editor). If WordPress moves to another host instead, change FORMS_BACKEND to that

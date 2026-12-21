@@ -112,6 +112,9 @@ test('direct visits keep the original fragment spellings and the contact popup',
           '[data-zeffy-form="contact"] a[href="https://www.zeffy.com/en-US/organizations/american-legion-23"]'
         )
       ).toHaveCount(1)
+      // White text on the red panel: both links keep their underline.
+      for (const link of await dialog.locator('[data-zeffy-form="contact"] a').all())
+        await expect(link).toHaveCSS('text-decoration-line', 'underline')
       // The WordPress popup lists the VSO at (480) 234-0755 (checked 2026-12-17).
       await expect(dialog.getByRole('link', { name: '(480) 234-0755' })).toHaveAttribute(
         'href',

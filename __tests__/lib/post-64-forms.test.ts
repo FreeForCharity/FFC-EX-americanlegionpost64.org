@@ -23,40 +23,42 @@ const forms: Record<string, string> = {
   '/what-we-do/legislative-priorities/': '987530557',
 }
 
-// Where WordPress puts each form, before Donate and Memorial Wall switch to Zeffy
-// (that switch is tested in post-64-zeffy.test.ts).
-const saved = process.env.POST64_ZEFFY_CAMPAIGNS
-beforeAll(() => {
-  process.env.POST64_ZEFFY_CAMPAIGNS = 'tests/fixtures/post-64-zeffy-none.json'
-})
-afterAll(() => {
-  if (saved === undefined) delete process.env.POST64_ZEFFY_CAMPAIGNS
-  else process.env.POST64_ZEFFY_CAMPAIGNS = saved
-})
-
 function placeholders(html: string) {
   return Array.from(html.matchAll(/data-wordpress-form="([^"]*)"/g), (m) => m[1])
 }
 
-test('every WordPress form keeps its place on the same page, and only there', () => {
-  for (const page of pages) {
-    const found = placeholders(readArticle(page.id))
-    expect([page.path, found]).toEqual([page.path, forms[page.path] ? [forms[page.path]] : []])
-  }
-})
+// Where WordPress puts each form, without the Zeffy forms that now replace them
+// (those are tested in post-64-zeffy.test.ts).
+describe('the WordPress forms', () => {
+  const saved = process.env.POST64_ZEFFY_CAMPAIGNS
+  beforeAll(() => {
+    process.env.POST64_ZEFFY_CAMPAIGNS = 'tests/fixtures/post-64-zeffy-none.json'
+  })
+  afterAll(() => {
+    if (saved === undefined) delete process.env.POST64_ZEFFY_CAMPAIGNS
+    else process.env.POST64_ZEFFY_CAMPAIGNS = saved
+  })
 
-test('each form spot is an inert marker for a known form, with its WordPress styles alongside', () => {
-  expect([...new Set(Object.values(forms))].sort()).toEqual([...wordpressForms].sort())
-  for (const id of wordpressForms) {
-    const page = pages.find(({ path }) => forms[path] === id)!
-    expect(readArticle(page.id)).toContain(
-      `<div class="post-wordpress-form" data-wordpress-form="${id}"></div>`
-    )
-    const css = readFileSync(join(process.cwd(), 'public/post-64/forms', id + '.min.css'), 'utf8')
-    expect(css).toContain('#forminator-module-' + id)
-    expect(css).not.toMatch(/url\(|@import/)
-  }
-  expect(existsSync(join(process.cwd(), 'public/post-64/forms'))).toBe(true)
+  test('every WordPress form keeps its place on the same page, and only there', () => {
+    for (const page of pages) {
+      const found = placeholders(readArticle(page.id))
+      expect([page.path, found]).toEqual([page.path, forms[page.path] ? [forms[page.path]] : []])
+    }
+  })
+
+  test('each form spot is an inert marker for a known form, with its WordPress styles alongside', () => {
+    expect([...new Set(Object.values(forms))].sort()).toEqual([...wordpressForms].sort())
+    for (const id of wordpressForms) {
+      const page = pages.find(({ path }) => forms[path] === id)!
+      expect(readArticle(page.id)).toContain(
+        `<div class="post-wordpress-form" data-wordpress-form="${id}"></div>`
+      )
+      const css = readFileSync(join(process.cwd(), 'public/post-64/forms', id + '.min.css'), 'utf8')
+      expect(css).toContain('#forminator-module-' + id)
+      expect(css).not.toMatch(/url\(|@import/)
+    }
+    expect(existsSync(join(process.cwd(), 'public/post-64/forms'))).toBe(true)
+  })
 })
 
 test('pages carry the WordPress forms, not stand-in notices', () => {

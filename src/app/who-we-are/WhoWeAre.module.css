@@ -501,6 +501,7 @@
 .contactDetails p {
   margin: 16px auto;
 }
+.contactForm a,
 .contactDetails a {
   text-decoration: underline;
 }

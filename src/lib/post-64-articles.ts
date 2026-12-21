@@ -15,8 +15,8 @@ export function usedCssHref(id: string) {
 
 // Frozen public article bodies only. There is no CMS; the one runtime piece is
 // the Post's WordPress forms, which WordPressForms.tsx renders into their inert
-// data-wordpress-form placeholders, unless the Post has confirmed a Zeffy
-// campaign for that form (post-64-zeffy.ts). Reject active content even if a
+// data-wordpress-form placeholders, unless zeffy-campaigns.json names the Post's
+// Zeffy for that form (post-64-zeffy.ts). Reject active content even if a
 // future snapshot includes it by mistake.
 export function readArticle(id: string) {
   if (!/^[a-z0-9_-]+$/.test(id)) throw new Error('Invalid article filename: ' + id)
