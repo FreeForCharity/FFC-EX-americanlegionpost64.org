@@ -78,7 +78,7 @@ test('a form page after a failed WordPress file loads its form without a reload'
 
 // These posts asked visitors to submit a form that is not on the page (nor on
 // WordPress). Each now links to the Contact Us page, on either export mount.
-test('the Questions? sections link to the Contact Us page and its form', async ({
+test('the Questions? sections link to the Contact Us page and its Zeffy contact link', async ({
   page,
   request,
   baseURL,
@@ -117,10 +117,14 @@ test('the Questions? sections link to the Contact Us page and its form', async (
 
   const response = await request.get(contact, { maxRedirects: 0 })
   expect(response.status()).toBe(200)
-  expect(await response.text()).toContain('data-wordpress-form="987530557"')
+  expect(await response.text()).toContain('data-zeffy-form="contact"')
   await page.goto(mount + posts[0])
   await page.getByRole('button', { name: 'Decline All' }).click()
   await page.locator('main .dvmd_simple_heading_subheading a').click()
   await expect(page).toHaveURL(contact)
-  await expect(page.locator('main form#forminator-module-987530557')).toHaveCount(1)
+  await expect(
+    page
+      .locator('main [data-zeffy-form="contact"]')
+      .getByRole('link', { name: 'Message Post 64 on Zeffy' })
+  ).toHaveAttribute('href', 'https://www.zeffy.com/en-US/organizations/american-legion-23')
 })
