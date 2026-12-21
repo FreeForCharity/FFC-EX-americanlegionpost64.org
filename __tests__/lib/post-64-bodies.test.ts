@@ -252,7 +252,11 @@ test('only links with no surrounding text are marked to keep the plain WordPress
     expect.arrayContaining(['Member Directory', 'Terms & Conditions'])
   )
   const contact = fragment(readArticle('who-we-are--contact-us'))
-  expect(contact.querySelector('[data-wordpress-form="987530557"]')).not.toBeNull()
+  expect(
+    contact.querySelector(
+      '[data-zeffy-form="contact"] a[href="https://www.zeffy.com/en-US/organizations/american-legion-23"]'
+    )
+  ).not.toBeNull()
   expect(contact.querySelector('h3 a[href="mailto:Admin@AmericanLegionPost64.org"]')).not.toBeNull()
 })
 

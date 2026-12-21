@@ -23,6 +23,17 @@ const forms: Record<string, string> = {
   '/what-we-do/legislative-priorities/': '987530557',
 }
 
+// Where WordPress puts each form, before Donate and Memorial Wall switch to Zeffy
+// (that switch is tested in post-64-zeffy.test.ts).
+const saved = process.env.POST64_ZEFFY_CAMPAIGNS
+beforeAll(() => {
+  process.env.POST64_ZEFFY_CAMPAIGNS = 'tests/fixtures/post-64-zeffy-none.json'
+})
+afterAll(() => {
+  if (saved === undefined) delete process.env.POST64_ZEFFY_CAMPAIGNS
+  else process.env.POST64_ZEFFY_CAMPAIGNS = saved
+})
+
 function placeholders(html: string) {
   return Array.from(html.matchAll(/data-wordpress-form="([^"]*)"/g), (m) => m[1])
 }

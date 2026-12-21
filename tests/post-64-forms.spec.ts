@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { archives } from '../src/lib/post-64-archives'
+import { loadZeffyCampaigns } from '../src/lib/post-64-zeffy'
 
 const mount = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const wordpress = 'https://americanlegionpost64.org'
@@ -20,6 +21,9 @@ test('a form page after a failed WordPress file loads its form without a reload'
   page,
   baseURL,
 }) => {
+  // Contact Us carries the last WordPress form; once it links to Zeffy no page loads
+  // a WordPress form (the loader itself is covered in WordPressForms.test.tsx).
+  test.skip(Boolean(loadZeffyCampaigns().contact), 'Contact Us links to the Post’s Zeffy')
   const requested: string[] = []
   const blocked: string[] = []
   let failFront = true
@@ -44,7 +48,7 @@ test('a form page after a failed WordPress file loads its form without a reload'
     return route.fulfill({ contentType: 'text/javascript', body })
   })
 
-  await page.goto(mount + '/support-veterans/donate/')
+  await page.goto(mount + '/who-we-are/contact-us/')
   await page.getByRole('button', { name: 'Decline All' }).click()
   const main = page.locator('main')
   const note = main.locator('.post-form-unavailable')
@@ -53,7 +57,7 @@ test('a form page after a failed WordPress file loads its form without a reload'
     'href',
     'mailto:Admin@AmericanLegionPost64.org'
   )
-  await expect(main.locator('form#forminator-module-987542841 input[name="name-1"]')).toHaveCount(0)
+  await expect(main.locator('form#forminator-module-987530557 input[name="name-1"]')).toHaveCount(0)
 
   // Mark this document; an in-site navigation keeps it, a full page load does not.
   await page.evaluate(() => Object.assign(window, { sameDocument: true }))

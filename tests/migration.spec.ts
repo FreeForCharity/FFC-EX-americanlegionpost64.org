@@ -5,6 +5,8 @@ import aliases from '../src/data/post-64/aliases.json'
 const mount = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const canonical = 'https://americanlegionpost64.org'
 const archive = '/newsroom/ahwatukee-post-64-press-releases-and-blogs/'
+// The Post's general Zeffy donation form (src/data/post-64/zeffy-campaigns.json).
+const general = 'https://www.zeffy.com/embed/donation-form/spring-fling-3'
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', (request) => {
@@ -81,15 +83,18 @@ test('service destinations stay separate from WordPress and from each other', as
   }
   await page.goto(mount + '/members/')
   await expect(page.locator('main a[href="https://mylegion.org/"]')).toBeVisible()
-  // General giving keeps the Post's own WordPress forms and never reaches the Meier memorial.
-  for (const path of ['/support-veterans/donate/', '/donate/', '/memorial-wall/']) {
+  // Donate and Memorial Wall show the Post's general Zeffy form, never the Meier memorial.
+  for (const path of ['/support-veterans/donate/', '/memorial-wall/']) {
     await page.goto(mount + path)
+    await expect(page.locator('main iframe')).toHaveAttribute('src', general)
+    await expect(page.locator('main form')).toHaveCount(0)
     await expect(
-      page.locator(
-        'main form:not([id^="forminator-module-"]), main iframe, main a[href*="zeffy.com"]'
-      )
+      page.locator('main [href*="peter-h-meier"], main [src*="peter-h-meier"]')
     ).toHaveCount(0)
   }
+  // FFC's Ways to Give page links to the Post's Donate page and embeds nothing.
+  await page.goto(mount + '/donate/')
+  await expect(page.locator('main form, main iframe, main a[href*="zeffy.com"]')).toHaveCount(0)
   await page.goto(mount + '/support-veterans/peter-h-meier/')
   await expect(page.locator('main iframe')).toHaveAttribute(
     'src',
@@ -106,7 +111,7 @@ test('historic aliases serve the original destination with its own canonical URL
   }
 })
 
-test('Donate, Memorial Wall and Contact keep the WordPress forms they use today', async ({
+test('Donate opens the general Zeffy form and Contact the Post’s Zeffy page, without WordPress', async ({
   page,
 }) => {
   // Tests run offline: record what each page asks the Post's WordPress forms backend for.
@@ -130,29 +135,23 @@ test('Donate, Memorial Wall and Contact keep the WordPress forms they use today'
   await page.getByRole('button', { name: 'Decline All' }).click()
   await giving.click()
   await expect(page).toHaveURL(mount + '/support-veterans/donate/')
+  await expect(main.locator('iframe')).toHaveAttribute('src', general)
 
-  for (const [route, form] of [
-    ['/support-veterans/donate/', '987542841'],
-    ['/memorial-wall/', '987543095'],
-    ['/who-we-are/contact-us/', '987530557'],
-    ['/membership/', '987530557'],
-  ]) {
+  for (const route of ['/who-we-are/contact-us/', '/membership/']) {
     backend.length = 0
-    if (new URL(page.url()).pathname !== mount + route) await page.goto(mount + route)
-    const placeholder = main.locator('form#forminator-module-' + form)
-    await expect(placeholder).toHaveCount(1)
-    await expect(placeholder).toHaveAttribute('data-forminator-render', '0')
-    // With WordPress unreachable, visitors get the Post's published address instead of a blank space.
-    const note = main.locator('.post-form-unavailable')
-    await expect(note).toBeVisible()
+    await page.goto(mount + route)
+    const contact = main.locator('[data-zeffy-form="contact"]')
+    await expect(contact.getByRole('link', { name: 'Message Post 64 on Zeffy' })).toHaveAttribute(
+      'href',
+      'https://www.zeffy.com/en-US/organizations/american-legion-23'
+    )
     await expect(
-      note.getByRole('link', { name: 'Admin@AmericanLegionPost64.org' })
+      contact.getByRole('link', { name: 'Admin@AmericanLegionPost64.org' })
     ).toHaveAttribute('href', 'mailto:Admin@AmericanLegionPost64.org')
-    expect(backend, route).toContain('/wp-includes/js/jquery/jquery.min.js')
-    await expect(
-      page.locator('link[href="' + mount + '/post-64/forms/' + form + '.min.css"]')
-    ).toHaveCount(1)
-    await expect(main.getByText(/unavailable\./)).toHaveCount(0)
+    await expect(main.locator('form, .post-form-unavailable')).toHaveCount(0)
+    await expect(page.locator('link[href*="/post-64/forms/"]')).toHaveCount(0)
+    // No page asks the Post's WordPress for anything.
+    expect(backend, route).toEqual([])
   }
 
   await page.goto(mount + archive)
@@ -162,7 +161,7 @@ test('Donate, Memorial Wall and Contact keep the WordPress forms they use today'
     await expect(link).toHaveAccessibleName('Ahwatukee Post 64 Press Release & Blogs')
   await wall.first().click()
   await expect(page).toHaveURL(mount + '/memorial-wall/')
-  await expect(main.locator('form#forminator-module-987543095')).toHaveCount(1)
+  await expect(main.locator('iframe')).toHaveAttribute('src', general)
 
   // The FFC /donate/ page keeps its button to the Post's donate page.
   await page.goto(mount + '/donate/')

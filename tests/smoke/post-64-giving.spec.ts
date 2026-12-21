@@ -2,10 +2,9 @@ import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { zeffyCampaigns } from '../../src/lib/post-64-zeffy'
 
-// General giving is the Post's own Donate page, as on WordPress: its Forminator form
-// 987542841 (card through Stripe, or PayPal and Venmo), which the Post's WordPress runs,
-// until the Post confirms its own general-fund Zeffy campaign and the site embeds that
-// campaign there instead (src/data/post-64/zeffy-campaigns.json).
+// General giving is the Post's own Donate page, as on WordPress. It shows the Post's
+// general Zeffy donation form named in src/data/post-64/zeffy-campaigns.json, or the
+// WordPress Forminator form 987542841 when none is named.
 // The Peter H. Meier campaign is a memorial gift and never a general Donate target.
 const donatePage = 'support-veterans/donate/'
 const donate = zeffyCampaigns(

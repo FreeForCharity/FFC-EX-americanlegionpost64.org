@@ -203,8 +203,12 @@ for (const width of [390, 1366]) {
       'Hello Post 64,\r\n\r\n[Your message here]\r\n'
     )
     await page.goto(mount + '/who-we-are/contact-us/')
-    // The WordPress contact form and the Post's published email, as on WordPress.
-    await expect(main.locator('form#forminator-module-987530557')).toHaveCount(1)
+    // The Post's Zeffy contact link and the Post's published email.
+    await expect(
+      main.locator(
+        '[data-zeffy-form="contact"] a[href="https://www.zeffy.com/en-US/organizations/american-legion-23"]'
+      )
+    ).toHaveCount(1)
     const email = main.locator('h3 a[href="mailto:Admin@AmericanLegionPost64.org"]')
     await expect(email).toBeVisible()
     await email.tap({ trial: true })
@@ -218,8 +222,8 @@ for (const width of [390, 1366]) {
     )
     for (const url of ['/newsletter/', newsletters]) {
       await page.goto(mount + url)
-      // No newsletter form; only the WordPress contact form some of these pages carry.
-      await expect(main.locator('form:not([id^="forminator-module-"])')).toHaveCount(0)
+      // No newsletter form on these pages.
+      await expect(main.locator('form')).toHaveCount(0)
     }
     await expect(main.locator('a[href*="Newsletter%20Sign-Up"]')).toHaveCount(0)
   })
@@ -446,13 +450,17 @@ test('newsroom questions and newsletter actions have distinct, readable names', 
     await expect(question).not.toHaveCSS('display', 'none')
   }
   await page.goto(mount + newsletters)
-  // As on WordPress: the section heading and the Post's contact form, with no
-  // stand-in sign-up address that the WordPress page doesn't show.
+  // As on WordPress: the section heading and the Post's contact form (now its Zeffy
+  // contact link), with no stand-in sign-up address that the WordPress page doesn't show.
   const main = page.locator('main')
   await expect(
     main.getByRole('heading', { name: 'Stay Connected with the Post 64 Monthly Newsletter' })
   ).toBeVisible()
-  await expect(main.locator('form#forminator-module-987530557')).toHaveCount(1)
+  await expect(
+    main.locator(
+      '[data-zeffy-form="contact"] a[href="https://www.zeffy.com/en-US/organizations/american-legion-23"]'
+    )
+  ).toHaveCount(1)
   await expect(main.locator('a[href^="mailto:"][href*="subject="]')).toHaveCount(0)
   await expect(main).not.toContainText('gmail.com')
 })

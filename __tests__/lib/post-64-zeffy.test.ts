@@ -22,12 +22,37 @@ afterEach(() => {
   process.env = { ...saved }
 })
 
-test('the Post has confirmed no campaign yet, so every page keeps its WordPress form', () => {
-  expect(loadZeffyCampaigns()).toEqual({})
-  expect(readArticle('support-veterans--donate')).toContain('data-wordpress-form="987542841"')
-  expect(readArticle('memorial-wall')).toContain('data-wordpress-form="987543095"')
-  expect(readArticle('who-we-are--contact-us')).toContain('data-wordpress-form="987530557"')
-  expect(readArticle('support-veterans--donate')).not.toContain('post-zeffy-form')
+test('Donate and Memorial Wall show the Post’s general Zeffy form; Contact Us links its Zeffy page', () => {
+  const general = 'https://www.zeffy.com/embed/donation-form/spring-fling-3'
+  expect(loadZeffyCampaigns()).toEqual({
+    donate: { slug: 'spring-fling-3' },
+    memorial: { slug: 'spring-fling-3' },
+    contact: { slug: 'american-legion-23' },
+  })
+  for (const id of ['support-veterans--donate', 'memorial-wall']) {
+    expect(readArticle(id).split(general)).toHaveLength(2)
+    expect(readArticle(id)).not.toContain('data-wordpress-form')
+    expect(readArticle(id)).not.toContain('in-the-remembrance-of-peter-h-meier')
+  }
+  for (const id of ['who-we-are--contact-us', 'membership', 'what-we-do']) {
+    expect(readArticle(id)).toContain(
+      'href="https://www.zeffy.com/en-US/organizations/american-legion-23"'
+    )
+    expect(readArticle(id)).not.toContain('data-wordpress-form')
+    expect(readArticle(id)).not.toContain('zeffy.com/embed')
+  }
+})
+
+test('the contact link names the Post’s Zeffy page and gives the Post’s email', async () => {
+  document.body.innerHTML =
+    '<main>' + zeffyEmbed('contact', { slug: 'fixture-post-64' }) + '</main>'
+  const links = [...document.querySelectorAll('a')].map((a) => [a.textContent, a.href])
+  expect(links).toEqual([
+    ['Message Post 64 on Zeffy', 'https://www.zeffy.com/en-US/organizations/fixture-post-64'],
+    ['Admin@AmericanLegionPost64.org', 'mailto:Admin@AmericanLegionPost64.org'],
+  ])
+  expect(document.body.textContent).toContain('choose “Contact us” there')
+  expect(await axe(document.body)).toHaveNoViolations()
 })
 
 test.each(mounts)('puts each campaign only in its own form’s place on %s', (base) => {
@@ -68,7 +93,7 @@ test('the embed names the form and gives a plain link and the Post’s email', a
     '<main>' + embed + zeffyEmbed('memorial', fictional.memorial) + '</main>'
   const [first, second] = document.querySelectorAll('iframe')
   expect(first.title).toBe('American Legion Post 64 donation form on Zeffy')
-  expect(second.title).toBe('Memorial Wall form on Zeffy')
+  expect(second.title).toBe('American Legion Post 64 donation form on Zeffy')
   const links = [...document.querySelectorAll('a')].map((a) => [a.textContent, a.href])
   expect(links).toEqual([
     [
@@ -77,7 +102,7 @@ test('the embed names the form and gives a plain link and the Post’s email', a
     ],
     ['Admin@AmericanLegionPost64.org', 'mailto:Admin@AmericanLegionPost64.org'],
     [
-      'Open the Memorial Wall form on Zeffy',
+      'Open the donation form on Zeffy',
       'https://www.zeffy.com/en-US/donation-form/' + fictional.memorial.slug,
     ],
     ['Admin@AmericanLegionPost64.org', 'mailto:Admin@AmericanLegionPost64.org'],
@@ -93,7 +118,8 @@ test('a page without a confirmed campaign is left as it is', () => {
 
 test.each<[unknown, string]>([
   [[], 'expected an object'],
-  [{ contact: { slug: 'post-64-contact' } }, 'unknown form "contact"'],
+  [{ newsletter: { slug: 'post-64-news' } }, 'unknown form "newsletter"'],
+  [{ contact: { slug: 'post-64', height: 900 } }, 'contact has no height'],
   [{ donate: 'post-64-donations' }, 'donate must be an object'],
   [{ donate: { slug: 'https://www.zeffy.com/en-US/donation-form/x' } }, 'campaign slug'],
   [{ donate: { slug: 'Post-64' } }, 'campaign slug'],
@@ -103,7 +129,6 @@ test.each<[unknown, string]>([
   [{ donate: { slug: 'post-64', url: 'https://example.org' } }, 'unknown fields'],
   [{ memorial: { slug: 'post-64', height: 100 } }, 'height'],
   [{ memorial: { slug: 'post-64', height: '900' } }, 'height'],
-  [{ donate: { slug: 'same' }, memorial: { slug: 'same' } }, 'different campaigns'],
   ...otherCampaigns.flatMap((slug): [unknown, string][] => [
     [{ donate: { slug } }, 'cannot use the ' + slug],
     [{ memorial: { slug } }, 'cannot use the ' + slug],

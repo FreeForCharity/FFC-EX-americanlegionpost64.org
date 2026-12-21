@@ -93,7 +93,7 @@ test('the skip link, work link, dialog and accordion support keyboard access', a
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 })
 
-test('direct visits keep the original fragment spellings and the WordPress contact popup', async ({
+test('direct visits keep the original fragment spellings and the contact popup', async ({
   page,
 }) => {
   for (const id of ['cotact_id', 'contact_id', 'Learn_More']) {
@@ -101,15 +101,17 @@ test('direct visits keep the original fragment spellings and the WordPress conta
     await page.reload()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
-    // Only the Post's own WordPress contact form, in the contact popup, as on WordPress.
-    await expect(
-      page.locator('main form:not([id^="forminator-module-"]), main iframe')
-    ).toHaveCount(0)
+    // No form or frame: the contact popup links to the Post's Zeffy contact form.
+    await expect(page.locator('main form, main iframe')).toHaveCount(0)
     if (id === 'Learn_More') {
       await expect(dialog).toHaveAccessibleName('Our Mission:')
     } else {
       await expect(dialog).toHaveAccessibleName('Contact Us')
-      await expect(dialog.locator('form#forminator-module-987530557')).toHaveCount(1)
+      await expect(
+        dialog.locator(
+          '[data-zeffy-form="contact"] a[href="https://www.zeffy.com/en-US/organizations/american-legion-23"]'
+        )
+      ).toHaveCount(1)
       // The WordPress popup lists the VSO at (480) 234-0755 (checked 2026-12-17).
       await expect(dialog.getByRole('link', { name: '(480) 234-0755' })).toHaveAttribute(
         'href',

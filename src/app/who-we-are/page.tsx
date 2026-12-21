@@ -10,6 +10,7 @@ import { assetPath } from '@/lib/assetPath'
 import { postInfo } from '@/lib/post-info'
 import { WordPressForms } from '@/components/post-64/WordPressForms'
 import { Newsletter } from '@/components/post-64/Newsletter'
+import { loadZeffyCampaigns, zeffyEmbed } from '@/lib/post-64-zeffy'
 import InformationDialog from './InformationDialog'
 import styles from './WhoWeAre.module.css'
 
@@ -424,13 +425,19 @@ function LearnMore() {
 }
 
 function ContactUs() {
+  // The Post's Zeffy contact link when one is named, as on the Contact Us page.
+  const zeffy = loadZeffyCampaigns().contact
   return (
     <InformationDialog id="contact_id" alias="cotact_id" trigger="contact-link">
       {/* WordPress's contact_id popup: the contact form beside the Post's details. */}
       <div className={styles.contactPanel}>
         <div className={styles.contactForm}>
           <h2 id="contact_id-title">Contact Us</h2>
-          <div className="post-wordpress-form" data-wordpress-form="987530557" />
+          {zeffy ? (
+            <div dangerouslySetInnerHTML={{ __html: zeffyEmbed('contact', zeffy) }} />
+          ) : (
+            <div className="post-wordpress-form" data-wordpress-form="987530557" />
+          )}
         </div>
         <div className={styles.contactDetails}>
           <SocialLinks />
