@@ -34,7 +34,8 @@ async function guard(page: Page, baseURL: string, reply = { result: 'success', m
     }
     if (url.origin === new URL(baseURL).origin) return route.continue()
     if (url.origin === 'https://americanlegionpost64.org') seen.wordpress.push(url.pathname)
-    if (url.hostname.endsWith('list-manage.com')) seen.mailchimp.push(url.origin + url.pathname)
+    if (url.hostname === 'list-manage.com' || url.hostname.endsWith('.list-manage.com'))
+      seen.mailchimp.push(url.origin + url.pathname)
     if (url.origin === action!.origin && url.pathname === '/subscribe/post-json') {
       seen.signups.push(url.searchParams)
       const callback = url.searchParams.get('c')

@@ -59,7 +59,7 @@ test('a Mailchimp form for the live list is accepted', () => {
 })
 
 test('the action is accepted as Mailchimp’s embed code writes it', () => {
-  const embedded = real.replace('&', '&amp;') + '&amp;f_id=00e5c2e1f0'
+  const embedded = real.replaceAll('&', '&amp;') + '&amp;f_id=00e5c2e1f0'
   expect(newsletterSignup({ action: ' ' + embedded + ' ' })).toEqual({
     action: real + '&f_id=00e5c2e1f0',
   })
