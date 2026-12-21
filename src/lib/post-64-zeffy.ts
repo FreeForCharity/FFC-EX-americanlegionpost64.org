@@ -71,7 +71,7 @@ export function zeffyCampaigns(value: unknown, testBuild = false): ZeffyCampaign
 }
 
 // The Post's confirmed campaigns. A test build can name a file of fictional
-// campaigns in POST64_ZEFFY_CAMPAIGNS (scripts/test-post-64-zeffy.sh).
+// campaigns in POST64_ZEFFY_CAMPAIGNS (scripts/test-post-64-fixtures.sh).
 export function loadZeffyCampaigns() {
   const test = process.env.POST64_ZEFFY_CAMPAIGNS
   const file = test || 'src/data/post-64/zeffy-campaigns.json'

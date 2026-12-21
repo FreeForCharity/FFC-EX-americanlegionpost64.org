@@ -3,13 +3,21 @@ import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
 // Runs only on a build made with fictional Zeffy campaigns
-// (scripts/test-post-64-zeffy.sh), at the host root and at the Pages project path.
+// (scripts/test-post-64-fixtures.sh), at the host root and at the Pages project path.
 // The test answers every request for those campaigns itself: nothing reaches Zeffy,
 // WordPress or a payment processor, and no form is submitted.
 const file = process.env.POST64_ZEFFY_CAMPAIGNS
 const mount = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const shots = process.env.POST64_ZEFFY_SHOTS
 test.skip(!file, 'Needs a build with fictional Zeffy campaigns')
+
+// The fixture build also has the newsletter pop-up. Bloom's own cookie marks this
+// visitor as signed up, so the pop-up stays out of these checks.
+test.beforeEach(async ({ context, baseURL }) => {
+  await context.addCookies([
+    { name: 'et_bloom_subscribed_to_optin_29d31dd9d1c', value: 'true', url: baseURL! },
+  ])
+})
 
 const fictional = file ? JSON.parse(readFileSync(file, 'utf8')) : {}
 const embed = 'https://www.zeffy.com/embed/donation-form/'

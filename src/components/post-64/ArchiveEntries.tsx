@@ -7,6 +7,7 @@ import type { PostArchive } from '@/lib/post-64-archives'
 import { readArchiveEntry, readArchiveSidebar } from '@/lib/post-64-articles'
 import { CarouselControls } from './CarouselControls'
 import { WordPressForms } from './WordPressForms'
+import { Newsletter } from './Newsletter'
 import { postFonts } from './PostFonts'
 import styles from './PublicPage.module.css'
 import { bodyClass, footerClass } from './PublicPage'
@@ -142,6 +143,7 @@ export function ArchiveEntries({ group }: { group: PostArchive }) {
           </div>
         </div>
       </div>
+      <Newsletter path={group.path} />
     </main>
   )
 }

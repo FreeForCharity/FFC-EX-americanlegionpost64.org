@@ -9,6 +9,7 @@ import { wordpressTitle } from '@/components/post-64/PublicPage'
 import { assetPath } from '@/lib/assetPath'
 import { postInfo } from '@/lib/post-info'
 import { WordPressForms } from '@/components/post-64/WordPressForms'
+import { Newsletter } from '@/components/post-64/Newsletter'
 import InformationDialog from './InformationDialog'
 import styles from './WhoWeAre.module.css'
 
@@ -463,6 +464,7 @@ export default function WhoWeArePage() {
       <FooterCopy id="who-we-are--footer-copy" />
       <LearnMore />
       <ContactUs />
+      <Newsletter path="/who-we-are/" />
     </main>
   )
 }

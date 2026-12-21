@@ -1,0 +1,301 @@
+'use client'
+
+import type { FormEvent, KeyboardEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react'
+import { createPortal } from 'react-dom'
+import {
+  newsletterListId,
+  newsletterOptin,
+  signupError,
+  signupRequest,
+  subscribedCookie,
+} from '@/lib/post-64-newsletter-popup'
+
+// The live newsletter pop-up: the same markup, classes and steps as the Bloom
+// plugin's script (bloom/js/custom.js) as the live site served it on 21 Dec 2026.
+// - It opens 8 seconds after the page loads, or when the visitor scrolls to the
+//   page's bottom trigger, whichever comes first, on every page view.
+// - The close button removes it until the next page.
+// - A sign-up shows "You have Successfully Subscribed!", is remembered for 365
+//   days with Bloom's own cookie, and closes the pop-up 1.4 seconds later.
+// - An empty email only marks the field; any other problem shows the list's
+//   message above the fields. A request that fails shows nothing, as on live.
+const openDelay = 8000
+const exitAnimation = 400
+const autoClose = 1400
+
+type Stage = 'waiting' | 'visible' | 'closing' | 'closed'
+type Reply = { result?: unknown; msg?: unknown }
+
+const noSubscription = () => () => {}
+
+function subscribed() {
+  return document.cookie.split('; ').includes(subscribedCookie + '=true')
+}
+
+function remember() {
+  const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toUTCString()
+  document.cookie = subscribedCookie + '=true; expires=' + expires + '; path=/'
+}
+
+// jQuery's $(window).height(), which Bloom measures with.
+function viewport() {
+  return document.documentElement.clientHeight || window.innerHeight
+}
+
+let sequence = 0
+function jsonp(address: (callback: string) => string) {
+  return new Promise<Reply>((resolve, reject) => {
+    const callback = 'post64Newsletter' + ++sequence
+    const script = document.createElement('script')
+    const scope = window as unknown as Record<string, unknown>
+    const timer = window.setTimeout(() => finish(() => reject(new Error('timeout'))), 20000)
+    function finish(then: () => void) {
+      window.clearTimeout(timer)
+      delete scope[callback]
+      script.remove()
+      then()
+    }
+    scope[callback] = (reply: Reply) => finish(() => resolve(reply ?? {}))
+    script.onerror = () => finish(() => reject(new Error('network')))
+    script.src = address(callback)
+    document.head.appendChild(script)
+  })
+}
+
+// Bloom's define_popup_position for this pop-up, a bottom form with a border.
+function position(popup: HTMLElement, justLoaded: boolean) {
+  const container = popup.querySelector<HTMLElement>('.et_bloom_form_container')
+  const wrapper = popup.querySelector<HTMLElement>('.et_bloom_form_container_wrapper')
+  const header = popup.querySelector<HTMLElement>('.et_bloom_form_header')
+  const content = popup.querySelector<HTMLElement>('.et_bloom_form_content')
+  if (!container || !wrapper || !header || !content) return
+  const maxHeight = viewport() - 40
+  container.style.maxHeight = maxHeight + 'px'
+  container.style.top = viewport() / 2 - container.clientHeight / 2 + 'px'
+  wrapper.style.maxHeight = maxHeight - 20 + 'px'
+  const height = header.clientHeight + content.clientHeight + 30 + (justLoaded ? 5 : 0)
+  wrapper.classList.toggle('et_bloom_vertical_scroll', height > maxHeight)
+  document.body.classList.add('et_bloom_popup_active')
+}
+
+export function NewsletterPopup({ action }: { action: string }) {
+  const client = useSyncExternalStore(
+    noSubscription,
+    () => true,
+    () => false
+  )
+  const [alreadySubscribed] = useState(() => typeof document !== 'undefined' && subscribed())
+  const [stage, setStage] = useState<Stage>('waiting')
+  const [loading, setLoading] = useState(false)
+  const [warn, setWarn] = useState(false)
+  const [error, setError] = useState('')
+  const [hadError, setHadError] = useState(false)
+  const [done, setDone] = useState(false)
+  const popup = useRef<HTMLDivElement>(null)
+  const first = useRef<HTMLInputElement>(null)
+  const last = useRef<HTMLInputElement>(null)
+  const email = useRef<HTMLInputElement>(null)
+  const placed = useRef(false)
+  const closer = useRef(0)
+  const active = client && !alreadySubscribed
+
+  const show = useCallback(() => setStage((now) => (now === 'waiting' ? 'visible' : now)), [])
+  const close = useCallback(() => setStage((now) => (now === 'visible' ? 'closing' : now)), [])
+
+  useEffect(() => {
+    if (!active) return
+    const timer = window.setTimeout(show, openDelay)
+    const anchor = document.querySelector('.et_bloom_bottom_trigger')
+    const trigger = anchor
+      ? anchor.getBoundingClientRect().top + window.scrollY
+      : Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - 500
+    let triggered = false
+    const scrolled = () => {
+      if (!triggered && window.scrollY + viewport() > trigger) {
+        triggered = true
+        show()
+      }
+    }
+    window.addEventListener('scroll', scrolled, { passive: true })
+    return () => {
+      window.clearTimeout(timer)
+      window.clearTimeout(closer.current)
+      window.removeEventListener('scroll', scrolled)
+      document.body.classList.remove('et_bloom_popup_active')
+    }
+  }, [active, show])
+
+  useLayoutEffect(() => {
+    if (stage !== 'visible' || !popup.current) return
+    position(popup.current, !placed.current)
+    placed.current = true
+    const resized = () => popup.current && position(popup.current, false)
+    window.addEventListener('resize', resized)
+    return () => window.removeEventListener('resize', resized)
+  }, [stage, done, error])
+
+  useEffect(() => {
+    if (stage !== 'closing') return
+    document.body.classList.remove('et_bloom_popup_active')
+    const timer = window.setTimeout(() => setStage('closed'), exitAnimation)
+    return () => window.clearTimeout(timer)
+  }, [stage])
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    if (loading) return
+    const address = email.current?.value ?? ''
+    setWarn(false)
+    if (address === '') {
+      setWarn(true)
+      return
+    }
+    setLoading(true)
+    try {
+      const fields = {
+        first: first.current?.value ?? '',
+        last: last.current?.value ?? '',
+        email: address,
+      }
+      const reply = await jsonp((callback) => signupRequest(action, fields, callback))
+      if (reply.result === 'success') {
+        remember()
+        setDone(true)
+        closer.current = window.setTimeout(close, autoClose)
+      } else {
+        setError(signupError(reply.msg))
+        setHadError(true)
+      }
+    } catch {
+      // As on live: a request that never answers leaves the form as it is.
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  function closeWithKey(event: KeyboardEvent) {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    close()
+  }
+
+  if (!active || stage === 'closed') return null
+  const shown = stage === 'visible' || stage === 'closing'
+  return createPortal(
+    <div className="et_bloom">
+      <div
+        ref={popup}
+        className={[
+          'et_bloom_popup et_bloom_optin et_bloom_resize et_bloom_' + newsletterOptin,
+          'et_bloom_auto_popup et_bloom_trigger_bottom et_bloom_after_comment et_bloom_auto_close',
+          shown ? 'et_bloom_visible et_bloom_animated' : '',
+          stage === 'closing' ? 'et_bloom_exit_animation' : '',
+        ]
+          .join(' ')
+          .trim()}
+        data-delay="8"
+      >
+        <div className="et_bloom_form_container et_bloom_popup_container et_bloom_form_bottom et_bloom_with_border et_bloom_border_solid et_bloom_border_position_top et_bloom_rounded et_bloom_form_text_dark et_bloom_animation_fadein">
+          <div className="et_bloom_form_container_wrapper clearfix">
+            <div className="et_bloom_header_outer">
+              <div
+                className={
+                  'et_bloom_form_header et_bloom_header_text_light' +
+                  (hadError ? ' et_bloom_with_error' : '')
+                }
+              >
+                <div className="et_bloom_form_text">
+                  <h2>Subscribe To Our Newsletter</h2>
+                  <p>Join our mailing list to receive our monthly newsletter.</p>
+                </div>
+              </div>
+            </div>
+            <div className="et_bloom_form_content et_bloom_3_fields et_bloom_bottom_stacked">
+              {!done && (
+                <form method="post" className="clearfix" onSubmit={submit}>
+                  {error && <h2 className="et_bloom_error_message">{error}</h2>}
+                  <div className="et_bloom_fields">
+                    <p className="et_bloom_popup_input et_bloom_subscribe_name">
+                      <input
+                        ref={first}
+                        placeholder="First Name"
+                        aria-label="First Name"
+                        maxLength={50}
+                      />
+                    </p>
+                    <p className="et_bloom_popup_input et_bloom_subscribe_last">
+                      <input
+                        ref={last}
+                        placeholder="Last Name"
+                        aria-label="Last Name"
+                        maxLength={50}
+                      />
+                    </p>
+                    <p className="et_bloom_popup_input et_bloom_subscribe_email">
+                      <input
+                        ref={email}
+                        placeholder="Email"
+                        aria-label="Email"
+                        className={warn ? 'et_bloom_warn_field' : undefined}
+                      />
+                    </p>
+                    <button
+                      className={
+                        'et_bloom_submit_subscription' +
+                        (loading ? ' et_bloom_button_text_loading' : '')
+                      }
+                      data-optin_id={newsletterOptin}
+                      data-service="mailchimp"
+                      data-list_id={newsletterListId}
+                      data-page_id="-1"
+                      data-account="Ahwatukee Post 64"
+                      data-ip_address="false"
+                    >
+                      <span
+                        className="et_bloom_subscribe_loader"
+                        style={loading ? { display: 'block' } : undefined}
+                      />
+                      <span className="et_bloom_button_text et_bloom_button_text_color_dark">
+                        SUBSCRIBE!
+                      </span>
+                    </button>
+                  </div>
+                </form>
+              )}
+              <div
+                className={'et_bloom_success_container' + (done ? ' et_bloom_animate_success' : '')}
+              >
+                <span className="et_bloom_success_checkmark" />
+              </div>
+              <h2
+                className={'et_bloom_success_message' + (done ? ' et_bloom_animate_message' : '')}
+              >
+                You have Successfully Subscribed!
+              </h2>
+              <div className="et_bloom_form_footer">
+                <p>Veterans Helping Veterans</p>
+              </div>
+            </div>
+          </div>
+          <span
+            className="et_bloom_close_button"
+            role="button"
+            tabIndex={0}
+            aria-label="Close"
+            onClick={close}
+            onKeyDown={closeWithKey}
+          />
+        </div>
+      </div>
+    </div>,
+    document.body
+  )
+}

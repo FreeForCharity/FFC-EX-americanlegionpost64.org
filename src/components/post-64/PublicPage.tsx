@@ -10,6 +10,7 @@ import { readArticle, usedCssHref } from '@/lib/post-64-articles'
 import { CarouselControls } from './CarouselControls'
 import { PublishedEvents } from './PublishedEvents'
 import { WordPressForms } from './WordPressForms'
+import { Newsletter } from './Newsletter'
 import { postFonts } from './PostFonts'
 import styles from './PublicPage.module.css'
 
@@ -133,6 +134,7 @@ export function PublicPage({ path }: { path: string }) {
           <PublishedEvents initial={getUpcomingEvents()} />
         </section>
       )}
+      <Newsletter path={path} />
     </main>
   )
 }
