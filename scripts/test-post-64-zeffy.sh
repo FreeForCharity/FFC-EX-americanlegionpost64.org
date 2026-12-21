@@ -5,6 +5,7 @@ set -euo pipefail
 # Donate and Memorial Wall embeds at the host root and at the Pages project path.
 # The test answers every request for those campaigns itself. The fixture build is
 # removed at the end so it cannot be previewed or deployed by mistake.
+cd "$(dirname "$0")/.."
 export POST64_ZEFFY_CAMPAIGNS=tests/fixtures/post-64-zeffy-campaigns.json
 repository="${GITHUB_REPOSITORY:-FFC-EX-americanlegionpost64.org}"
 project="/${repository##*/}"

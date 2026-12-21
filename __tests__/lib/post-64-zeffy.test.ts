@@ -112,6 +112,11 @@ test.each<[unknown, string]>([
   expect(() => zeffyCampaigns(value)).toThrow(problem)
 })
 
+test('the fictional test campaigns stop a real build', () => {
+  expect(() => zeffyCampaigns(fictional)).toThrow('fictional test campaign outside a test build')
+  expect(zeffyCampaigns(fictional, true)).toEqual(fictional)
+})
+
 test('a broken campaign file stops the build', () => {
   process.env.POST64_ZEFFY_CAMPAIGNS = 'package.json'
   expect(() => readArticle('support-veterans--donate')).toThrow('Zeffy campaigns: unknown form')

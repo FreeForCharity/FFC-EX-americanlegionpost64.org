@@ -42,7 +42,8 @@ function fail(problem: string): never {
 // (https://www.zeffy.com/en-US/donation-form/<slug>), never a full address, so a
 // campaign cannot point anywhere but Zeffy. Donate and Memorial Wall must be two
 // different campaigns, and neither may be a campaign the site links elsewhere.
-export function zeffyCampaigns(value: unknown): ZeffyCampaigns {
+// The fictional test campaigns (fixture-…) are accepted only in a test build.
+export function zeffyCampaigns(value: unknown, testBuild = false): ZeffyCampaigns {
   if (typeof value !== 'object' || value === null || Array.isArray(value))
     fail('expected an object')
   const campaigns: ZeffyCampaigns = {}
@@ -55,6 +56,8 @@ export function zeffyCampaigns(value: unknown): ZeffyCampaigns {
     if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
       fail(form + ' needs the campaign slug from its Zeffy address')
     if (otherCampaigns.includes(slug)) fail(form + ' cannot use the ' + slug + ' campaign')
+    if (!testBuild && slug.startsWith('fixture-'))
+      fail(form + ' uses a fictional test campaign outside a test build')
     if (
       height !== undefined &&
       (typeof height !== 'number' || !Number.isInteger(height) || height < 400 || height > 4000)
@@ -70,8 +73,9 @@ export function zeffyCampaigns(value: unknown): ZeffyCampaigns {
 // The Post's confirmed campaigns. A test build can name a file of fictional
 // campaigns in POST64_ZEFFY_CAMPAIGNS (scripts/test-post-64-zeffy.sh).
 export function loadZeffyCampaigns() {
-  const file = process.env.POST64_ZEFFY_CAMPAIGNS || 'src/data/post-64/zeffy-campaigns.json'
-  return zeffyCampaigns(JSON.parse(readFileSync(join(process.cwd(), file), 'utf8')))
+  const test = process.env.POST64_ZEFFY_CAMPAIGNS
+  const file = test || 'src/data/post-64/zeffy-campaigns.json'
+  return zeffyCampaigns(JSON.parse(readFileSync(join(process.cwd(), file), 'utf8')), Boolean(test))
 }
 
 // The form in its original place, and a plain link and the Post's email under it
