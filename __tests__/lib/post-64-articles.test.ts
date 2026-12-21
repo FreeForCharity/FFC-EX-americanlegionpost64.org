@@ -110,6 +110,10 @@ test.each([
   "<a href='/memorial-wall/'>x</a>",
   '<a href=/memorial-wall/>x</a>',
   '<img src="&#47;a.png" alt="">',
+  // Dot segments climb out of the project path once the browser resolves them.
+  '<a href="/../contact/">x</a>',
+  '<a href="/%2e%2e/contact/">x</a>',
+  '<a href="/news/.%2E/%2E%2e/contact/">x</a>',
 ])('rejects a site path the project mount would miss: %s', (link) => {
   process.env.NEXT_PUBLIC_BASE_PATH = ''
   expect(() => publicArticle('synthetic', '<p>' + link + '</p>')).not.toThrow()

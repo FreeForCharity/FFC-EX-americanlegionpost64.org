@@ -96,9 +96,14 @@ export function activeContent(body: string, mount = '') {
 function safeUrl(name: string, value: string, mount: string) {
   const url = value.replace(/^[\0-\x20]+|[\0-\x20]+$/g, '').replace(/[\t\n\r]/g, '')
   // A site path, inside the mount, that a browser won't read as another host
-  // ("//host" or "/\\host"), on either export mount.
-  if (url.startsWith('/'))
-    return url.startsWith(mount + '/') && /^\/(?![/\\])/.test(url.slice(mount.length))
+  // ("//host" or "/\\host"), on either export mount. The browser also resolves
+  // dot segments, spelled or escaped ("/../", "/%2e%2e/"), so the resolved path
+  // must stay inside the mount as well.
+  if (url.startsWith('/')) {
+    if (!url.startsWith(mount + '/') || !/^\/(?![/\\])/.test(url.slice(mount.length))) return false
+    const resolved = new URL(url, 'https://site.invalid')
+    return resolved.origin === 'https://site.invalid' && resolved.pathname.startsWith(mount + '/')
+  }
   if (name === 'href' && url.startsWith('#')) return true
   const scheme = /^([a-z][a-z\d+.-]*):/i.exec(url)?.[1].toLowerCase() ?? ''
   return name === 'src' ? scheme === 'https' : ['https', 'http', 'mailto', 'tel'].includes(scheme)
