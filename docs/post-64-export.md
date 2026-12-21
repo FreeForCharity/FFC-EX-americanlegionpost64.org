@@ -20,7 +20,9 @@ The newsletter action and the `/contact/` page open email drafts. The visitor mu
 
 Donate (`/support-veterans/donate/`), Memorial Wall (`/memorial-wall/`) and Contact Us (`/who-we-are/contact-us/`, also on Membership, the programs archive and the Who We Are dialog) keep the Post’s original WordPress forms. `src/components/post-64/WordPressForms.tsx` asks the Post’s WordPress to render each form in its original place. Entries, notification emails and the Stripe and PayPal payments stay in WordPress; the export changes no recipient or payment account. WordPress renders a form only for a page served from `https://americanlegionpost64.org`: it does not allow other origins to load forms, so a local preview, `staging.americanlegionpost64.org` or a `github.io` preview shows the note with the Post’s email in place of each form. After the domain moves, these paths on `americanlegionpost64.org` must still reach WordPress: `/wp-admin/admin-ajax.php`, `/wp-admin/js/editor.min.js`, `/wp-content/plugins/forminator/`, `/wp-content/plugins/forminator-addons-geolocation/` and `/wp-includes/`. Verify that routing before launch without submitting a form or payment.
 
-The Peter H. Meier memorial and Spring Fling campaign links belong only to those campaigns. `tests/smoke/post-64-giving.spec.ts` checks that Donate opens the Post’s donate page and form and that no general Donate link opens the Meier campaign. Keep that release check active.
+The Post has asked to move these forms to Zeffy. [Post 64 forms and Zeffy](./post-64-zeffy.md) maps each form, lists what the Post must confirm, and explains how Donate and Memorial Wall switch to a confirmed campaign one at a time. Until then the WordPress forms above stay in place.
+
+The Peter H. Meier memorial and Spring Fling campaign links belong only to those campaigns. `tests/smoke/post-64-giving.spec.ts` checks that Donate opens the Post’s donate page and its form (the WordPress form, or the configured Zeffy campaign) and that no general Donate link opens the Meier campaign. Keep that release check active.
 
 ## Local review
 
