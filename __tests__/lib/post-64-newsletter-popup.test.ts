@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs'
 import {
   newsletterSignup,
   showsNewsletter,
+  bloomFields,
   signupOutcome,
   signupRequest,
+  startWait,
   subscribedCookie,
   wordpressAcceptsEmail,
 } from '@/lib/post-64-newsletter-popup'
@@ -159,4 +161,25 @@ test('answers show what Bloom’s Mailchimp connection shows', () => {
     error: 'An error occurred, please try later.',
   })
   expect(signupOutcome({})).toEqual({ ok: false, error: 'An error occurred, please try later.' })
+})
+
+test('the first page waits 20 seconds from when it was read; later pages wait 20 seconds', () => {
+  expect(startWait(true, 3000, 1000)).toBe(18000)
+  expect(startWait(true, 25000, 1000)).toBe(0)
+  expect(startWait(true, 500, 1000)).toBe(20000)
+  expect(startWait(false, 60000, 1000)).toBe(20000)
+})
+
+test('fields are read the way Bloom’s PHP handler reads them', () => {
+  expect(bloomFields({ first: "Pat O'Neil", last: 'Lee', email: 'pat@example.org' })).toEqual({
+    first: "Pat O'Neil",
+    last: 'Lee',
+    email: 'pat@example.org',
+  })
+  expect(bloomFields({ first: 'Robert "Bob"', last: '', email: 'bob@example.org' })).toBeNull()
+  expect(bloomFields({ first: 'A\\B', last: 'C\\', email: 'a\\b@example.org' })).toEqual({
+    first: 'AB',
+    last: 'C',
+    email: 'ab@example.org',
+  })
 })

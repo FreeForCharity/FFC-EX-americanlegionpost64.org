@@ -77,7 +77,8 @@ test.describe('Google Tag Manager Integration', () => {
 
   test('should work with cookie consent system', async ({ page, context }) => {
     // Clear cookies and localStorage
-    await context.clearCookies()
+    // Keep the newsletter pop-up's signed-up cookie from playwright.config.ts.
+    await context.clearCookies({ name: /^(?!et_bloom_subscribed_to_)/ })
     await page.goto(home)
     await page.evaluate(() => localStorage.clear())
     await page.reload()

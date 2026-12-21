@@ -74,10 +74,12 @@ describe('newsletter pop-up', () => {
     expect(document.body.classList).toContain('et_bloom_popup_active')
   })
 
-  test('with no visitor activity it starts 20 seconds into the page, as live does', () => {
+  test('with no visitor activity a page opened inside the site waits its own 20 seconds', () => {
+    // The first render in this file stands for the page that loaded in full.
     render(<NewsletterPopup action={action} />)
-    const start = Math.max(0, 20000 - performance.now())
-    act(() => jest.advanceTimersByTime(start + 7999))
+    cleanup()
+    render(<NewsletterPopup action={action} />)
+    act(() => jest.advanceTimersByTime(20000 + 7999))
     expect(popup()!.className).not.toContain('et_bloom_visible')
     act(() => jest.advanceTimersByTime(1))
     expect(popup()!.className).toContain('et_bloom_visible')
@@ -220,7 +222,7 @@ describe('newsletter pop-up', () => {
     expect(document.cookie).not.toContain(cookie + '=true')
   })
 
-  test('a request that fails leaves the form as it is', async () => {
+  test('a request that fails leaves the button loading, and another click sends it again', async () => {
     open()
     fill('pat@example.org')
     act(() => request()!.dispatchEvent(new Event('error')))
@@ -228,8 +230,31 @@ describe('newsletter pop-up', () => {
     expect(document.querySelector('.et_bloom_popup form')).not.toBeNull()
     expect(document.querySelector('.et_bloom_error_message')).toBeNull()
     expect(document.querySelector<HTMLElement>('.et_bloom_subscribe_loader')!.style.display).toBe(
-      ''
+      'block'
     )
+    fireEvent.click(document.querySelector('.et_bloom_submit_subscription')!)
+    expect(request()).not.toBeNull()
+    answer({ result: 'success', msg: 'Thank you for subscribing!' })
+    await settle()
+    expect(document.querySelector('.et_bloom_success_message')!.className).toContain(
+      'et_bloom_animate_message'
+    )
+  })
+
+  test('a " in a field gets Bloom’s "Invalid input" and a \\ is dropped, as on live', async () => {
+    open()
+    fill('pat"@example.org')
+    expect(request()).toBeNull()
+    const first = document.querySelector('form .et_bloom_error_message')!
+    expect(first.textContent).toBe('Invalid input. Please try again.')
+    fill('pa\\t@example.org')
+    const sent = new URL(request()!.src)
+    expect(sent.searchParams.get('EMAIL')).toBe('pat@example.org')
+    answer({ result: 'error', msg: 'x' })
+    await settle()
+    const second = document.querySelector('form .et_bloom_error_message')!
+    expect(second.textContent).toBe('An error occurred, please try later.')
+    expect(second).not.toBe(first)
   })
 
   // Like live, the pop-up sits at the end of the page outside its landmarks, so

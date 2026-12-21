@@ -11,10 +11,12 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import {
+  bloomFields,
   newsletterListId,
   newsletterOptin,
   signupOutcome,
   signupRequest,
+  startWait,
   subscribedCookie,
   wordpressAcceptsEmail,
 } from '@/lib/post-64-newsletter-popup'
@@ -23,14 +25,16 @@ import {
 // plugin's script (bloom/js/custom.js) as the live site served it on 21 Dec 2026.
 // - The live site holds Bloom's script back until the visitor first presses a
 //   key, clicks, moves the mouse, scrolls with a wheel or touches the screen, or
-//   the tab is shown or hidden, or 20 seconds after the page starts loading.
+//   the tab is shown or hidden, or for 20 seconds once the page has been read.
+//   Every live page is a full load; a page opened inside this site waits again.
 // - From then on it opens 8 seconds later, or when the visitor scrolls to the
 //   page's bottom trigger, whichever comes first, on every page view.
 // - The close button removes it until the next page.
 // - A sign-up shows "You have Successfully Subscribed!", is remembered for 365
 //   days with Bloom's own cookie, and closes the pop-up 1.4 seconds later.
 // - An empty email only marks the field; other problems show Bloom's messages
-//   above the fields. A request that fails shows nothing, as on live.
+//   above the fields. A request that fails leaves the button loading, as on live,
+//   and another click sends it again.
 const startEvents = [
   'keydown',
   'mousedown',
@@ -40,7 +44,6 @@ const startEvents = [
   'touchstart',
   'touchend',
 ] as const
-const startTimeout = 20000
 const openDelay = 8000
 const exitAnimation = 400
 const autoClose = 1400
@@ -62,6 +65,12 @@ function remember() {
 // jQuery's $(window).height(), which Bloom measures with.
 function viewport() {
   return document.documentElement.clientHeight || window.innerHeight
+}
+
+let firstPage = true
+function parsedAt() {
+  const entries = performance.getEntriesByType?.('navigation')
+  return (entries?.[0] as PerformanceNavigationTiming | undefined)?.domInteractive ?? 0
 }
 
 let sequence = 0
@@ -127,6 +136,7 @@ export function NewsletterPopup({ action }: { action: string }) {
   const [warn, setWarn] = useState(false)
   const [error, setError] = useState('')
   const [hadError, setHadError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [done, setDone] = useState(false)
   const popup = useRef<HTMLDivElement>(null)
   const first = useRef<HTMLInputElement>(null)
@@ -161,7 +171,8 @@ export function NewsletterPopup({ action }: { action: string }) {
         : Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - 500
       window.addEventListener('scroll', scrolled, { passive: true })
     }
-    const waiting = window.setTimeout(start, Math.max(0, startTimeout - performance.now()))
+    const waiting = window.setTimeout(start, startWait(firstPage, performance.now(), parsedAt()))
+    firstPage = false
     startEvents.forEach((name) => window.addEventListener(name, start, { passive: true }))
     document.addEventListener('visibilitychange', start)
     return () => {
@@ -182,7 +193,7 @@ export function NewsletterPopup({ action }: { action: string }) {
     const resized = () => popup.current && position(popup.current, false)
     window.addEventListener('resize', resized)
     return () => window.removeEventListener('resize', resized)
-  }, [stage, done, error])
+  }, [stage, done, error, attempt])
 
   useEffect(() => {
     if (stage !== 'closing') return
@@ -191,42 +202,44 @@ export function NewsletterPopup({ action }: { action: string }) {
     return () => window.clearTimeout(timer)
   }, [stage])
 
+  // Bloom replaces the message on each try, so it fades in again.
+  function fail(message: string) {
+    setError(message)
+    setHadError(true)
+    setAttempt((count) => count + 1)
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault()
-    if (loading) return
     const address = email.current?.value ?? ''
     setWarn(false)
     if (address === '') {
       setWarn(true)
       return
     }
-    if (!wordpressAcceptsEmail(address)) {
-      setError('Invalid email')
-      setHadError(true)
+    const fields = bloomFields({
+      first: first.current?.value ?? '',
+      last: last.current?.value ?? '',
+      email: address,
+    })
+    if (!fields) return fail('Invalid input. Please try again.')
+    if (!wordpressAcceptsEmail(fields.email)) return fail('Invalid email')
+    setLoading(true)
+    let reply
+    try {
+      reply = await jsonp((callback) => signupRequest(action, fields, callback))
+    } catch {
+      // As on live: a request that never answers leaves the button loading.
       return
     }
-    setLoading(true)
-    try {
-      const fields = {
-        first: first.current?.value ?? '',
-        last: last.current?.value ?? '',
-        email: address,
-      }
-      const outcome = signupOutcome(
-        await jsonp((callback) => signupRequest(action, fields, callback))
-      )
-      if (outcome.ok) {
-        remember()
-        setDone(true)
-        closer.current = window.setTimeout(close, autoClose)
-      } else {
-        setError(outcome.error ?? '')
-        setHadError(true)
-      }
-    } catch {
-      // As on live: a request that never answers leaves the form as it is.
-    } finally {
-      setLoading(false)
+    setLoading(false)
+    const outcome = signupOutcome(reply)
+    if (outcome.ok) {
+      remember()
+      setDone(true)
+      closer.current = window.setTimeout(close, autoClose)
+    } else {
+      fail(outcome.error ?? '')
     }
   }
 
@@ -270,7 +283,11 @@ export function NewsletterPopup({ action }: { action: string }) {
             <div className="et_bloom_form_content et_bloom_3_fields et_bloom_bottom_stacked">
               {!done && (
                 <form method="post" className="clearfix" onSubmit={submit}>
-                  {error && <h2 className="et_bloom_error_message">{error}</h2>}
+                  {error && (
+                    <h2 key={attempt} className="et_bloom_error_message">
+                      {error}
+                    </h2>
+                  )}
                   <div className="et_bloom_fields">
                     <p className="et_bloom_popup_input et_bloom_subscribe_name">
                       <input

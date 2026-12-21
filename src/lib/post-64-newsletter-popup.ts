@@ -79,6 +79,29 @@ export function signupRequest(
   return url.href
 }
 
+// Live's delay script sits near the end of each page and lets Bloom start 20
+// seconds after it runs, about when the page has been read (`parsed`, ms). A page
+// opened inside the site, with no full load, starts its own 20 seconds.
+export function startWait(firstPage: boolean, now: number, parsed: number) {
+  return firstPage ? Math.max(0, 20000 - Math.max(0, now - parsed)) : 20000
+}
+
+// Bloom's PHP handler strips every backslash from the posted JSON before it reads
+// it, so a " in any field breaks the request ("Invalid input. Please try again.")
+// and a \ is dropped. Returns the fields as Bloom reads them, or null.
+export function bloomFields(fields: { first: string; last: string; email: string }) {
+  const posted = JSON.stringify({ name: fields.first, email: fields.email, last_name: fields.last })
+  try {
+    const read = JSON.parse(posted.replaceAll('\\', '')) as Record<string, unknown>
+    const { name, email, last_name } = read
+    if (typeof name !== 'string' || typeof email !== 'string' || typeof last_name !== 'string')
+      return null
+    return { first: name, last: last_name, email }
+  } catch {
+    return null
+  }
+}
+
 // WordPress's sanitize_email() and is_email(), which Bloom runs on the address
 // before it calls Mailchimp. An address they refuse gets "Invalid email".
 const wordpressWhitespace = ' \t\n\r\0\x0B'

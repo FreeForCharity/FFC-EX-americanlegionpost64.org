@@ -19,7 +19,8 @@ const home = (process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/'
 test.describe('Cookie Consent Banner', () => {
   test.beforeEach(async ({ page, context }) => {
     // Clear cookies and localStorage before each test
-    await context.clearCookies()
+    // Keep the newsletter pop-up's signed-up cookie from playwright.config.ts.
+    await context.clearCookies({ name: /^(?!et_bloom_subscribed_to_)/ })
     await page.goto(home)
     await page.evaluate(() => localStorage.clear())
     await page.reload()
@@ -121,7 +122,8 @@ test.describe('Cookie Consent Banner', () => {
 test.describe('Cookie Preferences Modal', () => {
   test.beforeEach(async ({ page, context }) => {
     // Clear cookies and localStorage before each test
-    await context.clearCookies()
+    // Keep the newsletter pop-up's signed-up cookie from playwright.config.ts.
+    await context.clearCookies({ name: /^(?!et_bloom_subscribed_to_)/ })
     await page.goto(home)
     await page.evaluate(() => localStorage.clear())
     await page.reload()
@@ -297,7 +299,8 @@ test.describe('Cookie Preferences Modal', () => {
 
 test.describe('Cookie Consent Accessibility', () => {
   test.beforeEach(async ({ page, context }) => {
-    await context.clearCookies()
+    // Keep the newsletter pop-up's signed-up cookie from playwright.config.ts.
+    await context.clearCookies({ name: /^(?!et_bloom_subscribed_to_)/ })
     await page.goto(home)
     await page.evaluate(() => localStorage.clear())
     await page.reload()
