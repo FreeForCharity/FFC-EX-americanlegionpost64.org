@@ -448,6 +448,36 @@
   font-weight: bold;
   text-decoration: underline;
 }
+/* A confirmed Zeffy campaign in the place of a WordPress form (post-64-zeffy.ts).
+   Some forms sit inside a heading on a coloured section, so the box sets its own
+   text and background, like the Meier memorial form. */
+.page :global(#main-content) :global(.post-zeffy-form) {
+  clear: both;
+  max-width: 100%;
+  padding: 0.7rem;
+  margin: 0.8rem 0 1.25rem;
+  color: #002868;
+  background: white;
+  text-align: left;
+  font:
+    1rem/1.5 Arial,
+    sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+}
+.page :global(#main-content) :global(.post-zeffy-form) iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+}
+.page :global(#main-content) :global(.post-zeffy-fallback) {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
 .page :global(#main-content) :global(.post-transcript) p {
   font: inherit !important;
   color: inherit !important;

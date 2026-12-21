@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defaultTreeAdapter, html, parseFragment, type DefaultTreeAdapterMap } from 'parse5'
 import { assetPath } from '@/lib/assetPath'
+import { loadZeffyCampaigns, withZeffyForms } from '@/lib/post-64-zeffy'
 
 // WordPress also serves each page's per-page "used CSS" ahead of every other
 // stylesheet, and some of its rules are missing from the page's module design.
@@ -14,8 +15,9 @@ export function usedCssHref(id: string) {
 
 // Frozen public article bodies only. There is no CMS; the one runtime piece is
 // the Post's WordPress forms, which WordPressForms.tsx renders into their inert
-// data-wordpress-form placeholders. Reject active content even if a future
-// snapshot includes it by mistake.
+// data-wordpress-form placeholders, unless the Post has confirmed a Zeffy
+// campaign for that form (post-64-zeffy.ts). Reject active content even if a
+// future snapshot includes it by mistake.
 export function readArticle(id: string) {
   if (!/^[a-z0-9_-]+$/.test(id)) throw new Error('Invalid article filename: ' + id)
   const directory = join(process.cwd(), 'src/data/post-64')
@@ -26,7 +28,7 @@ export function readArticle(id: string) {
       readFileSync(join(directory, 'blog-sidebar.html'), 'utf8') +
       '</aside>'
   )
-  return publicArticle(id, article)
+  return publicArticle(id, withZeffyForms(article, loadZeffyCampaigns()))
 }
 
 export function publicArticle(id: string, article: string) {

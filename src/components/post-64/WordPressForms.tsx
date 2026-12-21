@@ -10,7 +10,9 @@ import editor from '@/data/post-64/wordpress-editor.json'
 // emails and the Stripe and PayPal accounts. Each page marks where WordPress shows
 // a form (data-wordpress-form); this loader puts WordPress's own empty placeholder
 // there and asks WordPress to render the form into it, the same way the WordPress
-// page does (Forminator's "load form with AJAX").
+// page does (Forminator's "load form with AJAX"). Once the Post confirms a Zeffy
+// campaign for Donate or Memorial Wall, that page shows the campaign instead and
+// no longer loads this (src/lib/post-64-zeffy.ts).
 //
 // After the domain moves to GitHub Pages, these paths on this origin must still
 // reach WordPress: /wp-admin/admin-ajax.php, /wp-admin/js/editor.min.js,
