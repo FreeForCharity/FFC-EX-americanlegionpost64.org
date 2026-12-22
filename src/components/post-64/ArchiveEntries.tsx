@@ -4,7 +4,12 @@ import originals from '@/data/post-64/archive-entries.json'
 import pages from '@/data/post-64/pages.json'
 import { assetPath } from '@/lib/assetPath'
 import type { PostArchive } from '@/lib/post-64-archives'
-import { readArchiveEntry, readArchiveSidebar } from '@/lib/post-64-articles'
+import {
+  modulesCssHref,
+  readArchiveEntry,
+  readArchiveSidebar,
+  usedCssHref,
+} from '@/lib/post-64-articles'
 import { CarouselControls } from './CarouselControls'
 import { WordPressForms } from './WordPressForms'
 import { Newsletter } from './Newsletter'
@@ -106,9 +111,20 @@ function Article({ item }: { item: ReturnType<typeof member> }) {
 }
 
 // WordPress publishes the bodies inline, including on author and project pages.
-// Each article reuses its own scoped CSS and the same reviewed snapshot as its permalink.
+// Each article reuses the same reviewed snapshot as its permalink. WordPress styles
+// the listed posts with two blocks of its own on archives (row 36): one used-CSS
+// block per archive type, served first, and one module design per archive page in
+// place of each post's own. Divi numbers an archive's modules on from post to post,
+// so archive-<path>.used.min.css and archive-<path>.modules.min.css carry each rule
+// to the post and module it reaches on that page, in the post's own numbering,
+// scoped to its entry. Both leave each post's reviewed colours, backgrounds and
+// borders alone, because WordPress's archive colours hide some text (navy on navy).
+// Without a module sheet, the posts' own sheets apply.
 export function ArchiveEntries({ group }: { group: PostArchive }) {
   const items = group.members.map(member)
+  const sheet = 'archive-' + group.path.slice(1, -1).replaceAll('/', '--')
+  const usedCss = usedCssHref(sheet)
+  const modulesCss = modulesCssHref(sheet)
   const isProject = group.path.startsWith('/project_category/')
   const tracks = items.some(({ body }) => /et_pb_slides|post-gallery-items/.test(body))
   const forms = items.some(({ body }) => body.includes('data-wordpress-form='))
@@ -117,11 +133,20 @@ export function ArchiveEntries({ group }: { group: PostArchive }) {
       data-project-index={isProject || undefined}
       className={postFonts + ' ' + styles.page + ' ' + styles.index}
     >
+      {usedCss && <link rel="stylesheet" href={usedCss} />}
       <link rel="stylesheet" href={assetPath('/post-64/divi-modules.min.css')} />
       <link rel="stylesheet" href={assetPath('/post-64/layout.min.css')} />
-      {items.map(({ page }) => (
-        <link key={page.id} rel="stylesheet" href={assetPath('/post-64/' + page.id + '.min.css')} />
-      ))}
+      {modulesCss ? (
+        <link rel="stylesheet" href={modulesCss} />
+      ) : (
+        items.map(({ page }) => (
+          <link
+            key={page.id}
+            rel="stylesheet"
+            href={assetPath('/post-64/' + page.id + '.min.css')}
+          />
+        ))
+      )}
       <div
         className={
           'post-source ' +

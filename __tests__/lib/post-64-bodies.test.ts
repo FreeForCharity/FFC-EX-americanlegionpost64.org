@@ -2,6 +2,7 @@ import { archives } from '@/lib/post-64-archives'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
+  modulesCssHref,
   readArticle,
   readArchiveEntry,
   readArchiveSidebar,
@@ -260,9 +261,21 @@ test('only links with no surrounding text are marked to keep the plain WordPress
   expect(contact.querySelector('h3 a[href="mailto:Admin@AmericanLegionPost64.org"]')).not.toBeNull()
 })
 
+function checkLocal(directory: string, rules: string) {
+  expect(rules.split('{').length).toBe(rules.split('}').length)
+  // No theme-builder header/footer modules, WordPress-only wrappers or remote files.
+  expect(rules).not.toMatch(/_tb_|#et-boc|https?:/)
+  expect(rules.replace(/url\("media\/[^"]+"\)/g, '')).not.toMatch(/url\(/)
+  for (const [, file] of rules.matchAll(/url\("media\/([^"]+)"\)/g)) {
+    expect(existsSync(join(directory, 'media', file))).toBe(true)
+  }
+}
+
 test('each WordPress used-CSS sheet is scoped to one page body and loaded only there', () => {
   const directory = join(process.cwd(), 'public/post-64')
-  const sheets = readdirSync(directory).filter((name) => name.endsWith('.used.min.css'))
+  const sheets = readdirSync(directory).filter(
+    (name) => name.endsWith('.used.min.css') && !name.startsWith('archive-')
+  )
   expect(sheets.length).toBeGreaterThan(0)
   for (const name of sheets) {
     const id = name.replace('.used.min.css', '')
@@ -272,16 +285,54 @@ test('each WordPress used-CSS sheet is scoped to one page body and loaded only t
     const rules = css.slice(css.indexOf('@scope'))
     expect(rules.startsWith('@scope (.post-source.page-' + id + '){')).toBe(true)
     expect(rules.match(/@scope/g)).toHaveLength(1)
-    expect(rules.split('{').length).toBe(rules.split('}').length)
-    // No theme-builder header/footer modules, WordPress-only wrappers or remote files.
-    expect(rules).not.toMatch(/_tb_|#et-boc|https?:/)
-    expect(rules.replace(/url\("media\/[^"]+"\)/g, '')).not.toMatch(/url\(/)
-    for (const [, file] of rules.matchAll(/url\("media\/([^"]+)"\)/g)) {
-      expect(existsSync(join(directory, 'media', file))).toBe(true)
-    }
+    checkLocal(directory, rules)
   }
   expect(usedCssHref('home')).toBeNull()
   expect(usedCssHref('../layout')).toBeNull()
+})
+
+test("each archive page's used-CSS sheet scopes WordPress's rules to the posts it lists", () => {
+  const directory = join(process.cwd(), 'public/post-64')
+  const sheets = readdirSync(directory).filter(
+    (name) => name.startsWith('archive-') && name.endsWith('.used.min.css')
+  )
+  const id = (path: string) => 'archive-' + path.slice(1, -1).replaceAll('/', '--')
+  expect(sheets.sort()).toEqual(archives.map(({ path }) => id(path) + '.used.min.css').sort())
+  for (const group of archives) {
+    expect(usedCssHref(id(group.path))).toBe('/post-64/' + id(group.path) + '.used.min.css')
+    const posts = group.members.map(
+      (path) => '#' + readArchiveEntry(pages.find((page) => page.path === path)!.id).post
+    )
+    const css = readFileSync(join(directory, id(group.path) + '.used.min.css'), 'utf8')
+    const rules = css.slice(css.indexOf('@scope'))
+    const roots = Array.from(rules.matchAll(/@scope \(([^)]+)\)\{/g), (match) => match[1])
+    expect(roots).toContain('.post-index-entry')
+    for (const root of roots) {
+      expect([...posts, '.post-index-entry']).toContain(root)
+    }
+    checkLocal(directory, rules)
+  }
+})
+
+test("each archive page's module sheet scopes WordPress's archive design to the posts it lists", () => {
+  const directory = join(process.cwd(), 'public/post-64')
+  const sheets = readdirSync(directory).filter((name) => name.endsWith('.modules.min.css'))
+  const id = (path: string) => 'archive-' + path.slice(1, -1).replaceAll('/', '--')
+  expect(sheets.sort()).toEqual(archives.map(({ path }) => id(path) + '.modules.min.css').sort())
+  for (const group of archives) {
+    expect(modulesCssHref(id(group.path))).toBe('/post-64/' + id(group.path) + '.modules.min.css')
+    const posts = group.members.map(
+      (path) => '#' + readArchiveEntry(pages.find((page) => page.path === path)!.id).post
+    )
+    const css = readFileSync(join(directory, id(group.path) + '.modules.min.css'), 'utf8')
+    const rules = css.slice(css.indexOf('@scope'))
+    const roots = Array.from(rules.matchAll(/@scope \(([^)]+)\)\{/g), (match) => match[1])
+    // Every listed post is styled here, since the archive no longer loads its own sheet.
+    expect([...new Set(roots)].sort()).toEqual([...new Set(posts)].sort())
+    checkLocal(directory, rules)
+  }
+  expect(modulesCssHref('home')).toBeNull()
+  expect(modulesCssHref('../layout')).toBeNull()
 })
 
 test('the listings repeat each post’s own contact section, as on WordPress', () => {

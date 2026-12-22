@@ -279,3 +279,50 @@ test('the category chooser identifies pages, subtopics and their parent paths', 
     }
   }
 })
+
+test("archives take WordPress's archive styles, and a post's own page keeps its own", async ({
+  page,
+  baseURL,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.route('**/*', (route) =>
+    route.request().method() === 'GET' &&
+    new URL(route.request().url()).origin === new URL(baseURL!).origin
+      ? route.continue()
+      : route.abort()
+  )
+  const style = (scope: string) =>
+    page
+      .locator(scope)
+      .locator('.et_pb_text_5 .et_pb_text_inner > div', { hasText: 'All flags collected' })
+      .evaluate((el) => {
+        const css = getComputedStyle(el)
+        return [css.fontSize, css.fontFamily.split(',')[0].replaceAll('"', ''), css.fontWeight]
+      })
+
+  // Measured on WordPress at 1440 px, 16 Dec 2026: the flag-retirement note shows at
+  // 23px Nanum Myeongjo 500 on tag archives that list its post, alone (2026) or with
+  // others (ahwatukee-post-64, where Divi numbers its modules on from the posts
+  // before it), and at 18px Default 400 on its own page.
+  for (const path of ['/tag/2026/', '/tag/ahwatukee-post-64/']) {
+    await page.goto(mount + path)
+    expect(await style('#post-987545235'), path).toEqual(['23px', 'Nanum Myeongjo', '500'])
+  }
+  await page.goto(mount + '/american-flag-retirement-boxes/')
+  expect(await style('#main-content')).toEqual(['18px', 'Default', '400'])
+
+  // Each archive page has its own module design: the memorial heading is 19px where
+  // Divi numbers its post after others (author/america1) and 48px where it is listed
+  // first (tag/heart), as on its own page. Same capture.
+  const size = (text: string, tag = 'span') =>
+    page
+      .locator('article.post-index-entry ' + tag, { hasText: text })
+      .first()
+      .evaluate((el) => getComputedStyle(el).fontSize)
+  const memorial = 'In Loving Memory of Past Post Commander Peter H'
+  await page.goto(mount + '/author/america1/')
+  expect(await size(memorial)).toBe('19px')
+  expect(await size('Veterans Legislative Outlook for 2026', 'strong')).toBe('32px')
+  await page.goto(mount + '/tag/heart/')
+  expect(await size(memorial)).toBe('48px')
+})

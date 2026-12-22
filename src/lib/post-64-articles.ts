@@ -8,8 +8,19 @@ import { loadZeffyCampaigns, withZeffyForms } from '@/lib/post-64-zeffy'
 // stylesheet, and some of its rules are missing from the page's module design.
 // Pages that show such rules carry them in <id>.used.min.css.
 export function usedCssHref(id: string) {
+  return sheetHref(id, '.used.min.css')
+}
+
+// On an archive, WordPress styles the listed posts with one module design for
+// the whole page instead of each post's own (row 36). archive-<path>.modules.min.css
+// carries it, scoped to each entry; colours stay as in the post's own sheet.
+export function modulesCssHref(id: string) {
+  return sheetHref(id, '.modules.min.css')
+}
+
+function sheetHref(id: string, suffix: string) {
   if (!/^[a-z0-9_-]+$/.test(id)) return null
-  const file = '/post-64/' + id + '.used.min.css'
+  const file = '/post-64/' + id + suffix
   return existsSync(join(process.cwd(), 'public', file)) ? assetPath(file) : null
 }
 
