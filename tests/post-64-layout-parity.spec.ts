@@ -129,3 +129,57 @@ test('listing titles are underlined, as on WordPress', async ({ page }) => {
   for (const title of await titles.all())
     await expect(title).toHaveCSS('text-decoration-line', 'underline')
 })
+
+test('contact panels are red and photo sections keep their photos, as on WordPress', async ({
+  page,
+}) => {
+  for (const [path, column] of [
+    ['/who-we-are/contact-us/', 1],
+    ['/membership/', 12],
+    ['/how-we-can-help/post-resources/', 33],
+    ['/how-we-can-help/post-resources/post-64s-list-of-financial-resources/', 13],
+    ['/newsroom/post-64s-monthly-newsletter/', 4],
+    ['/support-veterans/planned-giving/', 8],
+  ] as const) {
+    await page.goto(mount + path)
+    await expect(page.locator('main .et_pb_column_' + column).first(), path).toHaveCSS(
+      'background-color',
+      'rgb(191, 10, 48)'
+    )
+  }
+  for (const [path, section] of [
+    ['/home/privacy-policy/', 1],
+    ['/how-we-can-help/national-resources/', 4],
+    ['/membership/', 3],
+    ['/newsroom/post-64s-monthly-newsletter/', 3],
+  ] as const) {
+    await page.goto(mount + path)
+    const background = await page
+      .locator('main .et_pb_section_' + section)
+      .first()
+      .evaluate((element) => getComputedStyle(element).backgroundImage)
+    const photo = background.match(/gradient\(.*url\("([^"]+)"\)/)?.[1]
+    expect((await page.request.get(photo!)).status(), path).toBe(200)
+  }
+})
+
+test('lead photos and full-width posts keep the shape WordPress gives them', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  // WordPress crops these to 1080x675; the first is a letter more than twice as tall.
+  for (const path of [
+    '/letters-received-from-mark-kelly-and-mayor-kate-gallego/',
+    '/the-power-of-presence/',
+    newsroom,
+  ]) {
+    await page.goto(mount + path)
+    const photo = page.locator('main img.post-lead-crop').first()
+    await photo.scrollIntoViewIfNeeded()
+    const box = (await photo.boundingBox())!
+    expect(box.width / box.height, path).toBeCloseTo(1080 / 675, 1)
+  }
+  for (const path of ['/the-deeper-meaning-of-veterans-day/', '/afn-article-50th-arc/']) {
+    await page.goto(mount + path)
+    const section = (await page.locator('main .et_pb_section_1').first().boundingBox())!
+    expect(section.width, path).toBeGreaterThan(1400)
+  }
+})

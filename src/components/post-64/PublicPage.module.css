@@ -1628,6 +1628,46 @@
   outline-offset: 2px;
 }
 
+/* Divi's rules for single posts without a body template (:not(.et-tb-has-body)),
+   which the page sheets left out: rows outside a coloured section fill the text
+   column, and a full-width post's sections run the width of the window. */
+.page
+  :global(.et_pb_pagebuilder_layout.single-post.et_right_sidebar)
+  :global(.et_pb_section):not(:global(.et_pb_with_background))
+  > :global(.et_pb_row) {
+  width: 100%;
+}
+.page
+  :global(.et_pb_pagebuilder_layout.single.et_full_width_page)
+  :global(#main-content)
+  :global(.container) {
+  width: 100%;
+  max-width: 100%;
+  padding-top: 0;
+}
+.page
+  :global(.et_pb_pagebuilder_layout.single.et_full_width_page)
+  :global(#main-content)
+  :global(.et_post_meta_wrapper) {
+  width: 80%;
+  max-width: 1080px;
+  margin: auto;
+  padding-top: 6%;
+}
+.page
+  :global(.et_pb_pagebuilder_layout.single.et_full_width_page)
+  :global(#main-content)
+  :global(.et_post_meta_wrapper):last-of-type {
+  padding-top: 0;
+}
+
+/* WordPress shows these lead photos, on the newest listing pages and on the posts
+   themselves, in its 1080x675 crop. */
+.page :global(#main-content) img:global(.post-lead-crop) {
+  aspect-ratio: 1080 / 675 !important;
+  object-fit: cover;
+}
+
 /* The two posts with a published visitor comment, as WordPress shows it (measured
    2026-12-22), without the comment form or the visitors' Gravatar pictures. */
 .page :global(#comment-wrap) {
