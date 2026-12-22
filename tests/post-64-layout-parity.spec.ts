@@ -12,6 +12,27 @@ test.beforeEach(async ({ page, baseURL }) => {
   })
 })
 
+test('the homepage title matches the desktop offset and clears the phone header', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1536, height: 639 })
+  await page.goto(mount + '/')
+  const title = page.getByRole('heading', { level: 1, name: /American legion Ahwatukee post 64/i })
+  await expect(title).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  // Live top is 156px with a scrollbar and 158px without one.
+  const top = await title.evaluate((el) => el.getBoundingClientRect().top)
+  expect(Math.abs(top - 157)).toBeLessThan(2)
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  const headerBottom = await page
+    .locator('header')
+    .evaluate((el) => el.getBoundingClientRect().bottom)
+  expect(await title.evaluate((el) => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(
+    headerBottom
+  )
+})
+
 // The red "American Legion / Ahwatukee Post 64" section that WordPress repeats at
 // the end of these two page bodies: three columns side by side at desktop width
 // (measured 315 px each on WordPress), with its "Managed By" button white on navy.
