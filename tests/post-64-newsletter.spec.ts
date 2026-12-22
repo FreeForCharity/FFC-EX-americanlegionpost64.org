@@ -249,6 +249,69 @@ test('the close button removes it until the next page, by mouse or keyboard', as
   await expect(popup(page)).toHaveCount(0)
 })
 
+test('it is a modal dialog: named, focused, and closed with Escape', async ({ page, baseURL }) => {
+  await guard(page, baseURL!)
+  await visit(page, '/memorial-wall/')
+  const link = page.locator('header a[href]').first()
+  await link.focus()
+  await page.clock.fastForward(8000)
+  const dialog = page.getByRole('dialog', { name: 'Subscribe To Our Newsletter' })
+  await expect(dialog).toBeVisible()
+  await expect(dialog).toBeFocused()
+  // The page behind it is out of reach.
+  for (const part of ['header', '#main', 'footer'])
+    await expect(page.locator('body > ' + part)).toHaveAttribute('inert', '')
+  await link.evaluate((element: HTMLElement) => element.focus())
+  await expect(dialog).toBeFocused()
+
+  // Tab goes round the dialog's own controls, each with a visible outline.
+  const controls = [
+    dialog.getByPlaceholder('First Name'),
+    dialog.getByPlaceholder('Last Name'),
+    dialog.getByPlaceholder('Email'),
+    dialog.getByRole('button', { name: 'SUBSCRIBE!' }),
+    dialog.getByRole('button', { name: 'Close' }),
+  ]
+  for (const control of [...controls, controls[0]]) {
+    await page.keyboard.press('Tab')
+    await expect(control).toBeFocused()
+    await expect(control).toHaveCSS('outline', 'rgb(0, 40, 104) solid 3px')
+    await expect(control).toHaveCSS('box-shadow', 'rgb(255, 255, 255) 0px 0px 0px 6px')
+  }
+  await page.keyboard.press('Shift+Tab')
+  await expect(controls[4]).toBeFocused()
+  await shoot(page, 'newsletter-close-focus-1280.png')
+
+  await page.keyboard.press('Escape')
+  await expect(link).toBeFocused()
+  await page.clock.fastForward(400)
+  await expect(popup(page)).toHaveCount(0)
+  await expect(page.locator('[inert]')).toHaveCount(0)
+})
+
+test('it waits for an open dialog to close', async ({ page, baseURL }) => {
+  await guard(page, baseURL!)
+  await visit(page, '/memorial-wall/')
+  await page.evaluate(() => window.openCookiePreferences!())
+  const preferences = page.getByRole('dialog', { name: 'Cookie Preferences' })
+  await expect(preferences).toBeVisible()
+  await page.clock.fastForward(9000)
+  await expect(popup(page)).toBeHidden()
+  await page.keyboard.press('Escape')
+  await expect(preferences).toHaveCount(0)
+  await page.clock.fastForward(500)
+  await expect(popup(page)).toBeVisible()
+})
+
+test('the address sent is the one that was checked', async ({ page, baseURL }) => {
+  const seen = await guard(page, baseURL!)
+  await visit(page, '/')
+  await page.clock.fastForward(8000)
+  await subscribe(page, 'p a t@example.org')
+  await expect(popup(page).locator('.et_bloom_success_message')).toBeVisible()
+  expect(seen.signups.map((sent) => sent.get('EMAIL'))).toEqual(['pat@example.org'])
+})
+
 test('an address WordPress refuses shows "Invalid email" and is not sent', async ({
   page,
   baseURL,

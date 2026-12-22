@@ -18,8 +18,9 @@ import {
   signupRequest,
   startWait,
   subscribedCookie,
-  wordpressAcceptsEmail,
+  wordpressEmail,
 } from '@/lib/post-64-newsletter-popup'
+import styles from './NewsletterPopup.module.css'
 
 // The live newsletter pop-up: the same markup, classes and steps as the Bloom
 // plugin's script (bloom/js/custom.js) as the live site served it on 21 Dec 2026.
@@ -35,6 +36,10 @@ import {
 // - An empty email only marks the field; other problems show Bloom's messages
 //   above the fields. A request that fails leaves the button loading, as on live,
 //   and another click sends it again.
+// It covers the whole page, so unlike Bloom's it is a real modal dialog: named,
+// focused when it opens, with the page behind it inert, Tab kept inside, Escape
+// to close, and focus returned afterwards. It looks the same as on live, except
+// for the focus outlines (NewsletterPopup.module.css).
 const startEvents = [
   'keydown',
   'mousedown',
@@ -46,6 +51,7 @@ const startEvents = [
 ] as const
 const openDelay = 8000
 const exitAnimation = 400
+const dialogRetry = 500
 const autoClose = 1400
 
 type Stage = 'waiting' | 'visible' | 'closing' | 'closed'
@@ -138,15 +144,28 @@ export function NewsletterPopup({ action }: { action: string }) {
   const [hadError, setHadError] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [done, setDone] = useState(false)
+  const root = useRef<HTMLDivElement>(null)
   const popup = useRef<HTMLDivElement>(null)
+  const dialog = useRef<HTMLDivElement>(null)
+  const thanks = useRef<HTMLHeadingElement>(null)
   const first = useRef<HTMLInputElement>(null)
   const last = useRef<HTMLInputElement>(null)
   const email = useRef<HTMLInputElement>(null)
   const placed = useRef(false)
   const closer = useRef(0)
+  const opener = useRef(0)
   const active = client && !alreadySubscribed
 
-  const show = useCallback(() => setStage((now) => (now === 'waiting' ? 'visible' : now)), [])
+  // An open dialog (search, cookie preferences, Who We Are) already holds the
+  // page, and nothing outside it can be used. Wait until the visitor closes it.
+  const show = useCallback(function open() {
+    window.clearTimeout(opener.current)
+    if (document.querySelector('dialog[open]')) {
+      opener.current = window.setTimeout(open, dialogRetry)
+      return
+    }
+    setStage((now) => (now === 'waiting' ? 'visible' : now))
+  }, [])
   const close = useCallback(() => setStage((now) => (now === 'visible' ? 'closing' : now)), [])
 
   useEffect(() => {
@@ -179,6 +198,7 @@ export function NewsletterPopup({ action }: { action: string }) {
       window.clearTimeout(waiting)
       window.clearTimeout(timer)
       window.clearTimeout(closer.current)
+      window.clearTimeout(opener.current)
       startEvents.forEach((name) => window.removeEventListener(name, start))
       document.removeEventListener('visibilitychange', start)
       window.removeEventListener('scroll', scrolled)
@@ -194,6 +214,48 @@ export function NewsletterPopup({ action }: { action: string }) {
     window.addEventListener('resize', resized)
     return () => window.removeEventListener('resize', resized)
   }, [stage, done, error, attempt])
+
+  // The modal lifecycle, from opening to the start of the closing fade. Focus goes
+  // to the dialog itself: a screen reader reads its name, no phone keyboard opens,
+  // and a key the visitor was pressing can't fill in a field or close it. This is
+  // not a layout effect: React refocuses the dialog after those are cleaned up.
+  useEffect(() => {
+    if (stage !== 'visible' || !root.current || !dialog.current) return
+    const box = dialog.current
+    const before = document.activeElement
+    const background = [...document.body.children].filter(
+      (element) => element !== root.current && !element.hasAttribute('inert')
+    )
+    background.forEach((element) => element.setAttribute('inert', ''))
+    box.focus({ preventScroll: true })
+    const keys = (event: globalThis.KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        close()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const controls = [...box.querySelectorAll<HTMLElement>('input, button, [tabindex="0"]')]
+      const at = controls.indexOf(document.activeElement as HTMLElement)
+      const last = controls.length - 1
+      if (event.shiftKey ? at > 0 : at >= 0 && at < last) return
+      event.preventDefault()
+      controls[event.shiftKey ? last : 0].focus()
+    }
+    document.addEventListener('keydown', keys)
+    return () => {
+      document.removeEventListener('keydown', keys)
+      background.forEach((element) => element.removeAttribute('inert'))
+      if (before instanceof HTMLElement && before !== document.body && before.isConnected)
+        before.focus({ preventScroll: true })
+      else if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+    }
+  }, [stage, close])
+
+  // The form, and the focus in it, are gone after a sign-up.
+  useLayoutEffect(() => {
+    if (done) thanks.current?.focus({ preventScroll: true })
+  }, [done])
 
   useEffect(() => {
     if (stage !== 'closing') return
@@ -223,11 +285,16 @@ export function NewsletterPopup({ action }: { action: string }) {
       email: address,
     })
     if (!fields) return fail('Invalid input. Please try again.')
-    if (!wordpressAcceptsEmail(fields.email)) return fail('Invalid email')
+    // Send the address that was checked. (Bloom checks a cleaned-up copy but sends
+    // Mailchimp the address as typed, such as "p a t@example.org".)
+    const checked = wordpressEmail(fields.email)
+    if (!checked) return fail('Invalid email')
     setLoading(true)
     let reply
     try {
-      reply = await jsonp((callback) => signupRequest(action, fields, callback))
+      reply = await jsonp((callback) =>
+        signupRequest(action, { ...fields, email: checked }, callback)
+      )
     } catch {
       // As on live: a request that never answers leaves the button loading.
       return
@@ -252,7 +319,7 @@ export function NewsletterPopup({ action }: { action: string }) {
   if (!active || stage === 'closed') return null
   const shown = stage === 'visible' || stage === 'closing'
   return createPortal(
-    <div className="et_bloom">
+    <div ref={root} className={'et_bloom ' + styles.modal}>
       <div
         ref={popup}
         className={[
@@ -265,7 +332,14 @@ export function NewsletterPopup({ action }: { action: string }) {
           .trim()}
         data-delay="8"
       >
-        <div className="et_bloom_form_container et_bloom_popup_container et_bloom_form_bottom et_bloom_with_border et_bloom_border_solid et_bloom_border_position_top et_bloom_rounded et_bloom_form_text_dark et_bloom_animation_fadein">
+        <div
+          ref={dialog}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="post-newsletter-title"
+          tabIndex={-1}
+          className="et_bloom_form_container et_bloom_popup_container et_bloom_form_bottom et_bloom_with_border et_bloom_border_solid et_bloom_border_position_top et_bloom_rounded et_bloom_form_text_dark et_bloom_animation_fadein"
+        >
           <div className="et_bloom_form_container_wrapper clearfix">
             <div className="et_bloom_header_outer">
               <div
@@ -275,7 +349,7 @@ export function NewsletterPopup({ action }: { action: string }) {
                 }
               >
                 <div className="et_bloom_form_text">
-                  <h2>Subscribe To Our Newsletter</h2>
+                  <h2 id="post-newsletter-title">Subscribe To Our Newsletter</h2>
                   <p>Join our mailing list to receive our monthly newsletter.</p>
                 </div>
               </div>
@@ -342,6 +416,8 @@ export function NewsletterPopup({ action }: { action: string }) {
                 <span className="et_bloom_success_checkmark" />
               </div>
               <h2
+                ref={thanks}
+                tabIndex={-1}
                 className={'et_bloom_success_message' + (done ? ' et_bloom_animate_message' : '')}
               >
                 You have Successfully Subscribed!

@@ -155,8 +155,10 @@ function isEmail(email: string) {
   )
 }
 
-export function wordpressAcceptsEmail(email: string) {
-  return isEmail(sanitizeEmail(email))
+// Returns the cleaned-up address that passed the check, or null.
+export function wordpressEmail(email: string) {
+  const cleaned = sanitizeEmail(email)
+  return isEmail(cleaned) ? cleaned : null
 }
 
 // What Bloom's Mailchimp connection shows for each answer: an address already

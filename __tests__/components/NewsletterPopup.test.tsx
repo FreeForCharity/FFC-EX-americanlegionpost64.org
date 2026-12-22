@@ -58,7 +58,7 @@ describe('newsletter pop-up', () => {
   test('has the live wording and opens 8 seconds after the visitor first moves', () => {
     render(<NewsletterPopup action={action} />)
     const element = popup()!
-    expect(element.parentElement!.className).toBe('et_bloom')
+    expect(element.parentElement!.classList).toContain('et_bloom')
     expect(element.parentElement!.parentElement).toBe(document.body)
     expect(element.textContent).toBe(
       'Subscribe To Our NewsletterJoin our mailing list to receive our monthly newsletter.' +
@@ -255,6 +255,112 @@ describe('newsletter pop-up', () => {
     const second = document.querySelector('form .et_bloom_error_message')!
     expect(second.textContent).toBe('An error occurred, please try later.')
     expect(second).not.toBe(first)
+  })
+
+  test('sends the cleaned-up address that passed the check, not the one typed', () => {
+    open()
+    fill(' p a t@example.org ')
+    expect(new URL(request()!.src).searchParams.get('EMAIL')).toBe('pat@example.org')
+  })
+
+  describe('as a modal dialog', () => {
+    const dialog = () => document.querySelector<HTMLElement>('[role="dialog"]')!
+    const button = () => document.querySelector<HTMLElement>('.et_bloom_close_button')!
+    const field = (label: string) =>
+      document.querySelector<HTMLElement>('input[aria-label="' + label + '"]')!
+    // jsdom doesn't move focus on Tab, so this returns whether the pop-up moved it.
+    const tab = (shiftKey = false) =>
+      !fireEvent.keyDown(document.activeElement!, { key: 'Tab', shiftKey })
+
+    // A page with a link the visitor is on, and something already inert.
+    function openOver() {
+      document.body.innerHTML =
+        '<header inert></header><main><a href="#x">Post history</a></main><footer></footer>'
+      const link = document.querySelector('a')!
+      link.focus()
+      open()
+      return link
+    }
+
+    test('is named, takes the focus and makes the page behind it inert', () => {
+      openOver()
+      expect(dialog().getAttribute('aria-modal')).toBe('true')
+      expect(document.getElementById(dialog().getAttribute('aria-labelledby')!)!.textContent).toBe(
+        'Subscribe To Our Newsletter'
+      )
+      expect(document.activeElement).toBe(dialog())
+      for (const name of ['header', 'main', 'footer'])
+        expect(document.querySelector(name)!.hasAttribute('inert')).toBe(true)
+      expect(popup()!.closest('[inert]')).toBeNull()
+    })
+
+    test('is not modal while it waits', () => {
+      document.body.innerHTML = '<main><a href="#x">Post history</a></main>'
+      render(<NewsletterPopup action={action} />)
+      expect(document.querySelector('[inert]')).toBeNull()
+      expect(document.activeElement).toBe(document.body)
+    })
+
+    test('keeps Tab inside, both ways', () => {
+      openOver()
+      expect(tab(true)).toBe(true)
+      expect(document.activeElement).toBe(button())
+      expect(tab()).toBe(true)
+      expect(document.activeElement).toBe(field('First Name'))
+      expect(tab()).toBe(false)
+      expect(tab(true)).toBe(true)
+      expect(document.activeElement).toBe(button())
+      // A click on the dark overlay drops the focus; Tab still comes back in.
+      button().blur()
+      expect(tab()).toBe(true)
+      expect(document.activeElement).toBe(field('First Name'))
+    })
+
+    test.each(['Escape', 'close button'])('%s closes it and gives the focus back', (how) => {
+      const link = openOver()
+      if (how === 'Escape') fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+      else fireEvent.click(button())
+      expect(popup()!.className).toContain('et_bloom_exit_animation')
+      expect(document.activeElement).toBe(link)
+      expect([...document.querySelectorAll('[inert]')].map((element) => element.tagName)).toEqual([
+        'HEADER',
+      ])
+      act(() => jest.advanceTimersByTime(400))
+      expect(popup()).toBeNull()
+      expect(document.activeElement).toBe(link)
+    })
+
+    test('a sign-up moves the focus to its message, then back to the page', async () => {
+      const link = openOver()
+      fill('pat@example.org')
+      answer({ result: 'success', msg: 'Thank you for subscribing!' })
+      await settle()
+      expect(document.activeElement!.textContent).toBe('You have Successfully Subscribed!')
+      expect(tab()).toBe(true)
+      expect(document.activeElement).toBe(button())
+      act(() => jest.advanceTimersByTime(1400))
+      expect(document.activeElement).toBe(link)
+      expect(document.querySelector('main')!.hasAttribute('inert')).toBe(false)
+    })
+
+    test('leaving the page with it open frees the page', () => {
+      openOver()
+      cleanup()
+      expect(document.querySelector('main')!.hasAttribute('inert')).toBe(false)
+      expect(document.body.classList).not.toContain('et_bloom_popup_active')
+    })
+
+    test('waits for another open dialog to close', () => {
+      document.body.innerHTML = '<dialog open>Search</dialog><main></main>'
+      open()
+      act(() => jest.advanceTimersByTime(5000))
+      expect(popup()!.className).not.toContain('et_bloom_visible')
+      expect(document.querySelector('[inert]')).toBeNull()
+      document.querySelector('dialog')!.removeAttribute('open')
+      act(() => jest.advanceTimersByTime(500))
+      expect(popup()!.className).toContain('et_bloom_visible')
+      expect(document.activeElement).toBe(dialog())
+    })
   })
 
   // Like live, the pop-up sits at the end of the page outside its landmarks, so

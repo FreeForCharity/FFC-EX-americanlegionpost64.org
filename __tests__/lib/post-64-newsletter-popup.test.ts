@@ -7,7 +7,7 @@ import {
   signupRequest,
   startWait,
   subscribedCookie,
-  wordpressAcceptsEmail,
+  wordpressEmail,
 } from '@/lib/post-64-newsletter-popup'
 import { loadNewsletterSignup } from '@/lib/post-64-newsletter-signup'
 
@@ -119,23 +119,25 @@ test('the form id from the embed code is sent along', () => {
   expect(url.searchParams.get('f_id')).toBe('00e5c2e1f0')
 })
 
-// WordPress's sanitize_email() then is_email(), as Bloom runs them.
-test.each<[string, boolean]>([
-  ['pat@example.org', true],
-  ['pat+news@mail.example.org', true],
-  ['p a t@example.org', true],
-  ['pat@exa_mple.org', true],
-  ['a@b.co', true],
-  ['a@b.c', false],
-  ['pat@example', false],
-  ['@example.org', false],
-  ['pat example.org', false],
-  ['pat@-.org', false],
-  ['pat@x.$-org', false],
-  ['ü@example.org', false],
-  ['', false],
-])('WordPress accepts %j: %s', (email, accepted) => {
-  expect(wordpressAcceptsEmail(email)).toBe(accepted)
+// WordPress's sanitize_email() then is_email(), as Bloom runs them. The result is
+// the address that passed, which is the one to send.
+test.each<[string, string | null]>([
+  ['pat@example.org', 'pat@example.org'],
+  ['pat+news@mail.example.org', 'pat+news@mail.example.org'],
+  ['p a t@example.org', 'pat@example.org'],
+  [' pat@example.org ', 'pat@example.org'],
+  ['pat@exa_mple.org', 'pat@example.org'],
+  ['a@b.co', 'a@b.co'],
+  ['a@b.c', null],
+  ['pat@example', null],
+  ['@example.org', null],
+  ['pat example.org', null],
+  ['pat@-.org', null],
+  ['pat@x.$-org', null],
+  ['ü@example.org', null],
+  ['', null],
+])('WordPress reads %j as %j', (email, accepted) => {
+  expect(wordpressEmail(email)).toBe(accepted)
 })
 
 test('answers show what Bloom’s Mailchimp connection shows', () => {
