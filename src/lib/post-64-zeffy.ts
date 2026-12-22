@@ -64,7 +64,9 @@ export function zeffyCampaigns(value: unknown, testBuild = false): ZeffyCampaign
     if (Object.keys(rest).length) fail(form + ' has unknown fields')
     if (typeof slug !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))
       fail(form + ' needs the campaign slug from its Zeffy address')
-    if (otherCampaigns.includes(slug)) fail(form + ' cannot use the ' + slug + ' campaign')
+    // Zeffy numbers each year's Spring Fling (spring-fling-3), so refuse them all.
+    if (otherCampaigns.includes(slug) || /^spring-fling\b/.test(slug))
+      fail(form + ' cannot use the ' + slug + ' campaign')
     if (form === 'contact' && height !== undefined) fail('contact has no height')
     if (!testBuild && slug.startsWith('fixture-'))
       fail(form + ' uses a fictional test campaign outside a test build')

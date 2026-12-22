@@ -7,13 +7,18 @@ import { zeffyCampaigns } from '../../src/lib/post-64-zeffy'
 // the WordPress Forminator form 987542841 until then.
 // The Peter H. Meier campaign is a memorial gift and never a general Donate target.
 const donatePage = 'support-veterans/donate/'
-const donate = zeffyCampaigns(
+const campaigns = zeffyCampaigns(
   JSON.parse(readFileSync('src/data/post-64/zeffy-campaigns.json', 'utf8'))
-).donate
+)
+const { donate } = campaigns
 const donateForm = donate
   ? 'iframe[src="https://www.zeffy.com/embed/donation-form/' + donate.slug + '"]'
   : 'form#forminator-module-987542841'
 const meier = 'in-the-remembrance-of-peter-h-meier'
+
+// On the Post's own domain the WordPress forms no longer work, and the pages show only a
+// note, so both forms must be on Zeffy by then.
+const domain = /^https:\/\/(www\.)?americanlegionpost64\.org$/
 
 // The fleet runs this configuration after deployment. It only reads pages: it never
 // loads the form, contacts a payment processor or submits anything.
@@ -23,6 +28,10 @@ if (process.env.SMOKE_BASE_URL) {
     baseURL,
   }) => {
     const host = new URL(baseURL!).origin
+    if (domain.test(host))
+      expect(Object.keys(campaigns), 'Donate and Memorial Wall need their Zeffy forms').toEqual(
+        expect.arrayContaining(['donate', 'memorial'])
+      )
     await page.route('**/*', (route) => {
       const request = route.request()
       return request.method() === 'GET' && new URL(request.url()).origin === host

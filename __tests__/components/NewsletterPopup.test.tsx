@@ -343,6 +343,27 @@ describe('newsletter pop-up', () => {
       expect(document.querySelector('main')!.hasAttribute('inert')).toBe(false)
     })
 
+    test('an answer that comes while it closes leaves the focus on the page', async () => {
+      const link = openOver()
+      fill('pat@example.org')
+      const reply = new URL(request()!.src).searchParams.get('c')!
+      fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+      expect(document.activeElement).toBe(link)
+      act(() =>
+        (window as unknown as Record<string, (r: object) => void>)[reply]({ result: 'success' })
+      )
+      await settle()
+      expect(document.activeElement).toBe(link)
+    })
+
+    test('a dialog opened over it keeps the keyboard', () => {
+      openOver()
+      document.querySelector('main')!.insertAdjacentHTML('beforeend', '<dialog open></dialog>')
+      expect(tab(true)).toBe(false)
+      fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+      expect(popup()!.className).not.toContain('et_bloom_exit_animation')
+    })
+
     test('leaving the page with it open frees the page', () => {
       openOver()
       cleanup()

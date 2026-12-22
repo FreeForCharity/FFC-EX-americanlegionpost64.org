@@ -40,6 +40,8 @@ Then the Post sends the address of each form, and confirms that each belongs to 
 
 `donate` and `memorial` take a donation form's slug, the last part of `https://www.zeffy.com/en-US/donation-form/<slug>`, and an optional `height` (400 to 4,000 pixels, 1,200 by default). `contact` takes the Post's Zeffy page slug, the last part of `https://www.zeffy.com/en-US/organizations/<slug>`. Each form switches on its own.
 
+Three tests record that Donate and Memorial Wall are still on WordPress: `__tests__/lib/post-64-zeffy.test.ts`, `tests/migration.spec.ts` and `tests/post-64-forms.spec.ts`. Update them when a form is named.
+
 The build stops on an unknown form, a full address instead of a slug, one form used for both Donate and Memorial Wall, a campaign with another purpose (Peter H. Meier, Spring Fling, the Free For Charity endowment), or a fictional test campaign. It cannot see what a Zeffy form asks, so check the Memorial Wall questions on the form itself before naming it.
 
 Under each embedded form are a link to the same form on Zeffy and the Post's email, for when the embed does not appear.
@@ -48,6 +50,6 @@ Under each embedded form are a link to the same form on Zeffy and the Post's ema
 
 ## A form that is still on WordPress
 
-WordPress renders its forms only for a page served from `https://americanlegionpost64.org`. Anywhere else (a local preview, `staging.americanlegionpost64.org` or `github.io`), and on GitHub Pages after the domain moves, the page shows a note with the Post's email instead. On the Memorial Wall the note also asks for the veteran's name and branch and the mailing address for the poppy. So the domain should not move until both forms above are named, unless the paths listed in `src/components/post-64/WordPressForms.tsx` still reach WordPress.
+WordPress renders its forms only for a page served from `https://americanlegionpost64.org`. Anywhere else (a local preview, `staging.americanlegionpost64.org` or `github.io`), and on GitHub Pages after the domain moves, the page shows a note with the Post's email instead. With JavaScript off there is no form and no note, as on WordPress. On the Memorial Wall the note also asks for the veteran's name and branch and the mailing address for the poppy. `tests/smoke/post-64-giving.spec.ts` fails on the Post's own domain while either form is missing. So the domain should not move until both forms above are named, unless the paths listed in `src/components/post-64/WordPressForms.tsx` still reach WordPress.
 
 Past WordPress entries stay in WordPress. Nothing is imported.

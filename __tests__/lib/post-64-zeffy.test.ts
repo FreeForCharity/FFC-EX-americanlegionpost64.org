@@ -128,7 +128,7 @@ test.each<[unknown, string]>([
   [{ donate: { slug: 'post-64' }, memorial: { slug: 'post-64' } }, 'must be different campaigns'],
   [{ memorial: { slug: 'post-64', height: 100 } }, 'height'],
   [{ memorial: { slug: 'post-64', height: '900' } }, 'height'],
-  ...otherCampaigns.flatMap((slug): [unknown, string][] => [
+  ...[...otherCampaigns, 'spring-fling', 'spring-fling-4'].flatMap((slug): [unknown, string][] => [
     [{ donate: { slug } }, 'cannot use the ' + slug],
     [{ memorial: { slug } }, 'cannot use the ' + slug],
   ]),

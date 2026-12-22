@@ -130,6 +130,26 @@ function position(popup: HTMLElement, opening: boolean) {
   document.body.classList.add('et_bloom_popup_active')
 }
 
+// Back to where the visitor was. A menu closes when it loses the focus, so its link
+// can be hidden by now; then the nearest control still showing gets it, a menu's own
+// button first.
+function giveFocusBack(before: Element | null) {
+  if (!(before instanceof HTMLElement) || before === document.body || !before.isConnected) {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+    return
+  }
+  before.focus({ preventScroll: true })
+  let near = before.parentElement
+  while (document.activeElement !== before && near && near !== document.body) {
+    const showing = [...near.querySelectorAll<HTMLElement>('a[href], button')].filter(
+      (control) => control.getClientRects().length > 0
+    )
+    const next = showing.find((control) => control.hasAttribute('aria-expanded')) ?? showing[0]
+    if (next) return next.focus({ preventScroll: true })
+    near = near.parentElement
+  }
+}
+
 export function NewsletterPopup({ action }: { action: string }) {
   const client = useSyncExternalStore(
     noSubscription,
@@ -229,6 +249,8 @@ export function NewsletterPopup({ action }: { action: string }) {
     background.forEach((element) => element.setAttribute('inert', ''))
     box.focus({ preventScroll: true })
     const keys = (event: globalThis.KeyboardEvent) => {
+      // A dialog opened over the pop-up (by Back or Forward) has the keyboard now.
+      if (document.querySelector('dialog[open]')) return
       if (event.key === 'Escape') {
         event.preventDefault()
         close()
@@ -246,16 +268,15 @@ export function NewsletterPopup({ action }: { action: string }) {
     return () => {
       document.removeEventListener('keydown', keys)
       background.forEach((element) => element.removeAttribute('inert'))
-      if (before instanceof HTMLElement && before !== document.body && before.isConnected)
-        before.focus({ preventScroll: true })
-      else if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
+      if (!document.querySelector('dialog[open]')) giveFocusBack(before)
     }
   }, [stage, close])
 
-  // The form, and the focus in it, are gone after a sign-up.
+  // The form, and the focus in it, are gone after a sign-up. An answer that comes
+  // while the pop-up is closing must not take the focus back.
   useLayoutEffect(() => {
-    if (done) thanks.current?.focus({ preventScroll: true })
-  }, [done])
+    if (done && stage === 'visible') thanks.current?.focus({ preventScroll: true })
+  }, [done, stage])
 
   useEffect(() => {
     if (stage !== 'closing') return

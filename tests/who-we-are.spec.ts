@@ -148,6 +148,13 @@ test('direct visits keep the original fragment spellings and the contact popup',
       // White text on the red panel: both links keep their underline.
       for (const link of await dialog.locator('[data-zeffy-form="contact"] a').all())
         await expect(link).toHaveCSS('text-decoration-line', 'underline')
+      // The same 25px on the right as on the left.
+      const gaps = await dialog.locator('[data-zeffy-form="contact"]').evaluate((form) => {
+        const panel = form.parentElement!.parentElement!.getBoundingClientRect()
+        const inner = form.getBoundingClientRect()
+        return [inner.left - panel.left, panel.right - inner.right].map(Math.round)
+      })
+      expect(gaps).toEqual([25, 25])
       // The WordPress popup lists the VSO at (480) 234-0755 (checked 2026-12-17).
       await expect(dialog.getByRole('link', { name: '(480) 234-0755' })).toHaveAttribute(
         'href',

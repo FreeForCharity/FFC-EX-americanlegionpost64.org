@@ -498,8 +498,10 @@
   color: white;
   text-align: left;
 }
-.contactForm > [data-wordpress-form] {
+.contactForm > div {
   margin: 0 25px 36px 0;
+}
+.contactForm > [data-wordpress-form] {
   padding-left: 25px;
 }
 .contactDetails {

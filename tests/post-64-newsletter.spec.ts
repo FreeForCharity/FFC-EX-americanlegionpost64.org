@@ -289,6 +289,24 @@ test('it is a modal dialog: named, focused, and closed with Escape', async ({ pa
   await expect(page.locator('[inert]')).toHaveCount(0)
 })
 
+// The menu closes as soon as the pop-up takes the focus, hiding the link it was on.
+test('it gives the focus back to the menu it was opened over', async ({ page, baseURL }) => {
+  await guard(page, baseURL!)
+  await visit(page, '/memorial-wall/')
+  const toggle = page.getByRole('button', { name: 'Who We Are submenu' })
+  await toggle.focus()
+  await page.keyboard.press('Enter')
+  const item = page.getByRole('navigation').getByRole('link', { name: 'Our Mission' })
+  await item.focus()
+  await expect(item).toBeFocused()
+  await page.clock.fastForward(8000)
+  await expect(page.getByRole('dialog', { name: 'Subscribe To Our Newsletter' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await page.clock.fastForward(400)
+  await expect(popup(page)).toHaveCount(0)
+  await expect(toggle).toBeFocused()
+})
+
 test('it waits for an open dialog to close', async ({ page, baseURL }) => {
   await guard(page, baseURL!)
   await visit(page, '/memorial-wall/')
