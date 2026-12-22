@@ -3,11 +3,10 @@ import { WordPressForms } from '@/components/post-64/WordPressForms'
 
 // jsdom never loads the WordPress scripts, so these tests stand in for Forminator:
 // they fill the form the way its response does and leave it hidden or shown.
-function mount() {
-  document.body.innerHTML =
-    '<div class="post-wordpress-form" data-wordpress-form="987530557"></div>'
+function mount(id = '987530557') {
+  document.body.innerHTML = `<div class="post-wordpress-form" data-wordpress-form="${id}"></div>`
   render(<WordPressForms pageId="987525295" />)
-  const form = document.querySelector<HTMLFormElement>('form#forminator-module-987530557')
+  const form = document.querySelector<HTMLFormElement>('form#forminator-module-' + id)
   expect(form).not.toBeNull()
   return form!
 }
@@ -53,6 +52,19 @@ describe('WordPress forms', () => {
     expect(note()?.querySelector('a')?.getAttribute('href')).toBe(
       'mailto:Admin@AmericanLegionPost64.org'
     )
+  })
+
+  it('says what to send for the Memorial Wall, and only there', () => {
+    const text = 'This form could not be loaded. Please try again later, or email '
+    mount('987543095')
+    act(() => jest.advanceTimersByTime(30000))
+    expect(note()!.textContent).toBe(
+      text +
+        'Admin@AmericanLegionPost64.org with your veteran’s name and branch of service, and the name and mailing address for your poppy.'
+    )
+    mount('987542841')
+    act(() => jest.advanceTimersByTime(30000))
+    expect(note()!.textContent).toBe(text + 'Admin@AmericanLegionPost64.org.')
   })
 
   it('gives the Post’s email when WordPress fills the form but it stays hidden', () => {

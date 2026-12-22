@@ -27,8 +27,8 @@ const forms = [
     path: '/memorial-wall/',
     slug: fictional.memorial?.slug as string,
     other: fictional.donate?.slug as string,
-    title: 'American Legion Post 64 donation form on Zeffy',
-    link: 'Open the donation form on Zeffy',
+    title: 'Memorial Wall form on Zeffy',
+    link: 'Open the Memorial Wall form on Zeffy',
   },
 ]
 

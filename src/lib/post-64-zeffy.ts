@@ -2,10 +2,11 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 // Issue #13: the Post's WordPress forms move to the Post's own Zeffy, as named in
-// src/data/post-64/zeffy-campaigns.json. Donate and Memorial Wall embed the Post's
-// general donation form. Contact Us links to the Post's Zeffy page, whose
-// "Contact us" button sends the Post a message. A form not named there keeps its
-// WordPress form (docs/post-64-zeffy.md).
+// src/data/post-64/zeffy-campaigns.json. Donate and Memorial Wall each embed their
+// own Zeffy donation form once the Post has made and approved it; neither exists
+// yet. Contact Us links to the Post's Zeffy page, whose "Contact us" button sends
+// the Post a message. A form not named there keeps its WordPress form
+// (docs/post-64-zeffy.md).
 export const zeffyForms = {
   donate: {
     wordpressForm: '987542841',
@@ -14,8 +15,8 @@ export const zeffyForms = {
   },
   memorial: {
     wordpressForm: '987543095',
-    title: 'American Legion Post 64 donation form on Zeffy',
-    link: 'Open the donation form on Zeffy',
+    title: 'Memorial Wall form on Zeffy',
+    link: 'Open the Memorial Wall form on Zeffy',
   },
   contact: {
     wordpressForm: '987530557',
@@ -28,10 +29,13 @@ export type ZeffyForm = keyof typeof zeffyForms
 export type ZeffyCampaign = { slug: string; height?: number }
 export type ZeffyCampaigns = Partial<Record<ZeffyForm, ZeffyCampaign>>
 
-// Campaigns for one purpose: the Peter H. Meier memorial and Free For Charity's
-// own endowment fund. Neither takes the Post's general giving.
+// Campaigns for one purpose, never general giving or the Memorial Wall: the Peter
+// H. Meier memorial, the Post's Spring Fling and Free For Charity's own endowment
+// fund. The Post's Zeffy page sends its Donate button to Spring Fling, but that
+// form requires an answer to "ITEM PURCHASED" and has no place for a veteran's name.
 export const otherCampaigns = [
   'in-the-remembrance-of-peter-h-meier',
+  'spring-fling-3',
   'free-for-charity-endowment-fund',
 ]
 
@@ -44,7 +48,9 @@ function fail(problem: string): never {
 
 // Accepts only a campaign's slug from Zeffy's own addresses
 // (https://www.zeffy.com/en-US/donation-form/<slug>), never a full address, so a
-// campaign cannot point anywhere but Zeffy, and never one of otherCampaigns.
+// campaign cannot point anywhere but Zeffy, and never one of otherCampaigns. Donate
+// and Memorial Wall must differ: only the Memorial Wall's own form asks for the
+// veteran's name and branch, and where to mail the poppy.
 // The fictional test campaigns (fixture-…) are accepted only in a test build.
 export function zeffyCampaigns(value: unknown, testBuild = false): ZeffyCampaigns {
   if (typeof value !== 'object' || value === null || Array.isArray(value))
@@ -69,6 +75,8 @@ export function zeffyCampaigns(value: unknown, testBuild = false): ZeffyCampaign
       fail(form + ' height must be a whole number from 400 to 4000')
     campaigns[form as ZeffyForm] = height === undefined ? { slug } : { slug, height }
   }
+  if (campaigns.donate && campaigns.donate.slug === campaigns.memorial?.slug)
+    fail('Donate and Memorial Wall must be different campaigns')
   return campaigns
 }
 

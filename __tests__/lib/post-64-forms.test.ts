@@ -27,7 +27,7 @@ function placeholders(html: string) {
   return Array.from(html.matchAll(/data-wordpress-form="([^"]*)"/g), (m) => m[1])
 }
 
-// Where WordPress puts each form, without the Zeffy forms that now replace them
+// Where WordPress puts each form, without the Zeffy forms that replace them
 // (those are tested in post-64-zeffy.test.ts).
 describe('the WordPress forms', () => {
   const saved = process.env.POST64_ZEFFY_CAMPAIGNS

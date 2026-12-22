@@ -1,43 +1,53 @@
 # Post 64 forms and Zeffy
 
-On [the migration checklist](https://github.com/FreeForCharity/FFC-EX-americanlegionpost64.org/issues/13#issuecomment-7898193305), the Post asked to move the Donate, Memorial Wall and Contact Us forms from WordPress to Zeffy. The site now uses the Post's own Zeffy, [American Legion on Zeffy](https://www.zeffy.com/en-US/organizations/american-legion-23), which lists americanlegionpost64.org as its website.
+On [the migration checklist](https://github.com/FreeForCharity/FFC-EX-americanlegionpost64.org/issues/13#issuecomment-7898193305), the Post asked to move the Donate, Memorial Wall and Contact Us forms from WordPress to Zeffy. The Post's own Zeffy is [American Legion on Zeffy](https://www.zeffy.com/en-US/organizations/american-legion-23), which lists americanlegionpost64.org as its website.
 
-| Form          | Page                        | On the site now                                                                                                                                                                                 |
-| ------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Donate        | `/support-veterans/donate/` | The Post's general donation form (`spring-fling-3`), embedded. The Post's Zeffy page uses this form for its Donate button.                                                                      |
-| Memorial Wall | `/memorial-wall/`           | The same general donation form, embedded                                                                                                                                                        |
-| Contact Us    | `/who-we-are/contact-us/`   | A link to the Post's Zeffy page, whose "Contact us" button opens Zeffy's message form (email and message). Also on every page that carried the WordPress contact form and the Who We Are dialog |
+| Form          | Page                        | On the site now                                                                                                                                                                                 | Still needed                                |
+| ------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Contact Us    | `/who-we-are/contact-us/`   | A link to the Post's Zeffy page, whose "Contact us" button opens Zeffy's message form (email and message). Also on every page that carried the WordPress contact form and the Who We Are dialog | Nothing                                     |
+| Donate        | `/support-veterans/donate/` | The WordPress form                                                                                                                                                                              | A general donation form on the Post's Zeffy |
+| Memorial Wall | `/memorial-wall/`           | The WordPress form                                                                                                                                                                              | A Memorial Wall form on the Post's Zeffy    |
 
-The Peter H. Meier memorial keeps its own campaign. No page loads anything from the Post's WordPress.
+The Peter H. Meier memorial keeps its own campaign, and Spring Fling keeps its own link on `/spring-fling/`.
 
-## What changes for the Post
+## Why Donate and Memorial Wall wait
 
-- Donations, receipts and messages arrive in the Post's Zeffy, and the money in its payout account.
-- The WordPress Memorial Wall form asked for the service member's prefix, name and branch. The general donation form does not.
-- Past WordPress entries stay in WordPress. Nothing is imported.
+On December 22, 2026 the Post's Zeffy page listed two donation forms: Spring Fling (`spring-fling-3`) and the Peter H. Meier memorial. Its Donate button opens Spring Fling. That form is titled "Spring Fling", counts toward that event's goal and requires an answer to "ITEM PURCHASED". A general gift made there would be recorded as a Spring Fling purchase. A Memorial Wall gift made there would reach the Post without the veteran's name, the branch of service or the address for the poppy that the page promises. The build refuses Spring Fling for both forms.
 
-## The WordPress forms
+## What the Post sets up in Zeffy
 
-From the forms' public definitions, saved on December 17, 2026. Required fields are marked \*.
+1. **Donate:** a general donation form. The WordPress form asks for the donor's name, email, phone and address, an amount (\$10, \$20, \$50, \$100 or another from \$1 to \$2,500) and whether the gift repeats.
+2. **Memorial Wall:** a second donation form, used only for the Memorial Wall, with these [custom questions](https://support.zeffy.com/custom-questions-and-custom-contact-fields-9ai9s):
+   - the veteran's prefix, first name (required), middle name and last name (required);
+   - branch of service (required): US Army, US Marines, US Navy, US Air Force, Coast Guard or US Space Force;
+   - the name and full mailing address for the poppy (required).
 
-- **Donate (Forminator 987542841):** first name\*, last name, email\* and confirmation\*, phone\*, street address\*, apartment, city\*, state\*, ZIP\*, country; amount \$10, \$20, \$50, \$100 or another amount from \$1 to \$2,500\*; card through Stripe or PayPal; recurring donation yes or no\*; consent\*.
-- **Memorial Wall (Forminator 987543095):** the service member's prefix, first name\*, middle name and last name\*; branch of service\*; amount \$1 to \$5 or another amount up to \$2,500\*; the donor's details as on Donate; card through Stripe or PayPal; annual recurring donation yes or no\*; consent\*.
-- **Contact Us (Forminator 987530557):** first name\*, last name\*, email\* and confirmation\*, phone\*, message\* (up to 800 characters).
+   The WordPress form offers \$1 to \$5 or another amount up to \$2,500, and an annual repeat.
+
+Then the Post sends the address of each form, and confirms that each belongs to its own Zeffy account and pays into its own bank account.
 
 ## How the site picks a form
 
-`src/data/post-64/zeffy-campaigns.json` names each form's Zeffy address:
+`src/data/post-64/zeffy-campaigns.json` names each form's Zeffy address. With all three in place it reads:
 
 ```json
 {
-  "donate": { "slug": "spring-fling-3" },
-  "memorial": { "slug": "spring-fling-3" },
+  "donate": { "slug": "<general donation form>" },
+  "memorial": { "slug": "<Memorial Wall form>", "height": 1500 },
   "contact": { "slug": "american-legion-23" }
 }
 ```
 
-`donate` and `memorial` take a donation form's slug, the last part of `https://www.zeffy.com/en-US/donation-form/<slug>`, and an optional `height` (400 to 4,000 pixels, 1,200 by default). `contact` takes the Post's Zeffy page slug, the last part of `https://www.zeffy.com/en-US/organizations/<slug>`. A form left out keeps its WordPress form. The build stops on an unknown form, a full address instead of a slug, the Peter H. Meier or Free For Charity endowment campaign, or a fictional test campaign.
+`donate` and `memorial` take a donation form's slug, the last part of `https://www.zeffy.com/en-US/donation-form/<slug>`, and an optional `height` (400 to 4,000 pixels, 1,200 by default). `contact` takes the Post's Zeffy page slug, the last part of `https://www.zeffy.com/en-US/organizations/<slug>`. Each form switches on its own.
+
+The build stops on an unknown form, a full address instead of a slug, one form used for both Donate and Memorial Wall, a campaign with another purpose (Peter H. Meier, Spring Fling, the Free For Charity endowment), or a fictional test campaign. It cannot see what a Zeffy form asks, so check the Memorial Wall questions on the form itself before naming it.
 
 Under each embedded form are a link to the same form on Zeffy and the Post's email, for when the embed does not appear.
 
-`bash scripts/test-post-64-fixtures.sh` builds the site with the fictional campaigns in `tests/fixtures/post-64-zeffy-campaigns.json` and checks Donate and Memorial Wall at the root and at the Pages project path. It answers every request for the fictional campaigns itself and blocks every other outside request. CI does not run it.
+`bash scripts/test-post-64-fixtures.sh` builds the site with the fictional campaigns in `tests/fixtures/post-64-zeffy-campaigns.json` and checks Donate and Memorial Wall at the root and at the Pages project path. It answers every request for the fictional campaigns itself and blocks every other outside request, so it says nothing about the real forms. CI does not run it.
+
+## A form that is still on WordPress
+
+WordPress renders its forms only for a page served from `https://americanlegionpost64.org`. Anywhere else (a local preview, `staging.americanlegionpost64.org` or `github.io`), and on GitHub Pages after the domain moves, the page shows a note with the Post's email instead. On the Memorial Wall the note also asks for the veteran's name and branch and the mailing address for the poppy. So the domain should not move until both forms above are named, unless the paths listed in `src/components/post-64/WordPressForms.tsx` still reach WordPress.
+
+Past WordPress entries stay in WordPress. Nothing is imported.

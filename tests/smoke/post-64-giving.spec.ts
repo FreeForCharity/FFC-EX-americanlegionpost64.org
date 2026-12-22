@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs'
 import { zeffyCampaigns } from '../../src/lib/post-64-zeffy'
 
 // General giving is the Post's own Donate page, as on WordPress. It shows the Post's
-// general Zeffy donation form named in src/data/post-64/zeffy-campaigns.json, or the
-// WordPress Forminator form 987542841 when none is named.
+// general Zeffy donation form once src/data/post-64/zeffy-campaigns.json names one, and
+// the WordPress Forminator form 987542841 until then.
 // The Peter H. Meier campaign is a memorial gift and never a general Donate target.
 const donatePage = 'support-veterans/donate/'
 const donate = zeffyCampaigns(

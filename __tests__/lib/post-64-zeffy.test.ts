@@ -22,17 +22,14 @@ afterEach(() => {
   process.env = { ...saved }
 })
 
-test('Donate and Memorial Wall show the Post’s general Zeffy form; Contact Us links its Zeffy page', () => {
-  const general = 'https://www.zeffy.com/embed/donation-form/spring-fling-3'
-  expect(loadZeffyCampaigns()).toEqual({
-    donate: { slug: 'spring-fling-3' },
-    memorial: { slug: 'spring-fling-3' },
-    contact: { slug: 'american-legion-23' },
-  })
-  for (const id of ['support-veterans--donate', 'memorial-wall']) {
-    expect(readArticle(id).split(general)).toHaveLength(2)
-    expect(readArticle(id)).not.toContain('data-wordpress-form')
-    expect(readArticle(id)).not.toContain('in-the-remembrance-of-peter-h-meier')
+test('Donate and Memorial Wall wait for their own Zeffy forms; Contact Us links the Post’s Zeffy page', () => {
+  expect(loadZeffyCampaigns()).toEqual({ contact: { slug: 'american-legion-23' } })
+  for (const [id, form] of [
+    ['support-veterans--donate', '987542841'],
+    ['memorial-wall', '987543095'],
+  ]) {
+    expect(readArticle(id)).toContain('data-wordpress-form="' + form + '"')
+    expect(readArticle(id)).not.toContain('zeffy.com')
   }
   for (const id of ['who-we-are--contact-us', 'membership', 'what-we-do']) {
     expect(readArticle(id)).toContain(
@@ -79,7 +76,7 @@ test.each(mounts)('puts each campaign only in its own form’s place on %s', (ba
   expect(meierPage).not.toContain(donate)
   expect(meierPage).not.toContain(memorial)
 
-  // Contact Us has no confirmed Zeffy replacement and keeps the WordPress form.
+  // Contact Us is not in the test file, so here it keeps the WordPress form.
   for (const id of ['who-we-are--contact-us', 'membership', 'what-we-do']) {
     expect(page(id)).toContain('data-wordpress-form="987530557"')
     expect(page(id)).not.toContain('zeffy.com/embed')
@@ -93,7 +90,7 @@ test('the embed names the form and gives a plain link and the Post’s email', a
     '<main>' + embed + zeffyEmbed('memorial', fictional.memorial) + '</main>'
   const [first, second] = document.querySelectorAll('iframe')
   expect(first.title).toBe('American Legion Post 64 donation form on Zeffy')
-  expect(second.title).toBe('American Legion Post 64 donation form on Zeffy')
+  expect(second.title).toBe('Memorial Wall form on Zeffy')
   const links = [...document.querySelectorAll('a')].map((a) => [a.textContent, a.href])
   expect(links).toEqual([
     [
@@ -102,7 +99,7 @@ test('the embed names the form and gives a plain link and the Post’s email', a
     ],
     ['Admin@AmericanLegionPost64.org', 'mailto:Admin@AmericanLegionPost64.org'],
     [
-      'Open the donation form on Zeffy',
+      'Open the Memorial Wall form on Zeffy',
       'https://www.zeffy.com/en-US/donation-form/' + fictional.memorial.slug,
     ],
     ['Admin@AmericanLegionPost64.org', 'mailto:Admin@AmericanLegionPost64.org'],
@@ -127,6 +124,8 @@ test.each<[unknown, string]>([
   [{ donate: { slug: 'x" onload="alert(1)' } }, 'campaign slug'],
   [{ donate: { slug: '' } }, 'campaign slug'],
   [{ donate: { slug: 'post-64', url: 'https://example.org' } }, 'unknown fields'],
+  // One form for both would lose the veteran's name, branch and mailing address.
+  [{ donate: { slug: 'post-64' }, memorial: { slug: 'post-64' } }, 'must be different campaigns'],
   [{ memorial: { slug: 'post-64', height: 100 } }, 'height'],
   [{ memorial: { slug: 'post-64', height: '900' } }, 'height'],
   ...otherCampaigns.flatMap((slug): [unknown, string][] => [

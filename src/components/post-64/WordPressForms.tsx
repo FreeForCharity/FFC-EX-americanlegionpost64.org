@@ -12,10 +12,11 @@ import editor from '@/data/post-64/wordpress-editor.json'
 // there and asks WordPress to render the form into it, the same way the WordPress
 // page does (Forminator's "load form with AJAX"). A form named in
 // src/data/post-64/zeffy-campaigns.json shows the Post's Zeffy instead and no longer
-// loads this (src/lib/post-64-zeffy.ts); today every form is named there.
+// loads this (src/lib/post-64-zeffy.ts). Contact Us is; Donate and Memorial Wall
+// wait for the Post's own Zeffy forms.
 //
-// If a form goes back to WordPress after the domain moves to GitHub Pages, these
-// paths on this origin must reach WordPress: /wp-admin/admin-ajax.php, /wp-admin/js/editor.min.js,
+// For a form still here when the domain moves to GitHub Pages, these paths on this
+// origin must reach WordPress: /wp-admin/admin-ajax.php, /wp-admin/js/editor.min.js,
 // /wp-content/plugins/forminator/, /wp-content/plugins/forminator-addons-geolocation/
 // (every form's response loads its script) and /wp-includes/ (jQuery and the
 // editor). If WordPress moves to another host instead, change FORMS_BACKEND to that
@@ -122,6 +123,10 @@ const editorSteps: (string | ((win: EditorWindow) => void))[] = [
 // Published on the Contact page; shown only if WordPress doesn't answer.
 const postEmail = 'Admin@AmericanLegionPost64.org'
 const waitMs = 30000
+// What the Memorial Wall form asks for, so an email can stand in for it.
+const memorialForm = '987543095'
+const memorialDetails =
+  ' with your veteran’s name and branch of service, and the name and mailing address for your poppy'
 
 type Loader = { forminatorLoader: (config: object) => void }
 type Forminator = Window & { jQuery?: (form: Element) => Loader; ForminatorFront?: object }
@@ -238,7 +243,7 @@ function unavailable(spot: HTMLElement) {
   const mail = document.createElement('a')
   mail.href = 'mailto:' + postEmail
   mail.textContent = postEmail
-  note.append(mail, '.')
+  note.append(mail, (spot.dataset.wordpressForm === memorialForm ? memorialDetails : '') + '.')
   if (form) form.after(note)
   else spot.append(note)
 }
