@@ -283,3 +283,36 @@ test('each WordPress used-CSS sheet is scoped to one page body and loaded only t
   expect(usedCssHref('home')).toBeNull()
   expect(usedCssHref('../layout')).toBeNull()
 })
+
+test('the listings repeat each post’s own contact section, as on WordPress', () => {
+  // How many of each listing's posts carry it (checked 2026-12-22).
+  const listing = 'newsroom--ahwatukee-post-64-press-releases-and-blogs'
+  const counts = [5, 3, 7, 3, 2, 3, 0]
+  counts.forEach((count, index) => {
+    const id = index ? listing + '--page--' + (index + 1) : listing
+    const sections = [...fragment(readArticle(id)).querySelectorAll('article .et_pb_section')]
+    expect([
+      id,
+      sections.filter((section) => /or call our VSO/.test(section.textContent!)).length,
+    ]).toEqual([id, count])
+  })
+})
+
+test('the two published visitor comments are kept, and no other post claims one', () => {
+  const comments: Record<string, string> = {
+    'community-engagement-brandon-riggs': '1 Comment Tony Riggs on 2024-05-30 at 19:43 Awesome!!',
+    'veteran-social-mixer-01-2024': '1 Comment David on 2024-02-17 at 23:05 What a great event!',
+  }
+  for (const { id, kind } of pages) {
+    if (kind !== 'post') continue
+    const post = fragment(readArticle(id))
+    const count = post.querySelector('.post-meta .comments-number')
+    const section = post.querySelector('#comment-wrap')
+    if (!comments[id]) {
+      expect([id, count?.textContent ?? '0 comments', section]).toEqual([id, '0 comments', null])
+      continue
+    }
+    expect(count!.querySelector('a')!.getAttribute('href')).toBe('#comments')
+    expect(section!.textContent!.replace(/\s+/g, ' ').trim()).toBe(comments[id])
+  }
+})

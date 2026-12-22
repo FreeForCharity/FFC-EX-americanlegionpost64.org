@@ -387,11 +387,20 @@
   font-size: 1rem;
   text-decoration: none;
 }
+/* Closed, the list is the size of WordPress's dropdown (28px tall). */
 .page :global(#sidebar) details {
-  padding: 0.6rem;
   border: 1px solid #727272;
-  margin-block-end: 1.25rem;
+  margin-block: 3px 30px;
   background: white;
+}
+.page :global(#sidebar) details > summary {
+  padding: 3px 5px;
+  font-size: 13.3333px;
+  line-height: 20px;
+  color: #4e4e4e;
+}
+.page :global(#sidebar) details > ul {
+  padding: 0 0.6rem 0.6rem;
 }
 .page :global(#sidebar) a {
   display: block;
@@ -399,10 +408,12 @@
   text-decoration: underline;
   padding-block: 0.35rem;
 }
+/* Divi's own columns: the article takes 79.125% less a 5.5% gutter, the sidebar
+   the rest less 30px (795px and 195px at 1440px, measured 2026-12-22). */
 @media (width >= 981px) {
   .page :global(#content-area):has(> :global(#sidebar)) {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 79.125%) minmax(0, 1fr);
   }
   .page
     :global(#content-area):has(> :global(#sidebar))
@@ -410,8 +421,18 @@
     float: none;
     width: 100%;
   }
+  .page :global(.et_right_sidebar) :global(#content-area) > :global(#left-area) {
+    padding-right: 6.95%;
+  }
   .page :global(#sidebar) {
-    padding-left: 1.2rem;
+    padding-left: 30px;
+  }
+  /* The theme's line between the two, on the article's side of the sidebar. */
+  .page :global(.et_right_sidebar) :global(#main-content) :global(.container)::before {
+    right: 20.875%;
+  }
+  .page :global(.et_left_sidebar) :global(#main-content) :global(.container)::before {
+    left: 20.875%;
   }
   .page :global(#main-content) :global(.et_pb_team_member_image) {
     width: min(320px, 45%) !important;
@@ -628,13 +649,12 @@
 }
 @media (min-width: 981px) {
   .index :global(#page-container) :global(#main-content) :global(#content-area) {
-    grid-template-columns: minmax(0, 20.83%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 20.875%) minmax(0, 1fr);
     align-items: start;
   }
   .index :global(#main-content) :global(#left-area) {
     box-sizing: border-box;
     padding: 0 0 23px 6.95%;
-    border-left: 1px solid #e2e2e2;
   }
   .index :global(#main-content) :global(#sidebar) {
     padding-right: 30px;
@@ -696,6 +716,8 @@
   font-size: 16px;
 }
 .page :global(#sidebar) h2 {
+  margin-bottom: 30px;
+  padding-bottom: 10px;
   font-size: 27px;
   text-decoration: underline;
 }
@@ -713,24 +735,27 @@
     font-size: 27px;
   }
 }
+/* The title's own underline doesn't reach a link that is an inline-block. */
 .page :global(#main-content) :global(.entry-title) a {
   display: inline-block;
   min-height: 24px;
   padding-block: 4px;
   color: inherit;
+  text-decoration: underline;
 }
 @media (width >= 981px) {
   .page :global(.et_left_sidebar) :global(#content-area):has(> :global(#sidebar)) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 20.875%) minmax(0, 1fr);
   }
   .page :global(.et_left_sidebar) :global(#sidebar) {
     grid-row: 1;
     grid-column: 1;
-    padding-inline: 0 1.2rem;
+    padding-inline: 0 30px;
   }
-  .page :global(.et_left_sidebar) :global(#left-area) {
+  .page :global(.et_left_sidebar) :global(#content-area) > :global(#left-area) {
     grid-row: 1;
     grid-column: 2;
+    padding-inline: 6.95% 0;
   }
 }
 
@@ -1556,4 +1581,30 @@
 .page :global(.et-pb-controllers a:focus-visible) {
   outline: 3px solid #002868;
   outline-offset: 2px;
+}
+
+/* The two posts with a published visitor comment, as WordPress shows it (measured
+   2026-12-22), without the comment form or the visitors' Gravatar pictures. */
+.page :global(#comment-wrap) {
+  padding-top: 75px;
+}
+.page :global(#comment-wrap) h2 {
+  padding-bottom: 10px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.page :global(#comment-wrap) ol {
+  margin: 0;
+  padding: 0 0 23px;
+  list-style: none;
+}
+.page :global(#comment-wrap) :global(.comment_postinfo) {
+  padding: 0;
+}
+.page :global(#main-content) :global(#comment-wrap) :is(:global(.fn), :global(.fn) a) {
+  color: black;
+  font-size: 16px;
+  font-weight: 700;
 }

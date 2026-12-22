@@ -71,3 +71,55 @@ test('list items WordPress shows without a bullet stay without one', async ({ pa
     .locator('xpath=ancestor::li[1]')
   await expect(wrapper).toHaveCSS('list-style-type', 'none')
 })
+
+// Divi's columns as WordPress draws them (measured 2026-12-22): the article 795px
+// wide at 1440px and 648px at 1100px, the sidebar 195px and 154px, and a thin line
+// between them. Posts have the sidebar on the right, archives and listings on the left.
+const newsroom = '/newsroom/ahwatukee-post-64-press-releases-and-blogs/'
+for (const [path, side] of [
+  ['/2019-june-executive-meeting/', 'right'],
+  ['/topics/meetings/', 'left'],
+  [newsroom + 'page/7/', 'left'],
+]) {
+  test(`${path} keeps WordPress's article and sidebar columns`, async ({ page }) => {
+    await page.goto(mount + path)
+    const measure = () =>
+      page.evaluate(() => {
+        const box = (selector: string) =>
+          document.querySelector('main ' + selector)!.getBoundingClientRect()
+        const container = document.querySelector('main #main-content .container')!
+        const line = getComputedStyle(container, '::before')
+        return {
+          title: box('#left-area .entry-title'),
+          photo: box('#sidebar img'),
+          line: box('#main-content .container').left + parseFloat(line.left),
+          lineShown: line.display !== 'none',
+        }
+      })
+    for (const [width, article, sidebar] of [
+      [1440, 795, 195],
+      [1100, 648, 154],
+    ]) {
+      await page.setViewportSize({ width, height: 900 })
+      const at = await measure()
+      expect(Math.abs(at.title.width - article)).toBeLessThan(2)
+      expect(Math.abs(at.photo.width - sidebar)).toBeLessThan(2)
+      expect(at.lineShown).toBe(true)
+      const [before, after] = side === 'right' ? [at.title, at.photo] : [at.photo, at.title]
+      expect(at.line).toBeGreaterThan(before.right)
+      expect(at.line).toBeLessThan(after.left)
+    }
+    await page.setViewportSize({ width: 390, height: 844 })
+    const phone = await measure()
+    expect(phone.photo.top).toBeGreaterThan(phone.title.bottom)
+    expect(phone.lineShown).toBe(false)
+  })
+}
+
+test('listing titles are underlined, as on WordPress', async ({ page }) => {
+  await page.goto(mount + newsroom)
+  const titles = page.locator('main #left-area article h2.entry-title a')
+  await expect(titles).toHaveCount(8)
+  for (const title of await titles.all())
+    await expect(title).toHaveCSS('text-decoration-line', 'underline')
+})
