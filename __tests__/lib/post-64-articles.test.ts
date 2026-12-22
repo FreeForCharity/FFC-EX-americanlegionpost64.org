@@ -123,6 +123,13 @@ test.each([
   )
 })
 
+// parse5 before 8.1.1 threw on this pair (GHSA-wp8c-jm64-5g84).
+test('stray surrogates neither stop the check nor hide what follows them', () => {
+  const stray = '<p>\uDC00\uDC00</p>'
+  expect(activeContent(stray)).toBe('')
+  expect(activeContent(stray + '<script>alert(1)</script>')).toBe('<script>')
+})
+
 test('every reviewed article and the shared sidebar pass the check', () => {
   const files = readdirSync(join(process.cwd(), 'src/data/post-64')).filter((file) =>
     file.endsWith('.html')
