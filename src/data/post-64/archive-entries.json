@@ -665,7 +665,11 @@
       "src": "/post-64/media/121f8166-7988-4b4e-8705-75df208dee04-mphasz-66ed6a38d2.webp",
       "width": 240,
       "height": 320,
-      "alt": "Veterans gathered around a restaurant table at a Fifth Friday social mixer."
+      "alt": "Veterans gathered around a restaurant table at a Fifth Friday social mixer.",
+      "thumbnail": {
+        "width": 880,
+        "height": 550
+      }
     }
   },
   "/first-meeting-back-for-the-year-2024-2025/": {
@@ -722,7 +726,11 @@
       "src": "/post-64/media/az-veterans-letter-r9sehb-f5b7556603.webp",
       "width": 835,
       "height": 1080,
-      "alt": "U.S. Senator Mark Kelly thanks veterans for their service and wishes them a swift recovery."
+      "alt": "U.S. Senator Mark Kelly thanks veterans for their service and wishes them a swift recovery.",
+      "thumbnail": {
+        "width": 880,
+        "height": 550
+      }
     }
   },
   "/medical-equipment-donations/": {
@@ -899,7 +907,11 @@
       "src": "/post-64/media/20250219-0584-stpmmt-1646c0b99a.jpg",
       "width": 1984,
       "height": 2976,
-      "alt": "Al Hunter speaks into a microphone at the lectern."
+      "alt": "Al Hunter speaks into a microphone at the lectern.",
+      "thumbnail": {
+        "width": 1984,
+        "height": 2976
+      }
     }
   },
   "/project/2nd-vice-commander/": {
@@ -1108,7 +1120,11 @@
       "src": "/post-64/media/24-05-15-colorguard-easvk9-3009e51d73.webp",
       "width": 526,
       "height": 789,
-      "alt": "A white Color Guard shirt with a gold cord hangs over dark trousers."
+      "alt": "A white Color Guard shirt with a gold cord hangs over dark trousers.",
+      "thumbnail": {
+        "width": 880,
+        "height": 1128
+      }
     }
   },
   "/project/the-fifth-fridays-veterans-social-mixer/": {
@@ -1219,7 +1235,11 @@
       "src": "/wp-content/uploads/2023/12/Run-for-the-Fallen-April-23-2018_Page_12-400x284.jpg",
       "width": 400,
       "height": 284,
-      "alt": "A blue and red Run for the Fallen support vehicle with a route map on its side."
+      "alt": "A blue and red Run for the Fallen support vehicle with a route map on its side.",
+      "thumbnail": {
+        "width": 400,
+        "height": 300
+      }
     }
   },
   "/somebody-cares/": {
@@ -1309,7 +1329,11 @@
       "src": "/post-64/media/09-10-00-o0kxgo-8b45bc5f7e.webp",
       "width": 526,
       "height": 526,
-      "alt": "A portrait of a service member in dress uniform with a small U.S. flag in the foreground."
+      "alt": "A portrait of a service member in dress uniform with a small U.S. flag in the foreground.",
+      "thumbnail": {
+        "width": 880,
+        "height": 550
+      }
     }
   },
   "/the-forever-gi-bill/": {
@@ -1327,7 +1351,11 @@
       "src": "/post-64/media/download-3-h95ytn-d1e70c919c.webp",
       "width": 275,
       "height": 183,
-      "alt": "An audience watches a presentation on VA education benefits."
+      "alt": "An audience watches a presentation on VA education benefits.",
+      "thumbnail": {
+        "width": 1080,
+        "height": 675
+      }
     }
   },
   "/the-power-of-presence/": {

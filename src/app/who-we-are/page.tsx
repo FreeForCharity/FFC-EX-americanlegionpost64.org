@@ -12,6 +12,7 @@ import { WordPressForms } from '@/components/post-64/WordPressForms'
 import { Newsletter } from '@/components/post-64/Newsletter'
 import { loadZeffyCampaigns, zeffyEmbed } from '@/lib/post-64-zeffy'
 import InformationDialog from './InformationDialog'
+import { SectionMenu } from './SectionMenu'
 import styles from './WhoWeAre.module.css'
 
 const pagePath = '/who-we-are/'
@@ -45,14 +46,7 @@ function Introduction() {
           View Our Work
         </a>
       </div>
-      <nav className={styles.sectionLinks} aria-labelledby="who-we-are">
-        <h2 id="who-we-are">Who We Are:</h2>
-        <PostLink href="/who-we-are/contact-us/">Contact Us</PostLink>
-        <PostLink href="/who-we-are/our-leadership/">Our Leadership</PostLink>
-        <PostLink href="/who-we-are/our-mission/">Our Mission</PostLink>
-        <PostLink href="/who-we-are/our-organization/">Our Organization</PostLink>
-        <PostLink href="/who-we-are/our-partnerships/">Our Partnerships</PostLink>
-      </nav>
+      <SectionMenu />
     </div>
   )
 }
@@ -424,6 +418,17 @@ function LearnMore() {
   )
 }
 
+// The popup's Divi blurb icons, drawn from the same Font Awesome masks as the other pages.
+function DetailIcon({ name }: { name: string }) {
+  return (
+    <span
+      className={styles.detailIcon}
+      aria-hidden="true"
+      style={{ maskImage: 'url(' + assetPath('/post-64/icons/' + name + '.svg') + ')' }}
+    />
+  )
+}
+
 function ContactUs() {
   // The Post's Zeffy contact link when one is named, as on the Contact Us page.
   const zeffy = loadZeffyCampaigns().contact
@@ -432,6 +437,7 @@ function ContactUs() {
       {/* WordPress's contact_id popup: the contact form beside the Post's details. */}
       <div className={styles.contactPanel}>
         <div className={styles.contactForm}>
+          <span className={styles.contactRule} aria-hidden="true" />
           <h2 id="contact_id-title">Contact Us</h2>
           {zeffy ? (
             <div dangerouslySetInnerHTML={{ __html: zeffyEmbed('contact', zeffy) }} />
@@ -440,19 +446,32 @@ function ContactUs() {
           )}
         </div>
         <div className={styles.contactDetails}>
-          <SocialLinks />
-          <p>5001 E Cheyenne Dr, Phoenix, AZ 85044</p>
-          <p>
-            Commander: <a href="tel:+17157124966">(715) 712-4966</a>
-          </p>
-          <p>
-            Veteran Service Officer: <a href="tel:+14802340755">(480) 234-0755</a>
-          </p>
-          <a href="mailto:admin@americanlegionpost64.org">
-            admin@
-            <wbr />
-            americanlegionpost64.org
-          </a>
+          <SocialLinks
+            order={['Facebook', 'X', 'LinkedIn', 'Instagram']}
+            className={styles.contactSocial}
+          />
+          <ul>
+            <li>
+              <DetailIcon name="map-marker-alt" />
+              5001 E Cheyenne Dr, Phoenix, AZ 85044
+            </li>
+            <li>
+              <DetailIcon name="phone-alt" />
+              Commander: <a href="tel:+17157124966">(715) 712-4966</a>
+            </li>
+            <li>
+              <DetailIcon name="phone-alt" />
+              Veteran Service Officer: <a href="tel:+14802340755">(480) 234-0755</a>
+            </li>
+            <li>
+              <DetailIcon name="envelope" />
+              <a href="mailto:admin@americanlegionpost64.org">
+                Admin@
+                <wbr />
+                AmericanLegionPost64.org
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
       <WordPressForms pageId={wordpressPageId} />

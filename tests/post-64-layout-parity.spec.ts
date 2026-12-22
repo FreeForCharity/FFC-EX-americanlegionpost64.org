@@ -87,14 +87,20 @@ for (const [path, side] of [
       page.evaluate(() => {
         const box = (selector: string) =>
           document.querySelector('main ' + selector)!.getBoundingClientRect()
-        const container = document.querySelector('main #main-content .container')!
-        const line = getComputedStyle(container, '::before')
-        return {
-          title: box('#left-area .entry-title'),
-          photo: box('#sidebar img'),
-          line: box('#main-content .container').left + parseFloat(line.left),
-          lineShown: line.display !== 'none',
-        }
+        // Archives draw the line as the text column's border, the others as WordPress does.
+        const article = box('#left-area')
+        const border = getComputedStyle(document.querySelector('main #left-area')!).borderLeftWidth
+        const line = getComputedStyle(
+          document.querySelector('main #main-content .container')!,
+          '::before'
+        )
+        const lines = [
+          ...(border === '1px' ? [article.left] : []),
+          ...(line.display === 'none'
+            ? []
+            : [box('#main-content .container').left + parseFloat(line.left)]),
+        ]
+        return { title: box('#left-area .entry-title'), photo: box('#sidebar img'), lines }
       })
     for (const [width, article, sidebar] of [
       [1440, 795, 195],
@@ -104,15 +110,15 @@ for (const [path, side] of [
       const at = await measure()
       expect(Math.abs(at.title.width - article)).toBeLessThan(2)
       expect(Math.abs(at.photo.width - sidebar)).toBeLessThan(2)
-      expect(at.lineShown).toBe(true)
+      expect(at.lines).toHaveLength(1)
       const [before, after] = side === 'right' ? [at.title, at.photo] : [at.photo, at.title]
-      expect(at.line).toBeGreaterThan(before.right)
-      expect(at.line).toBeLessThan(after.left)
+      expect(at.lines[0]).toBeGreaterThan(before.right)
+      expect(at.lines[0]).toBeLessThan(after.left)
     }
     await page.setViewportSize({ width: 390, height: 844 })
     const phone = await measure()
     expect(phone.photo.top).toBeGreaterThan(phone.title.bottom)
-    expect(phone.lineShown).toBe(false)
+    expect(phone.lines).toEqual([])
   })
 }
 

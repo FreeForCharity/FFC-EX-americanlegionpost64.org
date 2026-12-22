@@ -38,6 +38,39 @@ test('Who We Are opens at the WordPress address and appears in both sitemaps', a
   expect((await xml.text()).split('<loc>' + canonical + '</loc>')).toHaveLength(2)
 })
 
+test('the Who We Are menu keeps live widths and folds behind a button on phones', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 })
+  await page.goto(landing)
+  const menu = page.getByRole('main').getByRole('navigation', { name: 'Who We Are:' })
+  const contact = menu.getByRole('link', { name: 'Contact Us' })
+  // Like Divi's menu, the list is never narrower than its longest word, so short
+  // labels stay on one 80px line on narrow desktops.
+  expect((await contact.boundingBox())?.height).toBeLessThan(100)
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(contact).toBeHidden()
+  await menu.getByRole('button', { name: 'Open the Who We Are menu' }).click()
+  await expect(menu.getByRole('button', { name: 'Close the Who We Are menu' })).toHaveAttribute(
+    'aria-expanded',
+    'true'
+  )
+  await expect(contact).toBeVisible()
+})
+
+test.describe('without scripts', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
+
+  test('the Who We Are menu shows its links instead of a button', async ({ page }) => {
+    await page.goto(landing)
+    const menu = page.getByRole('main').getByRole('navigation', { name: 'Who We Are:' })
+    await expect(menu.getByRole('link')).toHaveCount(5)
+    await expect(menu.getByRole('link', { name: 'Our Partnerships' })).toBeVisible()
+    await expect(menu.getByRole('button')).toBeHidden()
+  })
+})
+
 test('the mobile menu connects the landing page, organization and mission', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(landing)

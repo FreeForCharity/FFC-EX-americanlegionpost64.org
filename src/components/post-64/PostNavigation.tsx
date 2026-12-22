@@ -291,10 +291,19 @@ const networks = [
 // each network. Correcting the footer is listed for Post approval, not changed here.
 const wordpressFooterHref = 'https://www.linkedin.com/company/99175614/'
 
-export function SocialLinks({ accounts = false }: { accounts?: boolean }) {
+export function SocialLinks({
+  accounts = false,
+  order,
+  className,
+}: {
+  accounts?: boolean
+  order?: readonly (typeof networks)[number][0][]
+  className?: string
+}) {
+  const shown = order ? order.map((name) => networks.find(([n]) => n === name)!) : networks
   return (
-    <div className={styles.social}>
-      {networks.map(([name, url, Icon]) => (
+    <div className={className ? styles.social + ' ' + className : styles.social}>
+      {shown.map(([name, url, Icon]) => (
         <a
           key={name}
           aria-label={`Follow on ${name}`}

@@ -387,20 +387,57 @@
   font-size: 1rem;
   text-decoration: none;
 }
-/* Closed, the list is the size of WordPress's dropdown (28px tall). */
-.page :global(#sidebar) details {
-  border: 1px solid #727272;
-  margin-block: 3px 30px;
-  background: white;
+/* WordPress's category widget is a <select> that loads the chosen topic as soon
+   as it changes (WCAG 3.2.2). Here it stays a list of the same links, drawn
+   closed like that select: measured on live 2026-12-17, a 28px box of 13.33px
+   #4e4e4e text with 5px side padding, the sidebar's full width, 30px between
+   the widgets. The border stays #727272 (live's #bbb is 1.9:1 on white). */
+.page :global(#sidebar) nav {
+  margin: 30px 0;
 }
-.page :global(#sidebar) details > summary {
-  padding: 3px 5px;
-  font-size: 13.3333px;
-  line-height: 20px;
+.page :global(#sidebar) nav h3 {
+  padding-bottom: 0;
+  line-height: 30.6px;
+}
+.page :global(#sidebar) details {
+  margin-top: 3px;
+}
+.page :global(#main-content) :global(#sidebar) details > summary {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 5px 24px 5px 5px;
+  border: 1px solid #727272;
+  background: white;
   color: #4e4e4e;
+  font:
+    13.3333px/16px 'Default',
+    sans-serif;
+  list-style: none;
+}
+.page :global(#sidebar) summary::-webkit-details-marker {
+  display: none;
+}
+.page :global(#sidebar) summary::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 5px;
+  height: 5px;
+  border: solid #333;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.page :global(#sidebar) details[open] > summary::after {
+  top: 11px;
+  transform: rotate(-135deg);
 }
 .page :global(#sidebar) details > ul {
-  padding: 0 0.6rem 0.6rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #727272;
+  border-top: 0;
+  background: white;
 }
 .page :global(#sidebar) a {
   display: block;
@@ -408,12 +445,20 @@
   text-decoration: underline;
   padding-block: 0.35rem;
 }
-/* Divi's own columns: the article takes 79.125% less a 5.5% gutter, the sidebar
-   the rest less 30px (795px and 195px at 1440px, measured 2026-12-22). */
+/* Divi's sidebar layout as live draws it from 981px (measured 2026-12-17 at
+   1440px): the sidebar takes 20.875% of the row, 5.5% of the row parts it from
+   the text, 30px pads it on the text's side, and a 1px #e2e2e2 line runs down
+   the split. */
 @media (width >= 981px) {
   .page :global(#content-area):has(> :global(#sidebar)) {
     display: grid;
-    grid-template-columns: minmax(0, 79.125%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 20.875%;
+    column-gap: 5.5%;
+  }
+  .page
+    :global(#main-content)
+    :global(.container):has(> :global(#content-area) > :global(#sidebar))::before {
+    right: 20.875%;
   }
   .page
     :global(#content-area):has(> :global(#sidebar))
@@ -421,18 +466,8 @@
     float: none;
     width: 100%;
   }
-  .page :global(.et_right_sidebar) :global(#content-area) > :global(#left-area) {
-    padding-right: 6.95%;
-  }
   .page :global(#sidebar) {
     padding-left: 30px;
-  }
-  /* The theme's line between the two, on the article's side of the sidebar. */
-  .page :global(.et_right_sidebar) :global(#main-content) :global(.container)::before {
-    right: 20.875%;
-  }
-  .page :global(.et_left_sidebar) :global(#main-content) :global(.container)::before {
-    left: 20.875%;
   }
   .page :global(#main-content) :global(.et_pb_team_member_image) {
     width: min(320px, 45%) !important;
@@ -649,12 +684,18 @@
 }
 @media (min-width: 981px) {
   .index :global(#page-container) :global(#main-content) :global(#content-area) {
-    grid-template-columns: minmax(0, 20.875%) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 20.83%) minmax(0, 1fr);
+    column-gap: 0;
     align-items: start;
+  }
+  /* Archives draw their split as the text column's left border. */
+  .index :global(#page-container) :global(#main-content) :global(.container)::before {
+    display: none;
   }
   .index :global(#main-content) :global(#left-area) {
     box-sizing: border-box;
     padding: 0 0 23px 6.95%;
+    border-left: 1px solid #e2e2e2;
   }
   .index :global(#main-content) :global(#sidebar) {
     padding-right: 30px;
@@ -716,8 +757,6 @@
   font-size: 16px;
 }
 .page :global(#sidebar) h2 {
-  margin-bottom: 30px;
-  padding-bottom: 10px;
   font-size: 27px;
   text-decoration: underline;
 }
@@ -745,17 +784,23 @@
 }
 @media (width >= 981px) {
   .page :global(.et_left_sidebar) :global(#content-area):has(> :global(#sidebar)) {
-    grid-template-columns: minmax(0, 20.875%) minmax(0, 1fr);
+    grid-template-columns: 20.875% minmax(0, 1fr);
+  }
+  .page
+    :global(.et_left_sidebar)
+    :global(#main-content)
+    :global(.container):has(> :global(#content-area) > :global(#sidebar))::before {
+    right: auto;
+    left: 20.875%;
   }
   .page :global(.et_left_sidebar) :global(#sidebar) {
     grid-row: 1;
     grid-column: 1;
     padding-inline: 0 30px;
   }
-  .page :global(.et_left_sidebar) :global(#content-area) > :global(#left-area) {
+  .page :global(.et_left_sidebar) :global(#left-area) {
     grid-row: 1;
     grid-column: 2;
-    padding-inline: 6.95% 0;
   }
 }
 

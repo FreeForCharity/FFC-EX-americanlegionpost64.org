@@ -105,31 +105,64 @@
 .welcome .button:hover {
   background: #002868;
 }
+/* WordPress's "Who We Are:" column (text module + Divi menu module, centered style),
+   measured on the loaded live page 2026-12-17: 80px 40px column padding, the heading
+   module's 20px padding, and 32px small-caps links in the theme's "Default" font
+   stack on 80px lines, each in a centered item up to 207px wide at 1440px (so the
+   longer labels wrap, as on live). Divi's menu never gets narrower than its longest
+   word ("Partnerships"), so between 981px and about 1340px it spills into the menu
+   module's padding, centered; so does the list here. On live the menu spills out of
+   the red column and covers part of the next heading at 1440px; here the column
+   grows to hold it. */
 .sectionLinks {
   background: #bf0a30;
   color: white;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 6.6vw 4% 3vw;
-  text-align: center;
-  font-variant: small-caps;
-  font-size: clamp(24px, 2.4vw, 32px);
-  text-shadow: 1px 3px 3px #0008;
+  /* Live's 80px bottom padding sits below the overflow, unseen; the red ends
+     2px under the last link, as the overflowing box does on live. */
+  padding: 80px 40px 2px;
 }
-.sectionLinks h2 {
-  color: white;
-  text-decoration-color: #002868;
+.page .sectionLinks h2 {
+  padding: 20px 0 10px;
+  /* The heading module's 20px bottom padding, less its -1px margin. */
+  margin-bottom: 19px;
   font-size: 32px;
-  margin-bottom: 24px;
+  text-align: center;
+  color: white;
+  text-shadow: 0 0 9.6px rgb(0 0 0 / 40%);
+}
+.sectionLinks ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* The module's 20px margins and 50px padding, less the items' 11px overhang. */
+  width: calc(100% - 118px);
+  min-width: min-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sectionLinks li {
+  display: flex;
+  margin-top: 8px;
+  padding: 0 11px;
 }
 .sectionLinks a {
-  padding: 4px 0;
-  line-height: 1.6;
+  display: block;
+  padding-bottom: 8px;
+  /* small-caps inside the shorthand: the CSS minifier moves a separate
+     font-variant ahead of the shorthand, which then resets it. */
+  font:
+    small-caps 32px/80px 'Default',
+    sans-serif;
+  text-align: left;
+  text-shadow: 2.56px 2.56px 0 rgb(0 0 0 / 40%);
+  overflow-wrap: normal;
 }
 .sectionLinks a:hover {
   text-decoration: underline;
+}
+.sectionToggle {
+  display: none;
 }
 .work {
   position: relative;
@@ -446,7 +479,8 @@
   margin-bottom: 16px;
 }
 .dialog:has(.contactPanel) {
-  max-width: 1080px;
+  /* The red row is 1080px wide inside the navy frame, as on live. */
+  width: min(94%, calc(1080px + 2 * clamp(16px, 3vw, 40px)));
   background: #002868;
   border-top: 0;
 }
@@ -457,26 +491,57 @@
   text-align: center;
   background: #bf0a30;
 }
+/* Live's form column has no right or bottom padding; the form module sits 25px in
+   from each side with 36px under it. */
 .contactForm {
-  padding: 25px;
+  padding: 25px 0 0 25px;
   color: white;
   text-align: left;
+}
+.contactForm > [data-wordpress-form] {
+  margin: 0 25px 36px 0;
+  padding-left: 25px;
 }
 .contactDetails {
   padding: 25px;
   background: white;
+  text-align: left;
 }
 @media (min-width: 981px) {
+  /* Center the list on the column so that, like Divi's centered menu, a list wider
+     than the column (larger text) spills out evenly on both sides. */
+  .sectionLinks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
   .contactPanel {
-    grid-template-columns: 1fr 1fr;
+    /* Divi's half columns with its standard gutter: 47.25% each, 5.5% apart. */
+    grid-template-columns: 47.25% 47.25%;
+    justify-content: space-between;
     align-items: start;
   }
 }
+/* Live popup, measured 2026-12-17 at 1440px: a 48×5px white rule centred in a
+   23px divider module, 28px above the heading. */
+.contactRule {
+  display: block;
+  width: 48px;
+  margin: 9px 0 37px;
+  border-top: 5px solid white;
+}
 .page .contactForm > h2 {
-  margin-bottom: 18px;
+  margin-bottom: 36px;
+  padding-bottom: 10px;
   font-size: 48px;
   font-variant: normal;
   color: white;
+  text-shadow: 0 4.8px 4.8px rgb(0 0 0 / 40%);
+}
+/* Forminator greys its draft link until the form is touched (2.1:1 on this red);
+   live shows it white throughout (6.3:1). */
+.contactForm :global(.forminator-ui .forminator-save-draft-link) {
+  color: white !important;
 }
 /* The WordPress theme's field style, which this rebuilt page doesn't otherwise load
    (layout.min.css on the other pages); Forminator's own rules still win. */
@@ -498,12 +563,60 @@
   background-color: #fff;
   border: 1px solid #bbb;
 }
-.contactDetails p {
-  margin: 16px auto;
+/* The popup's social follow module: 60×40 boxes (the last 40×40) 8px apart, a
+   2px navy border with 3px corners, red 18px icons and a soft shadow; 70px below
+   the column's padding and 75px above the details. */
+.contactDetails .contactSocial {
+  gap: 8px;
+  margin: 70px 0 75px;
+}
+.contactDetails .contactSocial a {
+  box-sizing: border-box;
+  width: 60px;
+  height: 40px;
+  border: 2px solid #002868;
+  border-radius: 3px;
+  font-size: 18px;
+  color: #bf0a30;
+  box-shadow: 10px 10px 14px rgb(0 0 0 / 30%);
+}
+.contactDetails .contactSocial a:last-child {
+  width: 40px;
+}
+/* Each detail is a Divi blurb: a red 20px icon, then bold 18px Rubik, underlined
+   and shadowed, 47px in from the icon's left edge, rows 52px apart. */
+.contactDetails ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contactDetails li {
+  position: relative;
+  margin-bottom: 20px;
+  padding: 0 0 10px 47px;
+  font:
+    700 18px/21.6px var(--post-heading),
+    Arial,
+    sans-serif;
+  color: #002868;
+  text-decoration: underline;
+  text-shadow: 0 1.8px 1.8px rgb(0 0 0 / 40%);
 }
 .contactForm a,
 .contactDetails a {
+  color: inherit;
   text-decoration: underline;
+}
+.detailIcon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: #bf0a30;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
 }
 @media (scripting: none) {
   .dialog:target,
@@ -539,12 +652,50 @@
     /* The smaller introduction needs 4.5:1 over the lightest parts of the photo. */
     background: rgb(40 40 40 / 64%);
   }
+  /* Divi shows the menu module as a 32px menu button below 981px. */
   .sectionLinks {
-    padding: 12vw 8%;
-    gap: 6px;
+    padding: 80px 39px;
   }
-  .sectionLinks h2 {
-    margin-bottom: 10px;
+  /* Navy on red is 2.2:1 on live; white, like the heading (row 23). */
+  .sectionToggle {
+    display: block;
+    margin: 2px auto 0;
+    padding: 0;
+    color: white;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .sectionToggle svg {
+    width: 32px;
+    height: 32px;
+  }
+  .sectionLinks:not([data-open='true']) ul {
+    display: none;
+  }
+  .sectionLinks ul {
+    display: block;
+    width: auto;
+    min-width: 0;
+    margin: 12px 20px 0;
+    padding: 5%;
+    background: white;
+    border-top: 3px solid #002868;
+    box-shadow: 0 2px 5px rgb(0 0 0 / 10%);
+  }
+  .sectionLinks li {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  .sectionLinks a {
+    padding: 10px 5%;
+    font-size: 18px;
+    line-height: 1.6;
+    font-variant: normal;
+    color: #002868;
+    text-shadow: none;
+    border-bottom: 1px solid rgb(0 0 0 / 3%);
   }
   .work > div:last-child {
     grid-column: 1;
@@ -593,6 +744,15 @@
   }
   .figures h2 {
     padding: 0 8%;
+  }
+}
+/* Without scripts the menu button can't open anything, so show the links. */
+@media (scripting: none) and (max-width: 980px) {
+  .sectionToggle {
+    display: none;
+  }
+  .sectionLinks:not([data-open='true']) ul {
+    display: block;
   }
 }
 @media (max-width: 540px) {

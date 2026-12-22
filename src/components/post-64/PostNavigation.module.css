@@ -77,13 +77,18 @@
     sans-serif;
   overflow-wrap: anywhere;
 }
-/* Live menu: Open Sans 18px, weight 500 (rendered with the 400 face), #4c4c4c. */
+/* Live menu once its delayed theme stylesheets apply (measured 2026-12-17 at
+   1440px): Divi's unresolved "Default" family, i.e. the browser's sans-serif,
+   18px weight 400, #4c4c4c (3.9:1 on the grey bar, as on live; open question
+   for the Post). Before that stylesheet loads, live shows Open Sans. Live marks
+   the current page in #b51218, 3.1:1 here; it takes the hover red instead,
+   #880b1b, 4.5:1. */
 .header {
   position: sticky;
   top: 0;
   z-index: 30;
-  font-family: 'Open Sans', Arial, sans-serif;
-  font-weight: 500;
+  font-family: 'Default', sans-serif;
+  font-weight: 400;
   color: #4c4c4c;
   background: #afafaf;
   border-bottom: 5px solid #a19ca0;
@@ -122,7 +127,8 @@
   align-items: center;
 }
 .menu > ul {
-  gap: clamp(6px, 1vw, 18px);
+  /* 16px at 1440px: with the 26px chevron, live's 42px from one label to the next. */
+  gap: clamp(6px, 1.12vw, 16px);
 }
 .menu > ul > li {
   position: relative;
@@ -133,7 +139,10 @@
   line-height: 1.2;
   padding: 18px 0;
   white-space: nowrap;
-  text-shadow: 0 1px 3px #0004;
+  text-shadow: 1.44px 1.44px 1.44px rgb(0 0 0 / 40%);
+}
+.menu > ul > li > a[aria-current='page'] {
+  color: #880b1b;
 }
 .menu > ul > li:hover {
   color: #880b1b;

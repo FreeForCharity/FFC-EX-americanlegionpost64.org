@@ -3,7 +3,6 @@ import { archives } from '../src/lib/post-64-archives'
 
 const mount = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 const wordpress = 'https://americanlegionpost64.org'
-const newsroom = mount + '/newsroom/ahwatukee-post-64-press-releases-and-blogs/'
 const front = '/wp-content/plugins/forminator/build/front/front.multi.min.js'
 
 // Stands in for WordPress's jQuery and Forminator: it fills the form the way
@@ -60,18 +59,12 @@ test('a form page after a failed WordPress file loads its form without a reload'
   await page.evaluate(() => Object.assign(window, { sameDocument: true }))
   await page
     .getByRole('navigation', { name: 'Primary navigation' })
-    .getByRole('link', { name: 'Newsroom', exact: true })
+    .getByRole('link', { name: 'Membership', exact: true })
     .click()
-  await main
-    .locator('a[href="' + newsroom + '"]')
-    .first()
-    .click()
-  await main
-    .locator('a[href="' + mount + '/memorial-wall/"]')
-    .first()
-    .click()
-  await expect(page).toHaveURL(mount + '/memorial-wall/')
-  await expect(main.locator('form#forminator-module-987543095 input[name="name-1"]')).toBeVisible()
+  await expect(page).toHaveURL(mount + '/membership/')
+  await page.goBack()
+  await expect(page).toHaveURL(mount + '/support-veterans/donate/')
+  await expect(main.locator('form#forminator-module-987542841 input[name="name-1"]')).toBeVisible()
   await expect(main.locator('.post-form-unavailable')).toHaveCount(0)
   expect(await page.evaluate(() => 'sameDocument' in window)).toBe(true)
 

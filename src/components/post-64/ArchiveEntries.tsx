@@ -19,7 +19,14 @@ interface Entry {
   published: string
   topics?: { title: string; path: string }[]
   comments?: string
-  image?: { src: string; alt: string; width: number; height: number }
+  image?: {
+    src: string
+    alt: string
+    width: number
+    height: number
+    // The size live serves when it isn't WordPress's crop of this file (see thumbnail).
+    thumbnail?: { width: number; height: number }
+  }
 }
 
 const entries: Record<string, Entry> = originals
@@ -31,9 +38,19 @@ function member(path: string) {
   return { ...readArchiveEntry(page.id), page, entry: entries[path] }
 }
 
+// Divi lists each post with WordPress's 1080×675 hard-cropped thumbnail, scaled to
+// the column's full width (smaller ones too). The export keeps the full photo, so it
+// is cropped the same way here, centered (WordPress's image_resize_dimensions with
+// crop). Seven photos from the Post's newer media library are served at another
+// size; their entries carry the size live served, measured 2026-12-17.
+function thumbnail({ width, height, thumbnail }: NonNullable<Entry['image']>) {
+  return thumbnail ?? { width: Math.min(1080, width), height: Math.min(675, height) }
+}
+
 function Article({ item }: { item: ReturnType<typeof member> }) {
   const { post, body, page, entry } = item
   const { image } = entry
+  const shown = image && thumbnail(image)
   return (
     <article
       id={post}
@@ -41,16 +58,17 @@ function Article({ item }: { item: ReturnType<typeof member> }) {
       aria-labelledby={post + '-title'}
     >
       <Link href={page.path} prefetch={false} className="entry-featured-image-url">
-        {image && (
+        {image && shown && (
           <img
             src={assetPath(image.src)}
             alt={image.alt}
-            width={image.width}
-            height={image.height}
+            width={shown.width}
+            height={shown.height}
             loading="lazy"
             style={{
-              width: image.width,
-              aspectRatio: 'auto ' + image.width + ' / ' + image.height,
+              width: '100%',
+              aspectRatio: shown.width + ' / ' + shown.height,
+              objectFit: 'cover',
             }}
           />
         )}
