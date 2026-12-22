@@ -200,6 +200,55 @@ test('Donate and Memorial Wall keep their own WordPress forms; Contact opens the
   )
 })
 
+test('the note that replaces an unavailable WordPress form stays readable and reachable by keyboard', async ({
+  page,
+}) => {
+  // Both forms sit in headings, whose small caps, underline and shadow the note must not take.
+  for (const route of ['/support-veterans/donate/', '/memorial-wall/']) {
+    await page.goto(mount + route)
+    const note = page.getByRole('main').locator('.post-form-unavailable')
+    await expect(note).toBeVisible()
+    const link = note.getByRole('link', { name: 'Admin@AmericanLegionPost64.org' })
+    const contrast = await note.evaluate((element) => {
+      const rgb = (color: string) =>
+        color
+          .match(/[\d.]+/g)!
+          .slice(0, 3)
+          .map(Number)
+      const luminance = (color: string) =>
+        rgb(color)
+          .map((v) => v / 255)
+          .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+          .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)
+      const ratio = (a: string, b: string) => {
+        const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+        return (high + 0.05) / (low + 0.05)
+      }
+      const background = getComputedStyle(element).backgroundColor
+      const mail = getComputedStyle(element.querySelector('a')!)
+      return {
+        text: ratio(getComputedStyle(element).color, background),
+        link: ratio(mail.color, background),
+        underlined: mail.textDecorationLine.includes('underline'),
+      }
+    })
+    expect(contrast.text, route).toBeGreaterThanOrEqual(4.5)
+    expect(contrast.link, route).toBeGreaterThanOrEqual(4.5)
+    expect(contrast.underlined, route).toBe(true)
+    await expect(note).toHaveCSS('font-variant-caps', 'normal')
+    await expect(note).toHaveCSS('font-size', '16px')
+    for (let i = 0; i < 100 && !(await link.evaluate((a) => a === document.activeElement)); i++)
+      await page.keyboard.press('Tab')
+    await expect(link).toBeFocused()
+    expect(
+      await link.evaluate(
+        (a) => a.matches(':focus-visible') && getComputedStyle(a).outlineStyle !== 'none'
+      ),
+      route
+    ).toBe(true)
+  }
+})
+
 test('the Meier campaign keeps its memorial context and Spring Fling has a separate destination', async ({
   page,
 }) => {

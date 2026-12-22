@@ -11,3 +11,39 @@
   color: revert;
   opacity: revert;
 }
+
+/* The note shown when WordPress can't supply a form. It sits wherever the form would,
+   often inside a heading or on the Post's red panel, so it sets its own colours and
+   type instead of inheriting them. Inline-block keeps a heading's underline off it.
+   Navy on white is 14:1, and the white box is 6.4:1 against the red panel. Some of
+   WordPress's module styles colour every link with !important (white on Meet Our
+   Members), so the note's colours are !important too. */
+.post-wordpress-form .post-form-unavailable {
+  display: inline-block;
+  width: 100%;
+  margin: 1em 0;
+  padding: 0.75em;
+  border: 2px solid #002868;
+  border-radius: 4px;
+  background: #fff !important;
+  color: #002868 !important;
+  font:
+    normal 400 16px/1.5 Arial,
+    Helvetica,
+    sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+.post-wordpress-form .post-form-unavailable a[href] {
+  color: #002868 !important;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  text-shadow: none;
+}
+.post-wordpress-form .post-form-unavailable a[href]:focus-visible {
+  outline: 2px solid #002868;
+  outline-offset: 1px;
+}
