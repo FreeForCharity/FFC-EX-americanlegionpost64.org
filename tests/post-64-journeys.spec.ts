@@ -198,7 +198,7 @@ for (const width of [390, 1366]) {
       .getAttribute('href')
     expect(href).not.toMatch(/\s|%25(?:0D|0A|20)/)
     const message = new URL(href!)
-    expect(message.pathname).toBe('ahwatukeeamericanlegion@gmail.com')
+    expect(message.pathname).toBe('admin@americanlegionpost64.org')
     expect(message.searchParams.get('body')).toContain(
       'Hello Post 64,\r\n\r\n[Your message here]\r\n'
     )
