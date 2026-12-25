@@ -1,0 +1,1695 @@
+.page {
+  overflow-wrap: anywhere;
+  color: #002868;
+  background: white;
+  font:
+    18px/1.7 Arial,
+    sans-serif;
+}
+/* Base text once the live site has finished loading. WordPress holds back the
+   theme customizer stylesheet until the first mouse, touch, key or wheel input
+   (or 20 seconds), then shows Divi's unresolved "Default" family (the browser's
+   sans-serif) at 18px navy, 16px below 981px. Line height is Divi's body 1.7em,
+   so nested text inherits the pixel value. Measured 2026-12-16. */
+.page > :global(.post-source) {
+  font-family: 'Default', sans-serif;
+  font-size: 18px;
+  line-height: 1.7em;
+  font-weight: 400;
+  color: #002868;
+}
+@media (max-width: 980px) {
+  .page > :global(.post-source) {
+    font-size: 16px;
+  }
+}
+.page > :global(.post-source.post-body-serif) {
+  font-family: 'Nanum Myeongjo', Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.7em;
+  font-weight: 500;
+  color: #002868;
+}
+.page :global(.post-source) {
+  overflow-x: clip;
+  isolation: isolate;
+}
+.page :global(.post-accessible-title) {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+/* Rebuilt pages use the heading face. In WordPress content, the theme
+   customizer sets headings to "Default" once the site has finished loading;
+   the captured layout CSS carries that rule, so leave those headings to it. */
+.page :where(h1, h2, h3, h4, h5, h6):where(:not(:global(.post-source) *)) {
+  font-family: var(--post-heading), Arial, sans-serif;
+}
+.page
+  :global(#main-content)
+  :is(
+    :global(.et_pb_section),
+    :global(.et_pb_row),
+    :global(.et_pb_column),
+    :global(.et_pb_module),
+    :global(.et_pb_slide),
+    :global(.et_pb_image_wrap),
+    :global(.et_pb_main_blurb_image),
+    :global(.et_pb_blurb_content)
+  ) {
+  animation: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.page :global(#main-content) :is(img, iframe, table) {
+  max-width: 100%;
+}
+.page :global(#main-content) img {
+  height: auto;
+}
+.page :global(#main-content) iframe {
+  display: block;
+  margin: auto;
+}
+.page :global(#main-content) details > summary {
+  cursor: pointer;
+  list-style: revert;
+}
+/* Divi toggles show their own ETmodules plus and minus icon, as on the live site. */
+.page :global(#main-content) details > summary:global(.et_pb_toggle_title) {
+  list-style: none;
+}
+.page :global(#main-content) details > summary:global(.et_pb_toggle_title)::-webkit-details-marker {
+  display: none;
+}
+.page :global(#main-content) details[open] > div {
+  display: block;
+}
+.page :global(#main-content) :focus-visible,
+.appendix :focus-visible {
+  outline: 3px solid #002868 !important;
+  box-shadow: 0 0 0 6px white !important;
+  outline-offset: 1px;
+}
+/* The Divi script used to absolutely stack its slides. Each item now occupies
+   one real scroll position. Swiping, Tab and scrolling also work without JS. */
+.page :global(#main-content) :is(:global(.et_pb_slider), :global(.post-gallery)) {
+  clear: both;
+  position: relative;
+  max-width: 100%;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible;
+}
+.page :global(#main-content) :is(:global(.et_pb_slides), :global(.post-gallery-items)) {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-height: none !important;
+  height: auto !important;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+}
+.page :global(#main-content) :is(:global(.et_pb_slide), :global(.post-gallery-items) > li) {
+  display: block !important;
+  flex: 0 0 100%;
+  position: relative;
+  min-width: 0;
+  float: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: auto !important;
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: 1.2rem;
+}
+.page
+  :global(#main-content)
+  :global(.et_pb_slide)
+  :is(
+    :global(.et_pb_container),
+    :global(.et_pb_slider_container_inner),
+    :global(.et_pb_slide_image),
+    :global(.et_pb_slide_description),
+    :global(.et_pb_slide_content)
+  ) {
+  position: relative !important;
+  display: block !important;
+  float: none !important;
+  text-align: center;
+  margin: 0 auto !important;
+  padding: 0;
+  width: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible;
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+.page :global(#main-content) :global(.et_pb_slide_image) img {
+  /* The first slide waits for a WordPress animation that is absent from the export. */
+  opacity: 1 !important;
+  visibility: visible !important;
+  animation: none !important;
+  position: static !important;
+  display: block;
+  margin: 0 auto 1.25rem;
+  object-fit: contain;
+  max-height: min(40dvh, 340px);
+}
+.page :global(#main-content) :global(.et_pb_slide_overlay_container) {
+  display: none;
+}
+.page :global(#main-content) :global(.et_pb_post_slider) :global(.et_pb_slide) {
+  background: #002868 !important;
+}
+.page
+  :global(#main-content)
+  :global(.et_pb_slide)
+  :is(:global(.et_pb_slide_title), :global(.et_pb_slide_content), p, span, a) {
+  color: white !important;
+  text-shadow: none;
+}
+.page :global(#main-content) :global(.et_pb_slide) :global(.et_pb_slide_title) {
+  font-size: clamp(1.4rem, 3vw, 2.25rem) !important;
+  line-height: 1.2 !important;
+}
+.page :global(#main-content) :global(.et_pb_slide) a {
+  text-decoration: underline;
+}
+.page :global(#main-content) :global(.et_pb_slide) :global(.et_pb_button) {
+  display: inline-block;
+  padding: 0.4em 1em !important;
+  background: #b31942;
+  border-color: white !important;
+}
+.page :global(#main-content) :global(.post-controls) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 2vw, 1rem);
+  padding: 0.5rem 0.25rem;
+  background: #002868;
+  color: white;
+  font:
+    600 1rem/1.3 Arial,
+    sans-serif;
+  text-align: center;
+  flex-wrap: wrap;
+}
+.page :global(#main-content) :global(.post-controls) button {
+  font: inherit;
+  color: white;
+  background: transparent;
+  border: 1px solid;
+  padding: 0.5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.page :global(#main-content) :global(.post-controls) button:hover {
+  text-decoration: underline;
+}
+.page :global(#main-content) :global(.post-gallery-items) > li {
+  background: #002868;
+  padding: 0.7rem;
+  display: grid !important;
+  place-items: center;
+}
+.page :global(#main-content) :global(.post-gallery-items) a {
+  display: block;
+}
+.page :global(#main-content) :global(.post-gallery-items) img {
+  display: block;
+  max-height: min(65dvh, 36rem);
+  object-fit: contain;
+}
+.page :global(#main-content) :global(.et_pb_row_1) {
+  scroll-margin-top: 85px;
+}
+.appendix {
+  max-width: 1080px;
+  width: 90%;
+  padding: 28px 0;
+  margin: auto;
+}
+.appendix :is(h1, h2),
+.page :global(.post-empty-title) {
+  font:
+    700 28px/1.25 var(--post-heading),
+    Arial,
+    sans-serif;
+  margin-bottom: 1em;
+}
+.appendix time {
+  font-variant-numeric: tabular-nums;
+}
+.appendix a {
+  color: #8b1024;
+  text-decoration: underline;
+}
+.appendix li {
+  padding-block: 4px;
+}
+@media (max-width: 980px) {
+  .page
+    :global(#main-content)
+    :is(
+      :global(.et_pb_section),
+      :global(.et_pb_row),
+      :global(.et_pb_column),
+      :global(.et_pb_text)
+    ) {
+    height: auto !important;
+    max-height: none !important;
+    min-width: 0 !important;
+  }
+  .page :global(#main-content) :is(h1, h2, h3, h4, p, li) {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+}
+
+/* The shared sticky header already occupies space in the document. */
+.page :global(#page-container) {
+  padding-top: 0 !important;
+}
+.page :global(.post-empty-title),
+.page :global(.public-panel) {
+  width: 90%;
+  max-width: 1080px;
+  margin: 1rem auto;
+  scroll-margin-top: 6rem;
+}
+.page :global(#main-content) :global(.public-panel) > summary {
+  background: #002868;
+  color: white;
+  padding: 0.8rem;
+  font-weight: bold;
+}
+.page :global(#main-content) :global(.post-parallax) {
+  background-color: #212c40 !important;
+}
+.page :global(#main-content) :global(.post-contrast) * {
+  color: white !important;
+}
+@media (max-width: 980px) {
+  .page :global(#main-content) :is(:global(.et_pb_blurb_content), :global(.et_pb_text)) {
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+  .page :global(#main-content) a[href^='mailto:'] {
+    display: inline-block;
+    font-size: 1rem !important;
+    font-variant: normal !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+    text-shadow: none !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    line-height: 1.35 !important;
+  }
+}
+
+/* WordPress keeps icon blurbs in two columns on phones; only blurbs without an icon stack. */
+@media (max-width: 980px) {
+  .page :global(#main-content) :global(.et_pb_blurb_content):not(:has(:global(.et-pb-icon))),
+  .page
+    :global(#main-content)
+    :global(.et_pb_blurb_content):not(:has(:global(.et-pb-icon)))
+    > :global(.et_pb_blurb_container) {
+    min-width: 0 !important;
+    width: 100% !important;
+    display: block !important;
+    box-sizing: border-box;
+  }
+}
+
+/* The old icon font turned a dollar sign into a decorative arrow. Without
+   that font, the symbol becomes part of the link's accessible name. */
+.page :global(#main-content) :global(.et_pb_button)::after {
+  content: none !important;
+}
+
+/* Recovered section menus and the original news category chooser. */
+.page :global(#main-content) :global(.post-section-menu) {
+  padding: 0.5rem 7% 1.5rem;
+  color: white;
+  font:
+    bold 1.1rem/1.35 var(--post-heading),
+    Arial,
+    sans-serif;
+}
+.page :global(#main-content) :global(.post-section-menu) ul,
+.page :global(#sidebar) ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.page :global(#main-content) :global(.post-section-menu) a {
+  display: block;
+  color: white;
+  padding: 0.5em 0.25em;
+}
+.page :global(#main-content) :global(.post-section-menu) a:hover {
+  text-decoration: underline;
+}
+.page :global(#sidebar) {
+  display: block;
+  box-sizing: border-box;
+  font:
+    1rem/1.5 Arial,
+    sans-serif;
+  color: #002868;
+  margin-bottom: 2rem;
+}
+.page :global(#sidebar) :is(h2, h3) {
+  font:
+    bold 1.35rem/1.3 var(--post-heading),
+    Arial,
+    sans-serif;
+  color: #002868;
+}
+/* This heading names the category list where WordPress shows a plain
+   "Categories" label, so it stays out of the theme's old heading underline. */
+.page :global(#sidebar) h3 {
+  font-size: 1rem;
+  text-decoration: none;
+}
+/* WordPress's category widget is a <select> that loads the chosen topic as soon
+   as it changes (WCAG 3.2.2). Here it stays a list of the same links, drawn
+   closed like that select: measured on live 2026-12-17, a 28px box of 13.33px
+   #4e4e4e text with 5px side padding, the sidebar's full width, 30px between
+   the widgets. The border stays #727272 (live's #bbb is 1.9:1 on white). */
+.page :global(#sidebar) nav {
+  margin: 30px 0;
+}
+.page :global(#sidebar) nav h3 {
+  padding-bottom: 0;
+  line-height: 30.6px;
+}
+.page :global(#sidebar) details {
+  margin-top: 3px;
+}
+.page :global(#main-content) :global(#sidebar) details > summary {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 5px 24px 5px 5px;
+  border: 1px solid #727272;
+  background: white;
+  color: #4e4e4e;
+  font:
+    13.3333px/16px 'Default',
+    sans-serif;
+  list-style: none;
+}
+.page :global(#sidebar) summary::-webkit-details-marker {
+  display: none;
+}
+.page :global(#sidebar) summary::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 5px;
+  height: 5px;
+  border: solid #333;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.page :global(#sidebar) details[open] > summary::after {
+  top: 11px;
+  transform: rotate(-135deg);
+}
+.page :global(#sidebar) details > ul {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #727272;
+  border-top: 0;
+  background: white;
+}
+.page :global(#sidebar) a {
+  display: block;
+  color: #002868;
+  text-decoration: underline;
+  padding-block: 0.35rem;
+}
+/* Divi's sidebar layout as live draws it from 981px (measured 2026-12-17 at
+   1440px): the sidebar takes 20.875% of the row, 5.5% of the row parts it from
+   the text, 30px pads it on the text's side, and a 1px #e2e2e2 line runs down
+   the split. */
+@media (width >= 981px) {
+  .page :global(#content-area):has(> :global(#sidebar)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20.875%;
+    column-gap: 5.5%;
+  }
+  .page
+    :global(#main-content)
+    :global(.container):has(> :global(#content-area) > :global(#sidebar))::before {
+    right: 20.875%;
+  }
+  .page
+    :global(#content-area):has(> :global(#sidebar))
+    > :is(:global(#left-area), :global(#sidebar)) {
+    float: none;
+    width: 100%;
+  }
+  .page :global(#sidebar) {
+    padding-left: 30px;
+  }
+  .page :global(#main-content) :global(.et_pb_team_member_image) {
+    width: min(320px, 45%) !important;
+    max-width: 320px !important;
+    float: left;
+    margin: 0 30px 1rem 0 !important;
+  }
+}
+.page :global(#main-content) :global(.et_pb_team_member_image) img {
+  max-width: min(320px, 100%);
+}
+.archivePages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: 1em;
+}
+.page :global(#main-content) :is(:global(.post-transcript), :global(.post-memorial-form)) {
+  display: block;
+  clear: both;
+  color: #002868;
+  background: white;
+  text-align: left;
+  max-width: 100%;
+  padding: 0.7rem;
+  margin: 0.8rem 0 1.25rem;
+  border: 1px solid #777;
+  font:
+    1rem/1.5 Arial,
+    sans-serif;
+}
+.page :global(#main-content) :is(:global(.post-transcript), :global(.post-memorial-form)) summary {
+  font-weight: bold;
+  text-decoration: underline;
+}
+/* The Post's Zeffy form or contact link in the place of a WordPress form (post-64-zeffy.ts).
+   Some forms sit inside a heading on a coloured section, so the box sets its own
+   text and background, like the Meier memorial form. */
+.page :global(#main-content) :global(.post-zeffy-form) {
+  clear: both;
+  max-width: 100%;
+  padding: 0.7rem;
+  margin: 0.8rem 0 1.25rem;
+  color: #002868;
+  background: white;
+  text-align: left;
+  font:
+    1rem/1.5 Arial,
+    sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  text-shadow: none;
+}
+.page :global(#main-content) :global(.post-zeffy-form) iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+}
+.page :global(#main-content) :global(.post-zeffy-fallback) {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+.page :global(#main-content) :global(.post-transcript) p {
+  font: inherit !important;
+  color: inherit !important;
+  margin-top: 0.6rem;
+  text-align: left;
+}
+.page :global(#main-content) :global(.post-has-backdrop) {
+  position: relative;
+  isolation: isolate;
+}
+.page :global(#main-content) :global(.post-backdrop) {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.page :global(#main-content) :global(.post-backdrop) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page :global(#main-content) :global(.post-backdrop)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 65%);
+}
+.page :global(#main-content) :global(.post-backdrop-membership)::after {
+  background: radial-gradient(circle at top left, rgb(12 12 12 / 40%), transparent);
+}
+.page :global(#main-content) :global(.post-backdrop-privacy)::after {
+  background: linear-gradient(90deg, #002868 40%, rgb(0 0 0 / 50%));
+}
+.page :global(#main-content) :global(.post-backdrop-resources)::after {
+  background: radial-gradient(circle at top left, rgb(40 40 40 / 79%), rgb(40 40 40 / 86%));
+}
+.page :global(#main-content) :global(.post-backdrop-poppy)::after {
+  background: rgb(0 0 0 / 75%);
+}
+.page :global(#main-content) :is(:global(.post-map-link), :global(.post-video-link)) img {
+  display: block;
+  margin: 0.5rem auto;
+  max-height: 8rem;
+  object-fit: contain;
+}
+.page
+  :global(#main-content)
+  :is(:global(.post-map-link), :global(.post-video-link), :global(.post-action))
+  a {
+  display: inline-block;
+  background: #002868;
+  color: white !important;
+  text-decoration: underline;
+  padding: 0.6rem 1rem;
+  margin-block: 0.4rem;
+  line-height: 1.4;
+  font-weight: bold;
+}
+.page :global(#main-content) :global(.post-be-the-one) {
+  display: block;
+  width: min(100%, 720px);
+  margin-inline: auto;
+  object-fit: contain;
+  padding: 1rem;
+  background: white;
+}
+.page :global(#main-content) img[src*='header-logo-33f7a521cd'] {
+  background: #002868;
+  padding: 0.5rem;
+}
+.page :global(#main-content) img[src*='vmlc1-1-768x336'] {
+  background: #3c566d;
+  padding: 0.5rem;
+}
+@media (width <= 980px) {
+  .page
+    :global(.page-support-veterans)
+    :global(#main-content)
+    :global(.et_pb_column_4)
+    :is(h2, li, strong, a),
+  .page
+    :global(.page-support-veterans)
+    :global(#main-content)
+    :global(.et_pb_column--with-menu)
+    h2 {
+    color: white !important;
+  }
+}
+
+/* The author, tag, topic and project archives share the original left rail.
+   Article headings and bylines are smaller on phones, with the rail below. */
+.index :global(#main-content) > :global(.container) {
+  width: 80%;
+  max-width: 1080px;
+  padding: 58px 0 0;
+  margin: auto;
+}
+.index :global(#main-content) :global(.post-index-entry) {
+  margin: 0 0 42px;
+}
+.index :global(#main-content) :global(.post-index-entry) > :global(.entry-featured-image-url) {
+  display: block;
+  margin: 0;
+  color: #333;
+}
+.index :global(#main-content) :global(.post-index-entry) > :global(.entry-featured-image-url) img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  margin-bottom: 30px;
+}
+.index :global(#main-content) :global(.post-index-entry) > :global(.entry-featured-image-url) h2 {
+  font:
+    700 16px/1 'Default',
+    sans-serif;
+  color: #002868;
+  margin: 0;
+  padding: 0;
+  text-transform: uppercase;
+  text-decoration: underline;
+}
+.index :global(#main-content) :global(.post-index-entry) > :global(.post-meta) {
+  font:
+    700 14px 'Default',
+    sans-serif;
+  line-height: inherit;
+  color: #666;
+  margin: 0 0 6px;
+  padding: 0 0 15px;
+}
+.index :global(#main-content) :global(.post-index-entry) > :global(.post-meta) a {
+  display: inline-block;
+  color: inherit;
+  min-height: 24px;
+}
+.index :global(#main-content) :global(.post-index-entry) > :global(.entry-content) {
+  padding-top: 0;
+}
+.index :global(#main-content) :global(#sidebar) {
+  box-sizing: border-box;
+  padding: 0 0 28px;
+}
+.index :global(#main-content) :global(#sidebar) img {
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 981px) {
+  .index :global(#page-container) :global(#main-content) :global(#content-area) {
+    grid-template-columns: minmax(0, 20.83%) minmax(0, 1fr);
+    column-gap: 0;
+    align-items: start;
+  }
+  /* Archives draw their split as the text column's left border. */
+  .index :global(#page-container) :global(#main-content) :global(.container)::before {
+    display: none;
+  }
+  .index :global(#main-content) :global(#left-area) {
+    box-sizing: border-box;
+    padding: 0 0 23px 6.95%;
+    border-left: 1px solid #e2e2e2;
+  }
+  .index :global(#main-content) :global(#sidebar) {
+    padding-right: 30px;
+  }
+  .index :global(#main-content) :global(.post-index-entry) {
+    margin-bottom: 60px;
+  }
+  .index :global(#main-content) :global(.post-index-entry) > :global(.entry-featured-image-url) h2 {
+    font-size: 29.4667px;
+    padding-bottom: 10px;
+  }
+  .index :global(#main-content) :global(.post-index-entry) > :global(.post-meta) {
+    font-size: 18px;
+    color: #002868;
+  }
+  .index :global(#main-content) :global(.post-index-entry) > :global(.post-meta) a {
+    color: #666;
+  }
+}
+
+@media (max-width: 600px) {
+  .page :global(#main-content) :global(.et_pb_promo:has(.post-action)) {
+    padding-inline: min(5%, 1rem) !important;
+    box-sizing: border-box;
+  }
+  .page
+    :global(#main-content)
+    :is(:global(.et_pb_promo), :global(.post-memory-slider))
+    :global(.post-action)
+    a {
+    font-size: 1rem !important;
+    padding-inline: 0.5rem;
+    box-sizing: border-box;
+  }
+  .page :global(#main-content) :global(.post-memory-slider) :global(.et_pb_slide_description) {
+    padding-inline: 0.5rem !important;
+  }
+}
+
+/* Keep Divi's original article look and sidebar side. */
+/* Post and archive titles once the live site has finished loading (theme
+   customizer applied), measured 2026-12-16 at 1440px and 390px. */
+.page :global(#main-content) :global(.entry-title),
+.page :global(#sidebar) :is(h2, h3) {
+  font-family: 'Default', sans-serif;
+  color: #002868;
+  line-height: 1;
+}
+.page :global(#main-content) h1:global(.entry-title) {
+  font-weight: 700;
+  font-size: 32px;
+}
+.page :global(#main-content) :global(.entry-title.main_title),
+.page :global(#main-content) h2:global(.entry-title),
+.page :global(#sidebar) h2 {
+  font-weight: 700;
+}
+.page :global(#main-content) h2:global(.entry-title) {
+  font-size: 16px;
+}
+.page :global(#sidebar) h2 {
+  font-size: 27px;
+  text-decoration: underline;
+}
+.page :global(#sidebar) h3 {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: inherit;
+  text-transform: capitalize;
+}
+@media (min-width: 981px) {
+  .page :global(#main-content) h1:global(.entry-title) {
+    font-size: 34px;
+  }
+  .page :global(#main-content) h2:global(.entry-title) {
+    font-size: 27px;
+  }
+}
+/* The title's own underline doesn't reach a link that is an inline-block. */
+.page :global(#main-content) :global(.entry-title) a {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: 4px;
+  color: inherit;
+  text-decoration: underline;
+}
+@media (width >= 981px) {
+  .page :global(.et_left_sidebar) :global(#content-area):has(> :global(#sidebar)) {
+    grid-template-columns: 20.875% minmax(0, 1fr);
+  }
+  .page
+    :global(.et_left_sidebar)
+    :global(#main-content)
+    :global(.container):has(> :global(#content-area) > :global(#sidebar))::before {
+    right: auto;
+    left: 20.875%;
+  }
+  .page :global(.et_left_sidebar) :global(#sidebar) {
+    grid-row: 1;
+    grid-column: 1;
+    padding-inline: 0 30px;
+  }
+  .page :global(.et_left_sidebar) :global(#left-area) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+
+/* Links inside running text are underlined: WordPress's red on navy text is
+   about 2.2:1, below the 3:1 WCAG 1.4.1 needs without an underline. A
+   paragraph or list item that is only a link has no text around it and keeps
+   the WordPress look (data-link-only, set by readArticle). */
+.page
+  :global(#main-content)
+  :is(
+    p:not([data-link-only]),
+    li:not([data-link-only]),
+    :global(.post-meta),
+    :global(.et_pb_blurb_container)
+  )
+  a {
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+.page :global(#main-content) :global(.post-social) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  padding: 0;
+}
+.page :global(#main-content) :global(.post-social) li {
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+.page :global(#main-content) :global(.post-social) a,
+.page :global(#main-content) :global(.et_pb_member_social_links) a {
+  --post-ink: white;
+  display: inline-block;
+  color: white !important;
+  background: #002868;
+  font:
+    700 1rem/1.4 Arial,
+    sans-serif !important;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid white;
+  min-height: 42px;
+  text-decoration: underline;
+}
+.page :global(#main-content) :global(.et_pb_member_social_links) a::before {
+  display: none;
+}
+.page :global(#main-content) :global(.et_pb_member_social_links) a span {
+  color: white !important;
+  display: inline !important;
+}
+.page :global(#page-container) :global(#main-content) :global(.post-action) a {
+  /* A surrounding text block may set navy ink on a light panel. */
+  --post-ink: white;
+  background-color: #002868 !important;
+  color: white !important;
+  border: 1px solid white;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.page :global(#main-content) :is(:global(.post-archive-note), :global(.post-schedule)) {
+  color: #002868 !important;
+  background: white;
+  line-height: 1.6;
+  padding: 0.8rem;
+  margin-block: 0.8rem;
+}
+.page
+  :global(#main-content)
+  :is(:global(.post-archive-note), :global(.post-schedule))
+  a:not(:global(.post-action) a) {
+  color: #8b1024 !important;
+}
+.page :global(#main-content) :global(.post-archive-note) a {
+  text-decoration: underline;
+}
+
+.page :global(#main-content) :global(.et_pb_column--with-menu) :is(h2, h3) {
+  color: white !important;
+  text-shadow: none;
+}
+.page :global(#main-content) :global(.post-backdrop-privacy)::after {
+  background: linear-gradient(90deg, #002868 40%, rgb(0 0 0 / 64%));
+}
+.page
+  :global(#main-content)
+  :global(.post-has-backdrop):has(> :global(.post-backdrop-privacy))
+  :is(h1, h2, h3, h4, p, strong, a, span) {
+  color: white !important;
+  text-shadow: none;
+}
+.page
+  :global(.page-membership--membership-types--join-today)
+  :global(#main-content)
+  a[href='https://www.legion.org/join'],
+.page :global(.page-what-we-do) :global(#main-content) :global(.et_pb_button_0_wrapper) a {
+  display: inline-block;
+  background: #002868;
+  color: white !important;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid white;
+  text-decoration: underline;
+}
+@media (width <= 980px) {
+  .page :global(.page-newsroom) :global(#main-content) :global(.et_pb_text_0) {
+    margin-top: 0 !important;
+  }
+}
+.page :global(#main-content) :global(.edm_scrolling_text),
+.page
+  :global(#main-content)
+  :global(.edm_scrolling_text)
+  :is(:global(.et_pb_module_inner), :global(.edm_scrolling_text_content)) {
+  height: auto !important;
+  max-height: none !important;
+  white-space: normal !important;
+  animation: none !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+.page :global(#main-content) :global(.edm_scrolling_text) :global(.edm_scrolling_text_content) {
+  font-size: clamp(1.55rem, 4vw, 3.9rem) !important;
+  line-height: 1.2 !important;
+  padding: 0.4em;
+  color: white !important;
+  background: #002868;
+  overflow-wrap: anywhere;
+  text-shadow: none;
+}
+.page :global(#main-content) :global(.post-past-event) {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: white !important;
+  background: #002868;
+  padding: 0.4em;
+}
+
+/* Divi exports a mixture of inline and module colors. Change only modules in
+   which the published foreground disappeared against its actual background. */
+.page :global([data-post-ink='white']) {
+  --post-ink: #fff;
+}
+.page :global([data-post-ink='red']) {
+  --post-ink: #9b1030;
+}
+.page :global([data-post-ink='navy']) {
+  --post-ink: #002868;
+}
+.page :global([data-post-ink='deep-blue']) {
+  --post-ink: #001335;
+}
+.page
+  :global(#page-container)
+  :global(#main-content)
+  :global([data-post-ink]:not([data-post-ink='button'])),
+.page
+  :global(#page-container)
+  :global(#main-content)
+  :global([data-post-ink]:not([data-post-ink='button']))
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    span,
+    b,
+    strong,
+    li,
+    :global(a:where(:not(.et_pb_button))),
+    em,
+    i,
+    :global(.et_pb_blurb_description)
+  ) {
+  color: var(--post-ink) !important;
+  text-shadow: none !important;
+}
+.page :global(#page-container) :global(#main-content) :global([data-post-ink]) a {
+  text-decoration: underline;
+}
+/* Officer cards (red ink) keep WordPress's outlined navy button, which already
+   has enough contrast on the grey card. */
+.page
+  :global(#page-container)
+  :global(#main-content)
+  :global([data-post-ink]:not([data-post-ink='red']))
+  :global(.et_pb_button) {
+  background-color: #002868 !important;
+  color: white !important;
+  text-shadow: none !important;
+  border-color: white !important;
+}
+.page :global(#page-container) :global(#main-content) :global(.post-citation) {
+  text-decoration: underline;
+  font-size: 1em;
+}
+.page :global(.page-newsroom) :global(#main-content) :global(.et_pb_button_0_wrapper) {
+  margin-top: 1rem !important;
+}
+.page :global(#main-content) :global(.post-backdrop-capitol) {
+  background-color: #272e37;
+}
+.page :global(#main-content) :global(.post-backdrop-capitol) img {
+  object-fit: contain;
+}
+.page :global(#main-content) :global(.post-backdrop-capitol)::after {
+  background-color: rgb(40 40 40 / 55%);
+}
+.page :global(#main-content) :global(.post-photo-credit) {
+  margin: 0.5rem auto;
+  padding: 0.45rem;
+  max-width: 80%;
+  color: #333;
+  font:
+    1rem/1.5 Arial,
+    sans-serif;
+  background: white;
+}
+.page :global(#main-content) :global(.post-photo-credit) a {
+  color: #002868 !important;
+  text-decoration: underline;
+}
+
+.page :global(#main-content) :global(.post-programs) {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+}
+.page :global(#main-content) :global(.post-project-heading) {
+  font:
+    700 1.2rem/1.4 var(--post-heading),
+    Arial,
+    sans-serif;
+  padding-block: 0.5rem;
+}
+.page :global(#main-content) :global(.post-project-heading) a {
+  color: #002868 !important;
+  background: white;
+  display: inline-block;
+  padding: 0.5rem;
+  text-decoration: underline;
+}
+.page :global(#main-content) :global(.et_pb_testimonial)::before,
+.page :global(#main-content) :global(.et_pb_testimonial)::after {
+  content: none !important;
+}
+
+/* Preserve the aspect ratio of the four original videos when the column narrows. */
+.page :global(#main-content) :global(iframe.post-video) {
+  width: 100%;
+  max-width: 1080px;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.page :global(#page-container) :global(#main-content) :global(.post-follow) {
+  color: white !important;
+}
+.page
+  :global(.page-newsroom)
+  :global(#page-container)
+  :global(#main-content)
+  :global(.post-citation) {
+  color: #80102a !important;
+  text-decoration: underline !important;
+}
+
+/* The builder's decorative border must not intercept the links under it. */
+.page :global(#main-content) :global(.dvmd_simple_heading)::before,
+.page :global(#main-content) :global(.dvmd_simple_heading)::after {
+  pointer-events: none !important;
+}
+
+/* The source's overlapping rows put the next photo and gray panel over the
+   memorial heading once the columns stack. Let both rows take their full height. */
+.page
+  :global(.page-alice-maynards-celebration-of-life)
+  :is(:global(#main-content), :global(.entry-content))
+  :global(.et_pb_row_0) {
+  margin-bottom: 0 !important;
+  padding-bottom: 1.25rem !important;
+}
+.page
+  :global(.page-alice-maynards-celebration-of-life)
+  :is(:global(#main-content), :global(.entry-content))
+  :global(.et_pb_row_1) {
+  margin-top: 0 !important;
+  padding-top: 1.25rem !important;
+}
+
+/* Keep the Medallion article's wide gutters only where the text fits. */
+.page :global(#main-content) :is(:global(.post-medallion-intro), :global(.post-medallion-heading)) {
+  padding-inline: clamp(0px, calc((100% - 32rem) / 2), var(--post-gutter, 120px)) !important;
+}
+.page :global(.post-medallion-heading) {
+  --post-gutter: 200px;
+}
+
+/* The archive reprints complete articles in a narrower column. */
+@media (max-width: 600px) {
+  .page
+    :global(#page-container)
+    :global(#main-content)
+    :global(.post-fit-title)
+    :is(h2, h3, h4, h5, :global(.et_pb_module_header) span) {
+    font-size: clamp(1.25rem, 6.3vw, 2rem) !important;
+    line-height: 1.25 !important;
+    letter-spacing: normal !important;
+    text-wrap: balance;
+  }
+  .page
+    :global(#main-content)
+    :is(
+      :global(.post-concert-cta),
+      :global(.post-action.post-archive-note),
+      :global(.et_pb_row_inner:has(.post-action.post-archive-note))
+    ) {
+    padding-inline: 0.5rem !important;
+    margin-inline: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+  .page :global(#main-content) :global(.et_pb_column_inner:has(.post-action.post-archive-note)) {
+    width: 100% !important;
+    transform: none !important;
+  }
+  .page :global(#main-content) :global(.post-action.post-archive-note) a {
+    padding-inline: 0.5rem;
+    font-size: 1rem;
+    text-wrap: balance;
+    box-sizing: border-box;
+  }
+  .page :global(#main-content) :global(.post-memory-slider) :global(.et_pb_slide) {
+    padding-inline: 0.5rem;
+  }
+  .page :global(#main-content) :global(.post-memory-slider) :global(.et_pb_slide_title) {
+    font-size: 1.2rem !important;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+}
+
+/* Keep the original picture framing on wide screens. The fixed gutters
+   otherwise use all available space in the memorial photo and member logo. */
+@media (max-width: 767px) {
+  .page :global(#main-content) :global(.post-padded-image) {
+    padding-inline: min(5%, 1rem) !important;
+    box-sizing: border-box;
+  }
+  .page :global(#page-container) :global(#main-content) :global(.post-resource-button) {
+    font-size: 1rem !important;
+    letter-spacing: normal !important;
+    line-height: 1.4 !important;
+    white-space: normal;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+}
+
+/* Divi offsets on these two newspaper scans cut off the first image and
+   move the second over the text alternative for the first. */
+.page
+  :global(.page-afn-article-second-female-commander)
+  :is(:global(#main-content), :global(.entry-content))
+  :global(.et_pb_row_2)
+  :global(.et_pb_image) {
+  transform: none !important;
+}
+
+/* These headings have a narrow column even on desktop. Size them against
+   the actual space in the column, leaving full-width headings alone. */
+.page :global(#main-content) :global(.post-column-title) {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  container-type: inline-size;
+}
+@container (max-width: 32rem) {
+  .page
+    :global(#page-container)
+    :global(#main-content)
+    :global(.post-column-title)
+    :is(h2, h3, h4):not(:global(.dvmd_simple_heading_subheading)) {
+    font-size: clamp(1.125rem, 8.7cqi, 2.25rem) !important;
+    line-height: 1.22 !important;
+    letter-spacing: normal !important;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 380px) {
+  .page
+    :global(.page-press-releasee-announcement-of-meeting-time-change1630hrs)
+    :global(#main-content)
+    h1:global(.entry-title) {
+    font-size: 1.625rem;
+  }
+  .page
+    :global(.page-who-we-are--our-mission)
+    :global(#main-content)
+    :global(.et_pb_blurb_8)
+    :global(.et_pb_blurb_container) {
+    display: block;
+    padding-inline-start: 0;
+  }
+}
+
+/* The narrower news archive loses the article’s original column gutters. */
+@media (min-width: 981px) {
+  .page :global(#main-content) :global(.post-commander-topics) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .page :global(#main-content) :global(.post-commander-topics)::after {
+    display: none;
+  }
+  .page :global(#main-content) :global(.post-commander-topics) > :global(.et_pb_column) {
+    width: auto !important;
+    margin: 0 !important;
+    min-width: 0;
+  }
+}
+@media (min-width: 1200px) {
+  .page :global(#main-content) :global(.post-commander-topics) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* The newsroom's narrower article column clips the left edge of this
+   link and its focus ring when Divi's desktop offset is applied. */
+@media (min-width: 981px) {
+  .page
+    :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--2)
+    :global(#main-content)
+    :global(#post-987532789)
+    :global(.post-vso-contact) {
+    transform: none !important;
+  }
+}
+
+/* Divi shifts these contact links 50px to the left on small phones. */
+@media (max-width: 600px) {
+  .page :global(#main-content) :global(.post-vso-contact) {
+    transform: none !important;
+    max-width: 100%;
+    white-space: normal;
+    box-sizing: border-box;
+  }
+  .index[data-project-index]
+    :global(#main-content)
+    :global(.entry-content)
+    :global([data-divi-level='1']) {
+    font-size: clamp(1.25rem, 6.3vw, 2rem) !important;
+    line-height: 1.2 !important;
+  }
+}
+
+@media (min-width: 981px) {
+  .index[data-project-index]
+    :global(#main-content)
+    :global(.et_pb_column_1_3)
+    :global(.et_pb_promo) {
+    padding-inline: 0.875rem !important;
+  }
+  .index[data-project-index]
+    :global(#main-content)
+    :global(.et_pb_column_1_3)
+    :global(.et_pb_promo_description)
+    :global(.et_pb_module_header) {
+    font-size: clamp(1rem, 1.5vw, 1.25rem) !important;
+    line-height: 1.2 !important;
+  }
+}
+
+/* Keep each address visually paired with its facility in the former map lists. */
+.page :global(#main-content) :global(.post-locations) {
+  list-style: disc outside;
+  padding-left: 1.35em;
+}
+.page :global(#main-content) :global(.post-locations) li + li {
+  margin-top: 0.65em;
+}
+
+/* Preserve each of the four WordPress pillars at phone widths, too. */
+.page :global(.page-home) :global(#main-content) :global(.et_pb_blurb_2) {
+  display: block !important;
+}
+
+.page :global(#main-content) :global(.post-facebook),
+.page :global(#main-content) :global(.post-concert-history) {
+  margin-block: 1rem;
+}
+.page :global(#main-content) :global(.post-facebook) a,
+.page :global(#main-content) :global(.post-blog-address) {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+}
+.page :global(.page-landing-page) :global(#main-content) :global(.post-section-link) {
+  color: inherit !important;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: inherit;
+}
+.page :global(.page-landing-page) :global(#main-content) :global(.et_pb_row_inner_2) {
+  margin-top: 0 !important;
+}
+
+/* Original horizontal photo strips. Keep the topics and image order, show
+   a whole picture on focus, and let visitors open the local file directly. */
+.page :global(#main-content) :global(.post-photo-strip) {
+  display: flex;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+}
+.page :global(#main-content) :global(.post-photo-strip) li {
+  flex: 1 0 3rem;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.page :global(#main-content) :global(.post-photo-strip) a {
+  display: block;
+  height: clamp(15rem, 42vw, 31.25rem);
+  background: #071e48;
+}
+.page :global(#main-content) :global(.post-photo-strip) a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 8px #002868;
+  padding: 8px;
+  box-sizing: border-box;
+}
+.page :global(#main-content) :global(.post-photo-strip) img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+@media (min-width: 768px) {
+  .page :global(#main-content) :global(.post-photo-strip) li:focus-within,
+  .page :global(#main-content) :global(.post-photo-strip):not(:focus-within) li:hover {
+    flex-grow: 18;
+  }
+}
+.page :global(#main-content) :global(.post-photo-strip) li:is(:hover, :focus-within) img {
+  object-fit: contain;
+}
+@media (max-width: 767px) {
+  .page :global(#main-content) :global(.post-photo-strip) li {
+    flex: 0 0 85%;
+  }
+  .page :global(#main-content) :global(.post-photo-strip) img {
+    object-fit: contain;
+  }
+}
+.page :global(#main-content) :global(.post-commander-portrait) {
+  width: 115px;
+  margin: 0 auto 1rem;
+}
+.page :global(#main-content) :global(.post-review-image) {
+  width: 204px;
+  max-width: 100%;
+  margin: 0 auto 1rem;
+}
+
+.page :global(#sidebar) nav a[aria-current] {
+  font-weight: bold;
+}
+.page :global(#sidebar) nav ul ul {
+  padding-inline-start: 1em;
+}
+.page :global(#sidebar) summary {
+  overflow-wrap: anywhere;
+}
+
+.page :global(#main-content) :is(:global(.post-project-photos), :global(.post-fundraising-photos)) {
+  width: min(90%, 1080px);
+  margin: 1.5rem auto;
+  color: #002868;
+  text-align: center;
+}
+.page :global(#main-content) :global(.post-project-photos) figcaption {
+  margin-block: 1rem;
+  font-weight: bold;
+}
+.page :global(#main-content) :global(.post-fundraising-photos) > div,
+.page :global(#main-content) :global(.post-project-photos) figure > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: center;
+  gap: 1rem;
+}
+.page
+  :global(#main-content)
+  :is(:global(.post-project-photos), :global(.post-fundraising-photos))
+  img {
+  max-height: 22rem;
+  object-fit: contain;
+  margin-inline: auto;
+}
+.page :global(#main-content) :global(.post-fundraising-photos) :global(.et_pb_image) {
+  margin: 0 !important;
+}
+.page :global(#main-content) :global(.post-contact-row) {
+  width: 100% !important;
+  margin: 0 !important;
+}
+.page :global(.page-project--post-64-calendar) :global(.et_pb_code_0) {
+  min-height: 0 !important;
+}
+
+/* Preserve numbering in clauses, instructions and continued FAQ lists.
+   Single heading wrappers and navigation lists keep their source styling. */
+.page :global(#main-content) :is(ol[start], ol:has(> li + li)) {
+  list-style: decimal outside;
+  margin-block: 0.75em;
+  padding-inline-start: 2em;
+}
+.page :global(#main-content) :is(ol[start], ol:has(> li + li)) > li {
+  display: list-item;
+  list-style-type: decimal;
+  padding-inline-start: 0.25em;
+  margin-block-end: 0.35em;
+}
+
+/* Divi's empty code module contributes -86px before the home title's 15px
+   top margin. On phones that offset hides the first line under the header. */
+@media (min-width: 981px) {
+  .page :global(.page-home) :global(.et_pb_column_0) > :global(.et_pb_text_0:first-child) {
+    margin-top: calc(15px - 86px) !important;
+  }
+}
+
+/* Retain the source photographs and darken only the area behind the home title. */
+.page :global(.page-home) :global(#main-content) :global(.et_pb_column_0) h1 {
+  background-color: rgb(0 0 0 / 24%);
+  box-shadow: 0 0 0.25em 0.12em rgb(0 0 0 / 24%);
+}
+.page
+  :global(#page-container)
+  :global(#main-content)
+  :is(:global(#post-987525382), :global(#post-987542491), :global(#post-987525352))
+  :global(.et_pb_section_1)
+  :global(.et_pb_text_1)
+  :is(p, strong) {
+  color: #fff !important;
+}
+
+/* Keep the published CTA colors on the light panels where the original
+   transparent hover state lost its white text. */
+.page
+  :global(#page-container)
+  :global(#main-content)
+  :is(
+    :global(#post-987525342),
+    :global(#post-987525340),
+    :global(#post-987525344),
+    :global(#post-987534152),
+    :global(#post-987534023)
+  )
+  a:global(.et_pb_button):hover {
+  color: #fff !important;
+  background-color: #bf0a30 !important;
+  border-color: #002868 !important;
+}
+.page :global(#main-content) :global(#post-987525309) :global(.et_pb_image_24) img,
+.page :global(#main-content) :global(.page-afn-article-50th-arc) :global(.et_pb_image_2) img,
+.page :global(.page-afn-article-50th-arc) :global(#main-content) :global(.et_pb_image_2) img,
+.page :global(#main-content) :global(#post-987520718) :global(.et_pb_image_29) img {
+  height: auto !important;
+  min-height: 0 !important;
+}
+
+.page :global(#main-content) :global(#post-987531720) :global(.et_pb_image_3) {
+  margin-inline-end: 0 !important;
+}
+.page :global(.page-what-we-do) :global(#main-content) :global(.et_pb_text_15) {
+  margin-inline-end: 0 !important;
+  margin-inline-start: min(6vw, 75px) !important;
+}
+
+/* A listing's desktop column can be narrower than the full phone layout.
+   Size only affected headlines against the space inside their module. */
+.index :global(#main-content) :global(.post-index-fit) {
+  container-type: inline-size;
+}
+.index
+  :global(#page-container)
+  :global(#main-content)
+  :global(.post-index-fit)
+  :is(h2, h3, h4, h5, h6) {
+  line-height: 1.22 !important;
+  letter-spacing: normal !important;
+  text-wrap: balance;
+}
+@container (max-width: 27rem) {
+  .index
+    :global(#page-container)
+    :global(#main-content)
+    :global(.post-index-fit)
+    :is(h2, h3, h4, h5, h6) {
+    font-size: clamp(1rem, 10cqi, 2.5rem) !important;
+  }
+}
+.index :global(#main-content) :global(.et_pb_button_wrapper) :global(a.et_pb_promo_button) {
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+}
+@media (min-width: 981px) and (max-width: 1280px) {
+  .index
+    :global(#page-container)
+    :global(#main-content)
+    :global(.et_pb_button_wrapper)
+    :global(a.et_pb_promo_button):is(:link, :visited, :focus, :hover) {
+    letter-spacing: normal !important;
+    padding-inline: 0.4rem !important;
+    min-inline-size: 0;
+  }
+  .index :global(#main-content) :global(.post-action) a {
+    padding-inline: 0.45rem;
+    font-size: 1rem;
+  }
+  .index
+    :global(#main-content)
+    :is(
+      :global(.post-action.post-archive-note),
+      :global(.et_pb_row_inner:has(.post-action.post-archive-note))
+    ) {
+    padding-inline: 0.25rem !important;
+    margin-inline: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+}
+
+/* Keep the original partner mark at its native size. */
+.page
+  :global(.page-who-we-are--our-partnerships)
+  :global(#main-content)
+  :global(.et_pb_image_14)
+  img {
+  max-width: min(100%, 82px) !important;
+  height: auto !important;
+}
+.page
+  :global(.page-who-we-are--our-leadership)
+  :global(#main-content)
+  :global(.et_pb_blurb_1)
+  :global(.et_pb_module_header) {
+  letter-spacing: normal !important;
+  line-height: 1.25 !important;
+  text-wrap: balance;
+}
+.page
+  :global(.page-support-veterans--planned-giving)
+  :global(#main-content)
+  :global(.et_pb_blurb_0)
+  :global(.et_pb_module_header) {
+  text-decoration: none;
+}
+.page
+  :global(.page-support-veterans--planned-giving)
+  :global(#main-content)
+  :global(.et_pb_blurb)
+  a {
+  text-decoration: underline;
+}
+
+/* The press listings contain these same article modules in narrower columns. */
+@media (min-width: 981px) and (max-width: 1150px) {
+  .page :global(#main-content) :global(#post-987520687) :global(.et_pb_heading_6) h3 {
+    font-size: 3rem;
+    line-height: 1.2;
+  }
+  .page :global(#main-content) :global(#post-987520645) :global(.et_pb_heading_10) h4 {
+    font-size: 1rem;
+    letter-spacing: normal;
+    line-height: 1.3;
+  }
+  .page :global(#main-content) :global(#post-987519828) :global(.post-action) a {
+    padding-inline: 0.4rem;
+    font-size: 1rem;
+  }
+}
+
+/* Keep the volunteers' photograph inside its original narrow column. */
+.page :global(.page-how-we-can-help) :global(#main-content) :global(.et_pb_image_21) {
+  max-width: 100% !important;
+}
+
+/* Divi slider controls. The live site shows the arrows on hover; keyboard focus
+   shows them the same way. The position is announced, not shown. */
+.page :global(.post-carousel-status) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.page :global(.et_pb_slider:focus-within .et-pb-arrow-prev) {
+  left: 22px;
+  opacity: 1;
+}
+.page :global(.et_pb_slider:focus-within .et-pb-arrow-next) {
+  right: 22px;
+  opacity: 1;
+}
+.page :global(.et-pb-slider-arrows a:focus-visible),
+.page :global(.et-pb-controllers a:focus-visible) {
+  outline: 3px solid #002868;
+  outline-offset: 2px;
+}
+
+/* Divi's rules for single posts without a body template (:not(.et-tb-has-body)),
+   which the page sheets left out: rows outside a coloured section fill the text
+   column, and a full-width post's sections run the width of the window. */
+.page
+  :global(.et_pb_pagebuilder_layout.single-post.et_right_sidebar)
+  :global(.et_pb_section):not(:global(.et_pb_with_background))
+  > :global(.et_pb_row) {
+  width: 100%;
+}
+.page
+  :global(.et_pb_pagebuilder_layout.single.et_full_width_page)
+  :global(#main-content)
+  :global(.container) {
+  width: 100%;
+  max-width: 100%;
+  padding-top: 0;
+}
+.page
+  :global(.et_pb_pagebuilder_layout.single.et_full_width_page)
+  :global(#main-content)
+  :global(.et_post_meta_wrapper) {
+  width: 80%;
+  max-width: 1080px;
+  margin: auto;
+  padding-top: 6%;
+}
+.page
+  :global(.et_pb_pagebuilder_layout.single.et_full_width_page)
+  :global(#main-content)
+  :global(.et_post_meta_wrapper):last-of-type {
+  padding-top: 0;
+}
+
+/* WordPress shows these lead photos, on the newest listing pages and on the posts
+   themselves, in its 1080x675 crop. */
+.page :global(#main-content) img:global(.post-lead-crop) {
+  aspect-ratio: 1080 / 675 !important;
+  object-fit: cover;
+}
+
+/* The two posts with a published visitor comment, as WordPress shows it (measured
+   2026-12-22), without the comment form or the visitors' Gravatar pictures. */
+.page :global(#comment-wrap) {
+  padding-top: 75px;
+}
+.page :global(#comment-wrap) h2 {
+  padding-bottom: 10px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.page :global(#comment-wrap) ol {
+  margin: 0;
+  padding: 0 0 23px;
+  list-style: none;
+}
+.page :global(#comment-wrap) :global(.comment_postinfo) {
+  padding: 0;
+}
+.page :global(#main-content) :global(#comment-wrap) :is(:global(.fn), :global(.fn) a) {
+  color: black;
+  font-size: 16px;
+  font-weight: 700;
+}

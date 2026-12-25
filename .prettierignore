@@ -30,3 +30,5 @@ playwright-report
 .DS_Store
 *.pem
 DEPENDABOT.md
+# Frozen public article fragments retain WordPress whitespace.
+src/data/post-64/*.html

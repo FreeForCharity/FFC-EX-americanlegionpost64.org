@@ -65,6 +65,25 @@ export default defineConfig({
     baseURL: 'http://localhost:3000',
     // Collect trace when retrying the failed test
     trace: 'on-first-retry',
+    // Once the Post's Mailchimp sign-up form is set, Post 64 pages show the
+    // newsletter pop-up. The Bloom plugin's own cookie marks the test visitor as
+    // signed up so it stays out of other checks; tests/post-64-newsletter.spec.ts
+    // starts without it.
+    storageState: {
+      cookies: [
+        {
+          name: 'et_bloom_subscribed_to_optin_29d31dd9d1c',
+          value: 'true',
+          domain: 'localhost',
+          path: '/',
+          expires: -1,
+          httpOnly: false,
+          secure: false,
+          sameSite: 'Lax',
+        },
+      ],
+      origins: [],
+    },
   },
 
   // Configure projects for different browsers
@@ -84,8 +103,12 @@ export default defineConfig({
 
   // Run local dev server before starting the tests
   webServer: {
-    command: 'pnpm run preview',
-    url: 'http://localhost:3000',
+    // serve-handler treats a project directory ending in .org as a file.
+    // Serve its real index.html instead of passing a directory listing to tests.
+    command: process.env.NEXT_PUBLIC_BASE_PATH?.includes('.')
+      ? 'python3 -m http.server 3000 --bind 127.0.0.1 --directory out'
+      : 'pnpm run preview',
+    url: 'http://localhost:3000' + (process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,
   },

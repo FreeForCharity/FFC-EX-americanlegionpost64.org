@@ -1,16 +1,19 @@
+import { socialMetadata } from '@/lib/post-64-previews'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { PageHeader, PageBody } from '@/components/ui/page-shell'
 
 export const metadata: Metadata = {
   title: 'History',
   description:
     'A brief history of The American Legion and Post 64 in Ahwatukee — from 1919 through today, serving three generations of veterans.',
-  alternates: { canonical: '/history' },
+  alternates: { canonical: '/history/' },
+  ...socialMetadata('/history/', '/project/post-history/'),
 }
 
 export default function HistoryPage() {
   return (
-    <>
+    <main>
       <PageHeader
         eyebrow="Our Heritage"
         title="A Century of Service"
@@ -63,6 +66,12 @@ export default function HistoryPage() {
             local youth, and stand ready when one of our own — or one of our neighbors — needs a
             hand.
           </p>
+          <Link
+            href="/who-we-are/our-organization"
+            className="inline-block mt-3 text-[#b71c1c] font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            Our Organization
+          </Link>
         </section>
 
         <section aria-labelledby="memorial">
@@ -75,6 +84,6 @@ export default function HistoryPage() {
           </p>
         </section>
       </PageBody>
-    </>
+    </main>
   )
 }

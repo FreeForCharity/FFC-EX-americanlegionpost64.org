@@ -32,7 +32,7 @@ export const postInfo = {
     business: 'Members’ Business Meeting — 3rd Wednesday of each month at 4:30 PM',
     executive: 'Executive Committee — 2nd Wednesday of each month at 4:00 PM',
   },
-  email: 'ahwatukeeamericanlegion@gmail.com',
+  email: 'admin@americanlegionpost64.org',
   externalLinks: {
     wpHome: 'https://americanlegionpost64.org',
     nationalLegion: 'https://www.legion.org',

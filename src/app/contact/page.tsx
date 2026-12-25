@@ -1,3 +1,5 @@
+import Link from 'next/link'
+import { socialMetadata } from '@/lib/post-64-previews'
 import type { Metadata } from 'next'
 import { Mail, Phone, MapPin, Send } from 'lucide-react'
 import { PageHeader, PageBody } from '@/components/ui/page-shell'
@@ -7,37 +9,49 @@ export const metadata: Metadata = {
   title: 'Contact Us',
   description:
     'Get in touch with American Legion Post 64 in Ahwatukee, Phoenix. Reach the Commander, the Veteran Service Officer, or send us an email.',
-  alternates: { canonical: '/contact' },
+  alternates: { canonical: '/contact/' },
+  ...socialMetadata('/contact/', '/who-we-are/contact-us/'),
 }
 
-// We pre-fill an email rather than embed a WordPress form. Microsoft Forms
-// is our preferred destination once the Post confirms a tenant URL — the
-// link can be swapped in here without touching the rest of the page.
+// Keep the established email draft independent of any form provider.
 const CONTACT_SUBJECT = 'Hello from americanlegionpost64.org'
-const CONTACT_BODY =
-  'Hello Post 64,%0D%0A%0D%0A%5BYour message here%5D%0D%0A%0D%0AName:%0D%0APreferred reply method (email / phone):%0D%0A%0D%0AThank you.'
+const CONTACT_BODY = [
+  'Hello Post 64,',
+  '',
+  '[Your message here]',
+  '',
+  'Name:',
+  'Preferred reply method (email / phone):',
+  '',
+  'Thank you.',
+].join('\r\n')
 
 const contactMailto =
   `mailto:${postInfo.email}` +
   `?subject=${encodeURIComponent(CONTACT_SUBJECT)}` +
-  `&body=${CONTACT_BODY}`
+  `&body=${encodeURIComponent(CONTACT_BODY)}`
 
 export default function ContactPage() {
   return (
-    <>
+    <main>
       <PageHeader
         eyebrow="Get in Touch"
         title="Contact Post 64"
         intro="Whether you are a veteran seeking assistance, a community partner, or a neighbor wanting to help, we would love to hear from you."
       />
       <PageBody>
+        <p>
+          <Link className="underline font-bold text-[#8b1024]" href="/who-we-are/contact-us/">
+            Post 64 contact details
+          </Link>
+        </p>
         <section aria-labelledby="email-section">
           <h2 id="email-section" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
             Email Us
           </h2>
           <p>
-            Click below to open a pre-filled message in your default mail application. The note goes
-            directly to the Post 64 inbox and will be answered by an officer.
+            Click below to open a pre-filled message in your default mail application. Review it
+            before you send it.
           </p>
           <p>
             <a
@@ -76,7 +90,7 @@ export default function ContactPage() {
                 </p>
                 <p className="text-lg font-bold text-[#0a2647]">{p.name}</p>
                 <a
-                  href={`tel:${p.tel}`}
+                  href={`tel:+${p.tel}`}
                   className="inline-flex items-center gap-2 text-[#0a2647] hover:text-[#b71c1c] font-semibold mt-1"
                 >
                   <Phone className="w-4 h-4" aria-hidden="true" /> {p.phone}
@@ -93,7 +107,11 @@ export default function ContactPage() {
           <p>
             Post 64 meets at the Ahwatukee Recreation Center. Members’ Business Meetings are held
             the 3rd Wednesday of each month at 4:30 PM, and the Executive Committee meets the 2nd
-            Wednesday at 4:00 PM. Guests are welcome — please call ahead so we can introduce you.
+            Wednesday at 4:00 PM. See the{' '}
+            <Link className="underline" href="/calendar/">
+              calendar
+            </Link>{' '}
+            for dates and exceptions.
           </p>
           <a
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -114,30 +132,7 @@ export default function ContactPage() {
             </address>
           </a>
         </section>
-
-        <section aria-labelledby="response-section">
-          <h2 id="response-section" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
-            What to Expect
-          </h2>
-          <ul className="list-disc pl-6 space-y-1">
-            <li>
-              Email replies typically arrive within two business days. Calls are returned during
-              normal hours.
-            </li>
-            <li>
-              Veteran-services requests (claims help, ride coordination, benefits questions) are
-              best directed to the Veteran Service Officer above.
-            </li>
-            <li>For media inquiries or sponsorships, please contact the Commander.</li>
-          </ul>
-        </section>
-
-        <p className="text-xs text-gray-500 border-t border-gray-200 pt-4">
-          Post 64 is preparing to publish a Microsoft Forms intake to streamline contact submissions
-          across categories. Once that form is live, this page will link to it directly. Until then,
-          email and phone are the official channels.
-        </p>
       </PageBody>
-    </>
+    </main>
   )
 }

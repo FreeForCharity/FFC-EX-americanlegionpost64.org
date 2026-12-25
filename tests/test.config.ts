@@ -68,10 +68,10 @@ export const testConfig = {
    * Used in: tests/copyright.spec.ts
    */
   copyright: {
-    text: 'American Legion Post 64',
-    searchText: 'American Legion Post 64',
-    linkUrl: 'https://freeforcharity.org',
-    linkText: 'Free For Charity',
+    text: 'The American Legion, Ahwatukee Post 64.',
+    searchText: 'Ahwatukee Post 64',
+    linkUrl: 'https://www.freeforcharity.org',
+    linkText: 'Managed By FreeForCharity.org',
   },
 
   /**
