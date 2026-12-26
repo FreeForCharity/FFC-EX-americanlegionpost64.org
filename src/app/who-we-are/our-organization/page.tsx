@@ -177,9 +177,7 @@ export default function OrganizationPage() {
           <h2>Contact Information:</h2>
           <p>American Legion Post 64 – Ahwatukee, AZ</p>
           <p>
-            Phone: <a href="tel:+19288300085">928-830-0085</a>
-            <br />
-            call/msg
+            Phone: <a href="tel:+14807577779">(480) 757-7779</a>
           </p>
           <p>
             Email:{' '}
@@ -192,24 +190,6 @@ export default function OrganizationPage() {
             Stay informed about upcoming meetings, community projects, and veteran resources by
             following us on social media:
           </p>
-          <ul>
-            <li>Facebook: facebook.com/AmericanLegionPost64</li>
-            <li>
-              Instagram:
-              <br />
-              instagram.com/AmericanLegionPost64
-            </li>
-            <li>
-              Twitter/X:
-              <br />
-              twitter.com/ALPost64
-            </li>
-            <li>
-              LinkedIn:
-              <br />
-              linkedin.com/company/american-legion-post-64
-            </li>
-          </ul>
           <SocialLinks />
         </section>
       </div>
