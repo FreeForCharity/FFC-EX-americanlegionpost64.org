@@ -1816,7 +1816,7 @@
 .page
   :global(.page-how-we-can-help--post-resources)
   :global(#main-content)
-  :is(:global(.et_pb_text_10), :global(.et_pb_text_11), :global(.et_pb_text_17))
+  :global(.et_pb_text_17)
   :is(h2, h3, p, li, a, strong, b),
 .page :global(#main-content) :global(.post-locations) :is(li, a, strong) {
   text-shadow: none !important;
