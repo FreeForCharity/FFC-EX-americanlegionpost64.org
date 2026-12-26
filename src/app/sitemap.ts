@@ -7,7 +7,7 @@ export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://americanlegionpost64.org'
-  const now = new Date()
+  const published = new Map(pages.filter(({ date }) => date).map(({ path, date }) => [path, date]))
   const staticRoutes = [
     '/',
     '/about',
@@ -28,14 +28,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/privacy-policy',
     '/sitemap',
   ]
+  // Only a date the Post published. Stamping every page with the build's date tells
+  // search engines that all of them changed, so they learn to ignore it.
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((path) => ({
     url: `${baseUrl}${path.endsWith('/') ? path : path + '/'}`,
-    lastModified: now,
+    ...(published.has(path) && { lastModified: new Date(published.get(path)!) }),
     changeFrequency: 'monthly' as const,
     priority: path === '/' ? 1 : 0.7,
   }))
 
-  const newsEntries: MetadataRoute.Sitemap = newsPosts.map((post) => ({
+  // A story that retells one of the pages above names that page as its canonical address.
+  const originals = newsPosts.filter((post) => !post.sourceUrl)
+  const newsEntries: MetadataRoute.Sitemap = originals.map((post) => ({
     url: `${baseUrl}/news/${post.slug}/`,
     lastModified: new Date(post.date),
     changeFrequency: 'yearly' as const,

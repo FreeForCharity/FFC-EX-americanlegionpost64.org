@@ -67,7 +67,7 @@ or go <a href="#top">back to the top</a>. Typing javascript: or onclick= in pros
 <p><a href="/memorial-wall/">Memorial Wall</a></p>
 <figure><img src="/wp-content/uploads/2024/10/flag.jpg" alt="Flag" width="300" height="200" loading="lazy">
 <figcaption>Flag</figcaption></figure>
-<iframe src="https://www.youtube.com/embed/abc?feature=oembed" title="Video" allowfullscreen></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/abc?feature=oembed" title="Video" allowfullscreen></iframe>
 <div class="post-wordpress-form" data-wordpress-form="987530557" aria-label="Contact form"></div>
 </article>`
 
@@ -84,7 +84,7 @@ test.each(['', '/FFC-EX-americanlegionpost64.org'])(
     expect(article).toContain('href="mailto:admin@americanlegionpost64.org"')
     expect(article).toContain('href="tel:+14807577779"')
     expect(article).toContain('href="#top"')
-    expect(article).toContain('src="https://www.youtube.com/embed/abc?feature=oembed"')
+    expect(article).toContain('src="https://www.youtube-nocookie.com/embed/abc?feature=oembed"')
     expect(article).toContain('data-wordpress-form="987530557"')
   }
 )
