@@ -3,10 +3,11 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 
-// Environment variables for tracking IDs (replace with actual values)
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-XXXXXXXXXX'
-const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || 'XXXXXXXXXXXXXXX'
-const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || 'XXXXXXXXXX'
+// The separately configured GTM bootstrap remains in the site layout.
+// Optional trackers need both consent and a real, configured public identifier.
+const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim()
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim()
+const CLARITY_PROJECT_ID = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID?.trim()
 
 // Define type for GTM dataLayer events
 interface DataLayerEvent {
@@ -18,7 +19,7 @@ interface DataLayerEvent {
 declare global {
   interface Window {
     dataLayer: DataLayerEvent[]
-    openCookiePreferences?: () => void
+    openCookiePreferences?: (trigger?: HTMLElement) => void
   }
 }
 
@@ -40,10 +41,16 @@ export default function CookieConsent() {
   })
   const [savedPreferencesBackup, setSavedPreferencesBackup] =
     useState<CookiePreferences>(preferences)
-  const modalRef = useRef<HTMLDivElement>(null)
+  const modalRef = useRef<HTMLDialogElement>(null)
   const previousFocusRef = useRef<HTMLElement | null>(null)
 
   const loadGoogleAnalytics = useCallback(() => {
+    if (
+      !GA_MEASUREMENT_ID ||
+      !/^G-[a-z0-9]+$/i.test(GA_MEASUREMENT_ID) ||
+      /^G-X+$/i.test(GA_MEASUREMENT_ID)
+    )
+      return
     if (
       typeof window !== 'undefined' &&
       !document.querySelector('script[src*="googletagmanager.com/gtag"]')
@@ -70,6 +77,7 @@ export default function CookieConsent() {
   }, [])
 
   const loadMetaPixel = useCallback(() => {
+    if (!META_PIXEL_ID || !/^\d+$/.test(META_PIXEL_ID)) return
     if (typeof window !== 'undefined' && !document.querySelector('script[src*="fbevents.js"]')) {
       const fbScript = document.createElement('script')
       fbScript.textContent = `
@@ -98,6 +106,12 @@ export default function CookieConsent() {
   }, [])
 
   const loadMicrosoftClarity = useCallback(() => {
+    if (
+      !CLARITY_PROJECT_ID ||
+      !/^[a-z0-9]+$/i.test(CLARITY_PROJECT_ID) ||
+      /^X+$/i.test(CLARITY_PROJECT_ID)
+    )
+      return
     if (typeof window !== 'undefined' && !document.querySelector('script[src*="clarity.ms"]')) {
       const clarityScript = document.createElement('script')
       clarityScript.textContent = `
@@ -179,50 +193,47 @@ export default function CookieConsent() {
   )
 
   // Helper to load preferences from localStorage and update state
-  const loadPreferencesFromLocalStorage = useCallback(
-    (showBannerIfMissing = true) => {
-      try {
-        const consent = localStorage.getItem('cookie-consent')
-        if (!consent) {
-          if (showBannerIfMissing) setShowBanner(true)
-          return
-        }
-        let savedPreferences: CookiePreferences
-        try {
-          savedPreferences = JSON.parse(consent)
-        } catch {
-          if (showBannerIfMissing) setShowBanner(true)
-          return
-        }
-
-        // Validate the structure (functional is optional for backward compatibility)
-        if (
-          typeof savedPreferences === 'object' &&
-          savedPreferences !== null &&
-          typeof savedPreferences.necessary === 'boolean' &&
-          typeof savedPreferences.analytics === 'boolean' &&
-          typeof savedPreferences.marketing === 'boolean'
-        ) {
-          // Ensure functional is always true (for backward compatibility with old saved preferences)
-          // Create a new object to avoid mutation
-          const updatedPreferences: CookiePreferences = {
-            ...savedPreferences,
-            functional: true,
-          }
-          setPreferences(updatedPreferences)
-          setSavedPreferencesBackup(updatedPreferences)
-          applyConsent(updatedPreferences)
-        } else {
-          // Invalid data, show banner again
-          if (showBannerIfMissing) setShowBanner(true)
-        }
-      } catch {
-        // If localStorage is unavailable or data is corrupted, show banner
-        if (showBannerIfMissing) setShowBanner(true)
+  const loadPreferencesFromLocalStorage = useCallback(() => {
+    try {
+      const consent = localStorage.getItem('cookie-consent')
+      if (!consent) {
+        setShowBanner(true)
+        return
       }
-    },
-    [applyConsent]
-  )
+      let savedPreferences: CookiePreferences
+      try {
+        savedPreferences = JSON.parse(consent)
+      } catch {
+        setShowBanner(true)
+        return
+      }
+
+      // Validate the structure (functional is optional for backward compatibility)
+      if (
+        typeof savedPreferences === 'object' &&
+        savedPreferences !== null &&
+        typeof savedPreferences.necessary === 'boolean' &&
+        typeof savedPreferences.analytics === 'boolean' &&
+        typeof savedPreferences.marketing === 'boolean'
+      ) {
+        // Ensure functional is always true (for backward compatibility with old saved preferences)
+        // Create a new object to avoid mutation
+        const updatedPreferences: CookiePreferences = {
+          ...savedPreferences,
+          functional: true,
+        }
+        setPreferences(updatedPreferences)
+        setSavedPreferencesBackup(updatedPreferences)
+        applyConsent(updatedPreferences)
+      } else {
+        // Invalid data, show banner again
+        setShowBanner(true)
+      }
+    } catch {
+      // If localStorage is unavailable or data is corrupted, show banner
+      setShowBanner(true)
+    }
+  }, [applyConsent])
 
   const handleCancelPreferences = useCallback(() => {
     // Restore the backed-up preferences
@@ -230,56 +241,37 @@ export default function CookieConsent() {
     setShowPreferences(false)
   }, [savedPreferencesBackup])
 
-  // Initialize state from localStorage on mount - this is the correct pattern for hydration
+  const openPreferences = useCallback((trigger?: HTMLElement) => {
+    previousFocusRef.current = trigger ?? (document.activeElement as HTMLElement)
+    setShowPreferences(true)
+  }, [])
+
   useEffect(() => {
-    // Expose method to window for reopening preferences from other components
-    window.openCookiePreferences = () => {
-      setShowBanner(true)
-      setShowPreferences(true)
-      loadPreferencesFromLocalStorage(false)
-    }
-
-    // Check if user has already made a choice with error handling
+    window.openCookiePreferences = openPreferences
+    // Load consent on mount only. Reopening the dialog does not grant consent again.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    loadPreferencesFromLocalStorage(true)
-
-    // Cleanup function to remove the window method
+    loadPreferencesFromLocalStorage()
     return () => {
       delete window.openCookiePreferences
     }
-  }, [loadPreferencesFromLocalStorage])
+  }, [loadPreferencesFromLocalStorage, openPreferences])
 
-  // Focus management for modal
   useEffect(() => {
-    if (showPreferences && modalRef.current) {
-      // Store the previously focused element
-      previousFocusRef.current = document.activeElement as HTMLElement
-
-      // Focus the first focusable element in the modal
-      const focusableElements = modalRef.current.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-      )
-      if (focusableElements.length > 0) {
-        ;(focusableElements[0] as HTMLElement).focus()
-      }
-
-      // Handle Escape key
-      const handleEscape = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') {
-          handleCancelPreferences()
-        }
-      }
-      document.addEventListener('keydown', handleEscape)
-
-      return () => {
-        document.removeEventListener('keydown', handleEscape)
-        // Restore focus when modal closes
-        if (previousFocusRef.current) {
-          previousFocusRef.current.focus()
-        }
-      }
+    const dialog = modalRef.current
+    if (!showPreferences || !dialog) return
+    // showModal makes the rest of the page inert, including the sticky banner.
+    const launcher = previousFocusRef.current
+    dialog.showModal()
+    dialog.querySelector<HTMLInputElement>('input:enabled')?.focus()
+    return () => {
+      dialog.close()
+      // Saving on the first visit removes the banner. The footer remains available.
+      const target = launcher?.isConnected
+        ? launcher
+        : document.querySelector<HTMLElement>('footer [data-cookie-preferences]')
+      target?.focus()
     }
-  }, [showPreferences, handleCancelPreferences])
+  }, [showPreferences])
 
   const handleAcceptAll = () => {
     const allAccepted: CookiePreferences = {
@@ -336,202 +328,205 @@ export default function CookieConsent() {
     setShowPreferences(false)
   }
 
-  const handleShowPreferences = () => {
-    // Backup current preferences in case user cancels
-    setSavedPreferencesBackup(preferences)
-    setShowPreferences(true)
-  }
-
-  if (!showBanner) {
-    return null
-  }
-
-  if (showPreferences) {
-    return (
-      <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="cookie-preferences-title"
-        onClick={(e) => {
-          // Only close if clicking the overlay itself, not the modal content
-          if (e.target === e.currentTarget) {
-            handleCancelPreferences()
-          }
-        }}
-      >
-        <div
-          ref={modalRef}
-          className="bg-white rounded-lg shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-        >
-          <div className="p-6">
-            <h2 id="cookie-preferences-title" className="text-2xl font-bold text-gray-900 mb-4">
-              Cookie Preferences
-            </h2>
-            <p className="text-gray-600 mb-6">
-              We use cookies to enhance your browsing experience and analyze our traffic. You can
-              choose which types of cookies you allow.
-            </p>
-
-            {/* Necessary Cookies */}
-            <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-semibold text-gray-900">Necessary Cookies</h3>
-                <div className="flex items-center">
-                  <input
-                    type="checkbox"
-                    checked={preferences.necessary}
-                    disabled
-                    className="w-5 h-5 text-blue-600 bg-gray-300 rounded cursor-not-allowed"
-                  />
-                  <span className="ml-2 text-sm text-gray-500">Always Active</span>
-                </div>
-              </div>
-              <p className="text-sm text-gray-600">
-                These cookies are essential for the website to function properly. They enable basic
-                features like page navigation and access to secure areas. The website cannot
-                function properly without these cookies.
-              </p>
-            </div>
-
-            {/* Functional Cookies */}
-            <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-semibold text-gray-900">Functional Cookies</h3>
-                <div className="flex items-center">
-                  <input
-                    type="checkbox"
-                    checked={preferences.functional}
-                    disabled
-                    className="w-5 h-5 text-blue-600 bg-gray-300 rounded cursor-not-allowed"
-                  />
-                  <span className="ml-2 text-sm text-gray-500">Always Active</span>
-                </div>
-              </div>
-              <p className="text-sm text-gray-600 mb-2">
-                These cookies enable enhanced functionality and features that are essential for our
-                core services. This includes our donation processing and application form systems
-                which require cookies to function properly.
-              </p>
-              <p className="text-xs text-gray-500">
-                Services: Zeffy (Donation Processing), Microsoft Forms (Application Forms - may
-                include HubSpot analytics)
-              </p>
-            </div>
-
-            {/* Analytics Cookies */}
-            <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-semibold text-gray-900">Analytics Cookies</h3>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={preferences.analytics}
-                    onChange={(e) =>
-                      setPreferences({ ...preferences, analytics: e.target.checked })
-                    }
-                    className="sr-only peer"
-                    aria-label="Enable analytics cookies"
-                  />
-                  <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-              <p className="text-sm text-gray-600 mb-2">
-                These cookies help us understand how visitors interact with our website by
-                collecting and reporting information anonymously. We use Google Analytics and
-                Microsoft Clarity.
-              </p>
-              <p className="text-xs text-gray-500">Services: Google Analytics, Microsoft Clarity</p>
-            </div>
-
-            {/* Marketing Cookies */}
-            <div className="mb-6 p-4 bg-gray-50 rounded-lg">
-              <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-semibold text-gray-900">Marketing Cookies</h3>
-                <label className="relative inline-flex items-center cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={preferences.marketing}
-                    onChange={(e) =>
-                      setPreferences({ ...preferences, marketing: e.target.checked })
-                    }
-                    className="sr-only peer"
-                    aria-label="Enable marketing cookies"
-                  />
-                  <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                </label>
-              </div>
-              <p className="text-sm text-gray-600 mb-2">
-                These cookies are used to track visitors across websites. The intention is to
-                display ads that are relevant and engaging for the individual user.
-              </p>
-              <p className="text-xs text-gray-500">Services: Meta Pixel (Facebook)</p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-3 mt-6">
-              <button
-                onClick={handleSavePreferences}
-                className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-              >
-                Save Preferences
-              </button>
-              <button
-                onClick={handleCancelPreferences}
-                className="flex-1 px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    )
-  }
+  if (!showBanner && !showPreferences) return null
 
   return (
-    <div
-      className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t-2 border-gray-200 shadow-2xl"
-      role="region"
-      aria-label="Cookie consent notice"
-    >
-      <div className="max-w-7xl mx-auto p-4 sm:p-6">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex-1">
-            <h3 className="text-lg font-bold text-gray-900 mb-2">We Value Your Privacy</h3>
-            <p className="text-sm text-gray-600 mb-3">
-              We use cookies to improve your experience on our site, analyze traffic, and enable
-              certain features. By clicking &quot;Accept All&quot;, you consent to our use of
-              cookies for analytics and marketing purposes. You can manage your preferences or
-              decline non-essential cookies.
-            </p>
-            <div className="flex items-center gap-4 text-xs text-gray-500">
-              <Link href="/privacy-policy" className="text-blue-600 hover:underline">
-                Privacy Policy
-              </Link>
+    <>
+      {showPreferences && (
+        <dialog
+          ref={modalRef}
+          id="cookie-preferences"
+          className="fixed inset-0 m-0 h-dvh w-screen max-w-none max-h-none open:flex items-center justify-center bg-black/50 p-4 backdrop:bg-transparent"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cookie-preferences-title"
+          onCancel={(event) => {
+            event.preventDefault()
+            handleCancelPreferences()
+          }}
+          onKeyDown={(event) => {
+            if (event.key !== 'Tab') return
+            const controls = event.currentTarget.querySelectorAll<HTMLElement>(
+              'input:enabled, button:enabled, a[href]'
+            )
+            const first = controls[0]
+            const last = controls[controls.length - 1]
+            if (event.shiftKey && event.target === first) {
+              event.preventDefault()
+              last.focus()
+            } else if (!event.shiftKey && event.target === last) {
+              event.preventDefault()
+              first.focus()
+            }
+          }}
+          onClick={(e) => {
+            // Only close if clicking the overlay itself, not the modal content
+            if (e.target === e.currentTarget) {
+              handleCancelPreferences()
+            }
+          }}
+        >
+          <div className="bg-white rounded-lg shadow-2xl max-w-2xl w-full max-h-[90dvh] overflow-y-auto overscroll-contain">
+            <div className="p-6">
+              <h2 id="cookie-preferences-title" className="text-2xl font-bold text-gray-900 mb-4">
+                Cookie Preferences
+              </h2>
+              <p className="text-gray-600 mb-6">
+                Choose whether to allow optional analytics or marketing. You can change your choices
+                from Cookie preferences in the footer.
+              </p>
+
+              {/* Necessary Cookies */}
+              <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-lg font-semibold text-gray-900">Necessary Cookies</h3>
+                  <div className="flex items-center">
+                    <input
+                      type="checkbox"
+                      checked={preferences.necessary}
+                      aria-label="Necessary cookies"
+                      disabled
+                      className="w-5 h-5 text-blue-600 bg-gray-300 rounded cursor-not-allowed"
+                    />
+                    <span className="ml-2 text-sm text-gray-600">Always Active</span>
+                  </div>
+                </div>
+                <p className="text-sm text-gray-600">
+                  We save your choices in this browser so the site remembers your cookie
+                  preferences.
+                </p>
+              </div>
+
+              {/* Functional Cookies */}
+              <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-lg font-semibold text-gray-900">Functional Cookies</h3>
+                  <div className="flex items-center">
+                    <input
+                      type="checkbox"
+                      checked={preferences.functional}
+                      aria-label="Functional cookies"
+                      disabled
+                      className="w-5 h-5 text-blue-600 bg-gray-300 rounded cursor-not-allowed"
+                    />
+                    <span className="ml-2 text-sm text-gray-600">Always Active</span>
+                  </div>
+                </div>
+                <p className="text-sm text-gray-600 mb-2">
+                  Embedded services may use cookies to display the public calendar, play videos and
+                  open specific campaigns.
+                </p>
+                <p className="text-xs text-gray-600">These include Outlook, YouTube and Zeffy.</p>
+              </div>
+
+              {/* Analytics Cookies */}
+              <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-lg font-semibold text-gray-900">Analytics Cookies</h3>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={preferences.analytics}
+                      onChange={(e) =>
+                        setPreferences({ ...preferences, analytics: e.target.checked })
+                      }
+                      className="sr-only peer"
+                      aria-label="Enable analytics cookies"
+                    />
+                    <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  </label>
+                </div>
+                <p className="text-sm text-gray-600 mb-2">
+                  Allow optional analytics tools to measure how visitors use the site.
+                </p>
+              </div>
+
+              {/* Marketing Cookies */}
+              <div className="mb-6 p-4 bg-gray-50 rounded-lg">
+                <div className="flex items-center justify-between mb-2">
+                  <h3 className="text-lg font-semibold text-gray-900">Marketing Cookies</h3>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={preferences.marketing}
+                      onChange={(e) =>
+                        setPreferences({ ...preferences, marketing: e.target.checked })
+                      }
+                      className="sr-only peer"
+                      aria-label="Enable marketing cookies"
+                    />
+                    <div className="w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-700 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  </label>
+                </div>
+                <p className="text-sm text-gray-600 mb-2">
+                  Allow optional marketing tools to measure visits and show relevant ads.
+                </p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3 mt-6">
+                <button
+                  onClick={handleSavePreferences}
+                  className="flex-1 px-6 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                >
+                  Save Preferences
+                </button>
+                <button
+                  onClick={handleCancelPreferences}
+                  className="flex-1 px-6 py-3 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors"
+                >
+                  Cancel
+                </button>
+              </div>
             </div>
           </div>
-          <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
-            <button
-              onClick={handleDeclineAll}
-              className="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-sm whitespace-nowrap"
-            >
-              Decline All
-            </button>
-            <button
-              onClick={handleShowPreferences}
-              className="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-sm whitespace-nowrap"
-            >
-              Customize
-            </button>
-            <button
-              onClick={handleAcceptAll}
-              className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm whitespace-nowrap"
-            >
-              Accept All
-            </button>
+        </dialog>
+      )}
+      {showBanner && (
+        <div
+          id="cookie-banner"
+          className="sticky bottom-0 z-50 bg-white border-t-2 border-gray-200 shadow-2xl"
+          role="region"
+          aria-label="Cookie consent notice"
+        >
+          <div className="max-w-7xl mx-auto p-4 sm:p-6">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div className="flex-1">
+                <h3 className="text-lg font-bold text-gray-900 mb-2">We Value Your Privacy</h3>
+                <p className="text-sm text-gray-600 mb-3">
+                  We save your cookie preferences in this browser. Accept All allows optional
+                  analytics and marketing. Decline All keeps only necessary and functional cookies.
+                </p>
+                <div className="flex items-center gap-4 text-xs text-gray-600">
+                  <Link href="/privacy-policy" className="text-blue-600 hover:underline">
+                    Privacy Policy
+                  </Link>
+                </div>
+              </div>
+              <div className="flex flex-col min-[30rem]:flex-row gap-2 w-full md:w-auto">
+                <button
+                  onClick={handleDeclineAll}
+                  className="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-sm whitespace-nowrap"
+                >
+                  Decline All
+                </button>
+                <button
+                  aria-haspopup="dialog"
+                  onClick={(event) => openPreferences(event.currentTarget)}
+                  className="px-6 py-2.5 bg-gray-200 text-gray-700 rounded-lg font-semibold hover:bg-gray-300 transition-colors text-sm whitespace-nowrap"
+                >
+                  Customize
+                </button>
+                <button
+                  onClick={handleAcceptAll}
+                  className="px-6 py-2.5 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors text-sm whitespace-nowrap"
+                >
+                  Accept All
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+      )}
+    </>
   )
 }

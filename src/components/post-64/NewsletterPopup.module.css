@@ -1,0 +1,8 @@
+/* Bloom's stylesheet removes the outline from its Close control, and its fields
+   and button have only the browser's own. Show the keyboard's place on all of
+   them: navy, then white, so it is seen on the panel and on the dark overlay. */
+.modal :global(.et_bloom_form_container) :is(input, button, [role='button']):focus-visible {
+  outline: 3px solid #002868 !important;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px white !important;
+}

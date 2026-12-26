@@ -1,0 +1,710 @@
+[
+  {
+    "path": "/",
+    "id": 68,
+    "title": "Home",
+    "date": "2023-12-08T16:38:48"
+  },
+  {
+    "path": "/2019-boys-state/",
+    "id": 1051,
+    "title": "2019 Boys State",
+    "date": "2019-06-01T12:38:43"
+  },
+  {
+    "path": "/2019-june-executive-meeting/",
+    "id": 1060,
+    "title": "2019 June Executive Meeting",
+    "date": "2019-06-12T16:18:01"
+  },
+  {
+    "path": "/2681-2/",
+    "id": 2681,
+    "title": "Autumn Fest",
+    "date": "2023-10-14T01:40:20"
+  },
+  {
+    "path": "/4-20-street-clean-up-day/",
+    "id": 987517892,
+    "title": "4/20 Street Clean Up Day",
+    "date": "2024-04-20T20:55:45"
+  },
+  {
+    "path": "/a-place-to-write-memories-of-pete/",
+    "id": 987542152,
+    "title": "A Place to Write Memories of Pete",
+    "date": "2025-12-20T16:45:17"
+  },
+  {
+    "path": "/adopt-a-street-1st-quarter-2024/",
+    "id": 2864,
+    "title": "Adopt-A-Street – 1st Quarter 2024",
+    "date": "2024-01-20T10:22:58"
+  },
+  {
+    "path": "/afn-article-50th-arc/",
+    "id": 987520718,
+    "title": "AFN Article -50th ARC",
+    "date": "2022-01-21T19:41:46"
+  },
+  {
+    "path": "/afn-article-alice/",
+    "id": 987520711,
+    "title": "AFN Article – Alice",
+    "date": "2023-08-30T16:30:58"
+  },
+  {
+    "path": "/afn-article-saying-farewell/",
+    "id": 987520984,
+    "title": "AFN Article – Saying Farewell",
+    "date": "2024-05-16T01:12:55"
+  },
+  {
+    "path": "/afn-article-second-female-commander/",
+    "id": 987520806,
+    "title": "AFN Article – Second Female Commander",
+    "date": "2024-05-22T09:38:35"
+  },
+  {
+    "path": "/ahwatukee-veterans-day-car-show/",
+    "id": 3186,
+    "title": "Ahwatukee Veteran’s Day Car Show",
+    "date": "2023-11-11T09:46:20"
+  },
+  {
+    "path": "/alice-maynards-celebration-of-life/",
+    "id": 3206,
+    "title": "Alice Maynard’s Celebration of Life",
+    "date": "2024-01-07T13:00:29"
+  },
+  {
+    "path": "/american-flag-retirement-boxes/",
+    "id": 987545235,
+    "title": "American Flag Retirement Boxes",
+    "date": "2026-01-19T14:04:16"
+  },
+  {
+    "path": "/american-legion-medallion-program-2024/",
+    "id": 987520645,
+    "title": "American Legion Medallion Program 2024",
+    "date": "2024-05-22T13:17:30"
+  },
+  {
+    "path": "/american-legion-post-honor-guard-and-color-guard/",
+    "id": 987542491,
+    "title": "American Legion Post Honor Guard & Color Guard",
+    "date": "2025-12-27T11:02:21"
+  },
+  {
+    "path": "/annoucment-of-candidates-for-the-2024-2025-year/",
+    "id": 987517831,
+    "title": "Annoucment of Candidates for the 2024-2025 year",
+    "date": "2024-04-23T13:52:45"
+  },
+  {
+    "path": "/annual-remembrance-ceremony-2024/",
+    "id": 987519828,
+    "title": "Annual Remembrance Ceremony 2024",
+    "date": "2024-04-17T18:39:03"
+  },
+  {
+    "path": "/april-2026-events-highlights/",
+    "id": 987547896,
+    "title": "April 2026 Events Highlights",
+    "date": "2026-04-12T21:42:44"
+  },
+  {
+    "path": "/arc-craft-show/",
+    "id": 3196,
+    "title": "ARC Craft Show",
+    "date": "2023-11-18T09:59:52"
+  },
+  {
+    "path": "/arc-open-house/",
+    "id": 3190,
+    "title": "ARC Open House",
+    "date": "2023-11-04T09:52:51"
+  },
+  {
+    "path": "/auxiliarys-merry-christmas-concert-ft-marcos-de-niza-choir/",
+    "id": 965,
+    "title": "Auxiliary’s Merry Christmas Concert ft. Marcos De Niza Choir",
+    "date": "2023-12-20T22:33:55"
+  },
+  {
+    "path": "/brenda-smulls-final-salute-2023-2024/",
+    "id": 987521347,
+    "title": "Brenda Smull’s Final Salute 2023-2024",
+    "date": "2024-06-13T20:41:56"
+  },
+  {
+    "path": "/certificate-for-post-growth/",
+    "id": 987519858,
+    "title": "Certificate for Post Growth",
+    "date": "2024-05-13T00:01:09"
+  },
+  {
+    "path": "/community-engagement-brandon-riggs/",
+    "id": 987520570,
+    "title": "Community Engagement-Brandon Riggs",
+    "date": "2024-05-21T10:04:29"
+  },
+  {
+    "path": "/day-of-infamy/",
+    "id": 2585,
+    "title": "Day of Infamy",
+    "date": "2023-12-07T10:00:42"
+  },
+  {
+    "path": "/elections-2024/",
+    "id": 987520324,
+    "title": "Elections 2024",
+    "date": "2024-05-16T21:48:08"
+  },
+  {
+    "path": "/fall-fest-2024/",
+    "id": 987524968,
+    "title": "Fall Fest 2024",
+    "date": "2024-12-23T01:21:37"
+  },
+  {
+    "path": "/fathers-day-2019/",
+    "id": 1070,
+    "title": "Father’s Day 2019",
+    "date": "2019-06-16T19:48:55"
+  },
+  {
+    "path": "/fifth-friday-veterans-social-mixer/",
+    "id": 987545825,
+    "title": "Fifth Friday Veteran’s Social Mixer",
+    "date": "2026-01-31T18:00:19"
+  },
+  {
+    "path": "/first-meeting-back-for-the-year-2024-2025/",
+    "id": 987523251,
+    "title": "First Meeting Back for the Year 2024-2025!",
+    "date": "2024-09-30T20:28:58"
+  },
+  {
+    "path": "/home/privacy-policy/",
+    "id": 3,
+    "title": "Privacy Policy",
+    "date": "2023-12-08T04:10:10"
+  },
+  {
+    "path": "/home/privacy-policy/ada-compliance/",
+    "id": 987538176,
+    "title": "ADA Compliance",
+    "date": "2025-11-30T21:03:12"
+  },
+  {
+    "path": "/home/privacy-policy/data-collection-data-usage/",
+    "id": 987538203,
+    "title": "Data Collection & Data Usage",
+    "date": "2025-11-30T21:20:19"
+  },
+  {
+    "path": "/home/privacy-policy/terms-conditions/",
+    "id": 987520425,
+    "title": "Terms & Conditions",
+    "date": "2024-05-19T11:53:43"
+  },
+  {
+    "path": "/home/privacy-policy/we-dont-share-your-information/",
+    "id": 987538188,
+    "title": "How We Don’t Share Your Information",
+    "date": "2025-11-30T21:10:26"
+  },
+  {
+    "path": "/how-we-can-help/",
+    "id": 987525309,
+    "title": "How We Can Help",
+    "date": "2025-03-19T22:16:58"
+  },
+  {
+    "path": "/how-we-can-help/benefits-from-the-department-of-veterans-affairs/",
+    "id": 987525342,
+    "title": "Benefits from the Department of Veterans Affairs",
+    "date": "2025-03-19T23:04:12"
+  },
+  {
+    "path": "/how-we-can-help/helping-you-access-va-healthcare/",
+    "id": 987525340,
+    "title": "Helping You Access VA Healthcare",
+    "date": "2025-03-19T23:02:43"
+  },
+  {
+    "path": "/how-we-can-help/national-resources/",
+    "id": 987525352,
+    "title": "National American Legion Headquarters Resources",
+    "date": "2025-03-19T23:11:41"
+  },
+  {
+    "path": "/how-we-can-help/national-resources/national-american-legion-advocacy/",
+    "id": 987525344,
+    "title": "National American Legion Advocacy",
+    "date": "2025-03-19T23:06:10"
+  },
+  {
+    "path": "/how-we-can-help/national-resources/national-emergency-fund/",
+    "id": 987525346,
+    "title": "National Emergency Fund",
+    "date": "2025-03-19T23:09:00"
+  },
+  {
+    "path": "/how-we-can-help/national-resources/national-temporary-financial-assistance/",
+    "id": 987525348,
+    "title": "National Temporary Financial Assistance",
+    "date": "2025-03-19T23:09:57"
+  },
+  {
+    "path": "/how-we-can-help/post-resources/",
+    "id": 987531720,
+    "title": "Post Resources",
+    "date": "2025-09-21T21:58:08"
+  },
+  {
+    "path": "/how-we-can-help/post-resources/post-64s-list-of-financial-resources/",
+    "id": 987532093,
+    "title": "Post 64’s List of Financial Resources",
+    "date": "2025-09-24T22:23:53"
+  },
+  {
+    "path": "/landing-page/",
+    "id": 987526227,
+    "title": "Landing Page",
+    "date": "2025-04-02T11:49:54"
+  },
+  {
+    "path": "/letters-received-from-mark-kelly-and-mayor-kate-gallego/",
+    "id": 987548545,
+    "title": "Letters Received from Mark Kelly and Mayor Kate Gallego",
+    "date": "2026-04-12T21:23:29"
+  },
+  {
+    "path": "/medical-equipment-donations/",
+    "id": 3202,
+    "title": "Medical Equipment Donations",
+    "date": "2024-01-15T10:21:26"
+  },
+  {
+    "path": "/membership/",
+    "id": 987525314,
+    "title": "Membership",
+    "date": "2025-03-19T22:24:38"
+  },
+  {
+    "path": "/membership/benefits-of-membership/",
+    "id": 987525354,
+    "title": "Benefits of Membership",
+    "date": "2025-03-19T23:13:20"
+  },
+  {
+    "path": "/membership/meet-our-members/",
+    "id": 987525360,
+    "title": "Meet Our Members",
+    "date": "2025-03-19T23:17:07"
+  },
+  {
+    "path": "/membership/members-resources/",
+    "id": 987525350,
+    "title": "Member’s Resources",
+    "date": "2025-03-19T23:10:23"
+  },
+  {
+    "path": "/membership/membership-types/",
+    "id": 987525356,
+    "title": "Membership Types",
+    "date": "2025-03-19T23:15:01"
+  },
+  {
+    "path": "/membership/membership-types/join-today/",
+    "id": 987525425,
+    "title": "Join Today!",
+    "date": "2025-03-19T23:57:05"
+  },
+  {
+    "path": "/membership/membership-types/renew-your-membership/",
+    "id": 987525358,
+    "title": "Renew your Membership",
+    "date": "2025-03-19T23:16:12"
+  },
+  {
+    "path": "/memorial-day-2023/",
+    "id": 987520727,
+    "title": "Memorial Day 2023",
+    "date": "2023-05-27T22:17:57"
+  },
+  {
+    "path": "/memorial-wall/",
+    "id": 987543031,
+    "title": "Memorial Wall",
+    "date": "2026-01-05T18:51:56"
+  },
+  {
+    "path": "/national-poppy-day/",
+    "id": 987520687,
+    "title": "National Poppy Day 2024",
+    "date": "2024-05-24T07:45:38"
+  },
+  {
+    "path": "/newsroom/",
+    "id": 987525320,
+    "title": "Newsroom",
+    "date": "2025-03-19T22:30:15"
+  },
+  {
+    "path": "/newsroom/ahwatukee-post-64-press-releases-and-blogs/",
+    "id": 2967,
+    "title": "Ahwatukee Post 64 Press Releases & Blogs",
+    "date": "2024-02-05T02:00:50"
+  },
+  {
+    "path": "/newsroom/post-64-in-the-news/",
+    "id": 987525382,
+    "title": "Ahwatukee Post 64 in the News",
+    "date": "2025-03-19T23:24:44"
+  },
+  {
+    "path": "/newsroom/post-64s-monthly-newsletter/",
+    "id": 987525380,
+    "title": "Post 64’s Monthly Newsletter",
+    "date": "2025-03-19T23:24:12"
+  },
+  {
+    "path": "/post-64-announces-change-to-annual-fundraising-events/",
+    "id": 987532789,
+    "title": "Post 64 Announces Change to Annual Fundraising Events",
+    "date": "2025-10-03T11:19:59"
+  },
+  {
+    "path": "/post-64s-first-female-commander/",
+    "id": 2934,
+    "title": "Post 64’s First Female Commander",
+    "date": "2023-06-15T16:12:13"
+  },
+  {
+    "path": "/press-release-buddy-check-program/",
+    "id": 2646,
+    "title": "Press Release Buddy Check Program",
+    "date": "2023-11-29T21:29:15"
+  },
+  {
+    "path": "/press-releasee-announcement-of-meeting-time-change1630hrs/",
+    "id": 987534023,
+    "title": "PRESS RELEASE: Announcement of Meeting Time Change: 1630hrs",
+    "date": "2025-10-23T18:42:56"
+  },
+  {
+    "path": "/project/1st-vice-commander/",
+    "id": 987531206,
+    "title": "1st Vice Commander",
+    "date": "2025-09-12T22:30:15"
+  },
+  {
+    "path": "/project/2nd-vice-commander/",
+    "id": 987531208,
+    "title": "2nd Vice Commander",
+    "date": "2025-09-12T22:30:50"
+  },
+  {
+    "path": "/project/adjutant/",
+    "id": 987531211,
+    "title": "Adjutant",
+    "date": "2025-09-12T22:31:34"
+  },
+  {
+    "path": "/project/allied-missions/",
+    "id": 987526992,
+    "title": "Allied Missions",
+    "date": "2025-04-11T20:28:03"
+  },
+  {
+    "path": "/project/annual-honor-remembrance/",
+    "id": 987527039,
+    "title": "Annual Honor & Remembrance",
+    "date": "2025-04-12T17:30:41"
+  },
+  {
+    "path": "/project/capitol-hill-actions/",
+    "id": 987526995,
+    "title": "Capitol Hill Actions",
+    "date": "2025-04-11T20:28:00"
+  },
+  {
+    "path": "/project/chaplain/",
+    "id": 987531215,
+    "title": "Chaplain",
+    "date": "2025-09-12T22:32:44"
+  },
+  {
+    "path": "/project/memorial-day-veterans-day-poppy-drive-frys/",
+    "id": 987527749,
+    "title": "Memorial Day/Veterans Day Poppy Drive @ Fry’s",
+    "date": "2025-05-03T10:40:06"
+  },
+  {
+    "path": "/project/monthly-meetings/",
+    "id": 987527001,
+    "title": "Monthly Meetings",
+    "date": "2025-04-11T20:27:57"
+  },
+  {
+    "path": "/project/national-american-legion-2/",
+    "id": 987527007,
+    "title": "National American Legion",
+    "date": "2025-04-11T20:28:16"
+  },
+  {
+    "path": "/project/national-state-conventions/",
+    "id": 987527004,
+    "title": "National & State Conventions",
+    "date": "2025-04-11T20:26:04"
+  },
+  {
+    "path": "/project/post-64-calendar/",
+    "id": 987531644,
+    "title": "Post 64 Calendar",
+    "date": "2025-09-20T23:30:47"
+  },
+  {
+    "path": "/project/post-history/",
+    "id": 987530933,
+    "title": "Post History",
+    "date": "2025-09-10T23:01:23"
+  },
+  {
+    "path": "/project/post_commander/",
+    "id": 987531201,
+    "title": "Post Commander",
+    "date": "2025-09-12T22:28:49"
+  },
+  {
+    "path": "/project/public-affairs-officer/",
+    "id": 987531220,
+    "title": "Public Affairs Officer",
+    "date": "2025-09-12T22:35:45"
+  },
+  {
+    "path": "/project/quaterly-phoenix-street-cleaning/",
+    "id": 987526653,
+    "title": "Quaterly Phoenix Street Cleaning",
+    "date": "2025-04-11T20:28:30"
+  },
+  {
+    "path": "/project/school-award-medal-program/",
+    "id": 987526369,
+    "title": "School Award Medal Program",
+    "date": "2025-03-30T10:57:45"
+  },
+  {
+    "path": "/project/sgt-arms/",
+    "id": 987531219,
+    "title": "SGT @ Arms",
+    "date": "2025-09-12T22:34:36"
+  },
+  {
+    "path": "/project/the-fifth-fridays-veterans-social-mixer/",
+    "id": 987526651,
+    "title": "The Fifth Friday’s Veterans’ Social Mixer",
+    "date": "2025-04-11T20:28:21"
+  },
+  {
+    "path": "/project/treasurer/",
+    "id": 987531213,
+    "title": "Treasurer",
+    "date": "2025-09-12T22:32:20"
+  },
+  {
+    "path": "/project/veteran-service-officer/",
+    "id": 987531217,
+    "title": "Veteran Service Officer",
+    "date": "2025-09-12T22:33:27"
+  },
+  {
+    "path": "/purchase-tickets-for-auxiliary-merry-christmas-concert/",
+    "id": 987519523,
+    "title": "Purchase Tickets for Auxiliary Merry Christmas Concert",
+    "date": "2023-12-06T16:37:20"
+  },
+  {
+    "path": "/remembering-legionnarie-jack-armstrong/",
+    "id": 987519801,
+    "title": "AFN Article Remembering Legionnarie Jack Armstrong",
+    "date": "2024-05-08T10:32:07"
+  },
+  {
+    "path": "/run-for-the-fallen/",
+    "id": 950,
+    "title": "Run for the Fallen",
+    "date": "2019-04-23T16:00:24"
+  },
+  {
+    "path": "/somebody-cares/",
+    "id": 2581,
+    "title": "‘Somebody Cares’",
+    "date": "2023-12-20T10:30:29"
+  },
+  {
+    "path": "/spring-fling/",
+    "id": 987547197,
+    "title": "Spring Fling",
+    "date": "2026-03-07T16:11:01"
+  },
+  {
+    "path": "/stand-tall-stand-bright-be-the-light/",
+    "id": 2591,
+    "title": "Stand Tall, Stand Bright: Be the Light",
+    "date": "2023-12-21T10:00:12"
+  },
+  {
+    "path": "/support-veterans/",
+    "id": 987525316,
+    "title": "Support Veterans",
+    "date": "2025-03-19T22:28:38"
+  },
+  {
+    "path": "/support-veterans/donate/",
+    "id": 987525362,
+    "title": "Donate",
+    "date": "2025-03-19T23:17:48"
+  },
+  {
+    "path": "/support-veterans/peter-h-meier/",
+    "id": 987541574,
+    "title": "Peter H Meier",
+    "date": "2025-12-17T23:15:57"
+  },
+  {
+    "path": "/support-veterans/planned-giving/",
+    "id": 987525366,
+    "title": "Planned Giving",
+    "date": "2025-03-19T23:18:33"
+  },
+  {
+    "path": "/support-veterans/volunteer/",
+    "id": 987525364,
+    "title": "Volunteer",
+    "date": "2025-03-19T23:18:09"
+  },
+  {
+    "path": "/the-deeper-meaning-of-veterans-day/",
+    "id": 987534062,
+    "title": "The Deeper Meaning of Veterans’ Day",
+    "date": "2025-11-11T00:01:57"
+  },
+  {
+    "path": "/the-forever-gi-bill/",
+    "id": 987534152,
+    "title": "The “Forever GI Bill”:",
+    "date": "2025-10-25T19:55:35"
+  },
+  {
+    "path": "/the-power-of-presence/",
+    "id": 987534208,
+    "title": "The Power of Presence:",
+    "date": "2025-10-26T17:20:56"
+  },
+  {
+    "path": "/veteran-social-mixer-01-2024/",
+    "id": 3214,
+    "title": "Veteran Social Mixer – 01/2024",
+    "date": "2024-01-31T17:51:37"
+  },
+  {
+    "path": "/veteran-social-mixer-09-2023/",
+    "id": 3218,
+    "title": "Veteran Social Mixer – 09/2023",
+    "date": "2023-09-27T17:00:30"
+  },
+  {
+    "path": "/veteran-social-mixer-11-2023/",
+    "id": 3209,
+    "title": "Veteran Social Mixer – 11/2023",
+    "date": "2023-11-29T17:00:12"
+  },
+  {
+    "path": "/veteran-social-mixer-april-2023/",
+    "id": 987521067,
+    "title": "Veteran Social Mixer – April 2023",
+    "date": "2023-04-05T21:04:01"
+  },
+  {
+    "path": "/veteran-social-mixer-january-31-2025/",
+    "id": 987525209,
+    "title": "Veteran Social Mixer January 31, 2025",
+    "date": "2025-01-29T16:57:42"
+  },
+  {
+    "path": "/veterans-legislative-outlook-for-2026/",
+    "id": 987542500,
+    "title": "Veterans Legislative Outlook for 2026",
+    "date": "2026-01-09T19:41:26"
+  },
+  {
+    "path": "/what-we-do/",
+    "id": 987525307,
+    "title": "What We Do",
+    "date": "2025-03-19T22:15:25"
+  },
+  {
+    "path": "/what-we-do/engaging-young-leaders/",
+    "id": 987525334,
+    "title": "Engaging Young Leaders",
+    "date": "2025-03-19T22:42:21"
+  },
+  {
+    "path": "/what-we-do/in-ahwatukee/",
+    "id": 987525338,
+    "title": "In Ahwatukee",
+    "date": "2025-03-19T22:59:25"
+  },
+  {
+    "path": "/what-we-do/legislative-priorities/",
+    "id": 987525336,
+    "title": "Legislative Priorities",
+    "date": "2025-03-19T22:43:27"
+  },
+  {
+    "path": "/what-we-do/serving-veterans-military/",
+    "id": 987525332,
+    "title": "Serving Veterans & Military",
+    "date": "2025-03-19T22:40:46"
+  },
+  {
+    "path": "/who-we-are/",
+    "id": 987525295,
+    "title": "Who We Are",
+    "date": "2025-03-19T22:14:15"
+  },
+  {
+    "path": "/who-we-are/contact-us/",
+    "id": 987525330,
+    "title": "Contact Us",
+    "date": "2025-03-19T22:39:01"
+  },
+  {
+    "path": "/who-we-are/our-leadership/",
+    "id": 987525324,
+    "title": "Our Leadership",
+    "date": "2025-03-19T22:36:56"
+  },
+  {
+    "path": "/who-we-are/our-mission/",
+    "id": 987525322,
+    "title": "Our Mission",
+    "date": "2025-03-19T22:36:38"
+  },
+  {
+    "path": "/who-we-are/our-organization/",
+    "id": 987525326,
+    "title": "Our Organization",
+    "date": "2025-03-19T22:37:53"
+  },
+  {
+    "path": "/who-we-are/our-partnerships/",
+    "id": 987525328,
+    "title": "Our Partnerships",
+    "date": "2025-03-19T22:38:42"
+  }
+]

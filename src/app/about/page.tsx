@@ -1,3 +1,4 @@
+import { socialMetadata } from '@/lib/post-64-previews'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { PageHeader, PageBody } from '@/components/ui/page-shell'
@@ -7,12 +8,13 @@ export const metadata: Metadata = {
   title: 'About Post 64',
   description:
     'American Legion Post 64 is Ahwatukee’s only local veterans’ organization — built on a century of service. Learn about our mission, who we serve, and how we meet.',
-  alternates: { canonical: '/about' },
+  alternates: { canonical: '/about/' },
+  ...socialMetadata('/about/', '/who-we-are/'),
 }
 
 export default function AboutPage() {
   return (
-    <>
+    <main>
       <PageHeader
         eyebrow="Who We Are"
         title="About American Legion Post 64"
@@ -26,6 +28,12 @@ export default function AboutPage() {
           <p className="text-lg italic border-l-4 border-[#c8a04a] pl-4">
             &ldquo;{postInfo.mission}&rdquo;
           </p>
+          <Link
+            href="/who-we-are/our-mission"
+            className="inline-block mt-3 text-[#b71c1c] font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            How we carry out our mission
+          </Link>
         </section>
 
         <section aria-labelledby="who-we-serve">
@@ -51,6 +59,18 @@ export default function AboutPage() {
             campaign — encouraging every member of our community to be the one who saves a
             veteran&apos;s life.
           </p>
+          <Link
+            href="/who-we-are/our-organization"
+            className="inline-block mt-3 text-[#b71c1c] font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            Our Organization
+          </Link>
+          <Link
+            href="/who-we-are"
+            className="inline-block mt-3 ml-5 text-[#b71c1c] font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4"
+          >
+            Who We Are
+          </Link>
         </section>
 
         <section aria-labelledby="four-pillars">
@@ -109,6 +129,6 @@ export default function AboutPage() {
           </p>
         </section>
       </PageBody>
-    </>
+    </main>
   )
 }

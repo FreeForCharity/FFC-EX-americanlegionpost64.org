@@ -34,5 +34,16 @@ const customJestConfig = {
   },
 }
 
-// createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
-module.exports = createJestConfig(customJestConfig)
+// parse5 8 and its entities dependency ship only as ES modules, which Jest cannot
+// load untransformed. next/jest always ignores node_modules and lets a custom
+// config only add patterns, so exempt these two once its patterns are known.
+const esmPackages = '^(?!.*/node_modules/(?:parse5|entities)/).*'
+
+// createJestConfig is called this way to ensure that next/jest can load the Next.js config which is async
+module.exports = async () => {
+  const config = await createJestConfig(customJestConfig)()
+  config.transformIgnorePatterns = config.transformIgnorePatterns.map((pattern) =>
+    pattern.startsWith('/node_modules') ? esmPackages + pattern : pattern
+  )
+  return config
+}

@@ -1,0 +1,652 @@
+wordpress_path,found_in,wp_http,status_at_base,related_static_path,note
+/,home+page+post+extras+static,200,already covered,/,"Home exists. Review calendar, signup and contact separately."
+/who-we-are/,menu+page,200,missing,/about/,About covers the overview. No legacy landing page.
+/who-we-are/our-mission/,menu+page,200,missing,/about/#mission,Summary only at base. This slice adds the original path.
+/who-we-are/our-leadership/,menu+footer+page,200,needs approved equivalent,/leadership/,Partial roster. Confirm public roles and directory scope.
+/who-we-are/our-organization/,menu+page,200,missing,/history/,Restored at the source URL. Five award captions and 15 public images retained. Calendar and newsletter still use WordPress. One footer and menu-only search. Verify social URLs and photo rights.
+/who-we-are/our-partnerships/,menu+page,200,missing,,Verify partner list and permission to reuse logos.
+/who-we-are/contact-us/,menu+footer+page,200,needs approved equivalent,/contact/,Static page offers email and phone. Confirm intake and avoid template text.
+/what-we-do/,menu+page,200,missing,,Program overview includes placeholder copy. Calendar is a separate project.
+/what-we-do/in-ahwatukee/,menu+page,200,missing,,Local service and press highlights.
+/what-we-do/engaging-young-leaders/,menu+page,200,unverified,,Template testimonials and unrelated construction copy.
+/what-we-do/serving-veterans-military/,menu+page,200,unverified,,No substantive body found in the initial HTML.
+/american-legion-post-honor-guard-and-color-guard/,menu+page,200,missing,,Public explanation of the two roles. Verify requests separately.
+/what-we-do/legislative-priorities/,menu+page,200,unverified,,Gallery and update notices. Confirm actual priorities.
+/how-we-can-help/,menu+page,200,missing,,Resource overview.
+/how-we-can-help/national-resources/,menu+page,200,missing,,National resource index.
+/how-we-can-help/national-resources/national-emergency-fund/,menu+page,200,missing,,Recheck national program details before publication.
+/how-we-can-help/national-resources/national-temporary-financial-assistance/,menu+page,200,missing,,Recheck national program details before publication.
+/how-we-can-help/national-resources/national-american-legion-advocacy/,menu+page,200,missing,,Separate source text from placeholder material.
+/how-we-can-help/post-resources/,menu+page,200,missing,,Post resource index. Verify destinations.
+/how-we-can-help/post-resources/post-64s-list-of-financial-resources/,menu+page,200,missing,,"Also under Membership. Body covers jobs, education and housing."
+/how-we-can-help/helping-you-access-va-healthcare/,menu+page,200,missing,,Verify guidance and links with VA sources.
+/how-we-can-help/benefits-from-the-department-of-veterans-affairs/,menu+page,200,missing,,Verify guidance and links with VA sources.
+/membership/,menu+page,200,needs approved equivalent,/members/,Public overview differs from national account links.
+/membership/benefits-of-membership/,menu+page,200,missing,,Verify benefits before reuse.
+/membership/meet-our-members/,menu+page,200,needs approved equivalent,,Public title checked. Confirm what can be published.
+/membership/members-resources/,menu+page,200,needs approved equivalent,/members/,Public title checked. Confirm access requirements.
+/membership/membership-types/,menu+page,200,missing,,Confirm membership categories and requirements.
+/membership/membership-types/join-today/,menu+page,200,needs approved equivalent,/members/#join-section,Confirm national and local joining paths.
+/membership/membership-types/renew-your-membership/,menu+page,200,needs approved equivalent,/members/#renew-section,Confirm national and local renewal paths.
+/support-veterans/,menu+page,200,needs approved equivalent,/donate/,Giving overview includes placeholder copy.
+/spring-fling/,menu+page,200,needs approved equivalent,,Auction and raffle material. Confirm whether to archive.
+/support-veterans/donate/,menu+page,200,needs approved equivalent,/donate/,Static online button still links to this WordPress URL.
+/support-veterans/peter-h-meier/,menu+page,200,needs approved equivalent,/history/#memorial,Separate memorial gift link. Do not substitute general giving.
+/support-veterans/volunteer/,menu+page,200,unverified,,Placeholder prose. Obtain approved volunteer information.
+/support-veterans/planned-giving/,menu+page,200,needs approved equivalent,/donate/,Static page links back to WordPress. Review giving instructions.
+/newsroom/,menu+page,200,missing,/news/,News listing exists. No legacy URL or full archive.
+/newsroom/ahwatukee-post-64-press-releases-and-blogs/,menu+page,200,missing,/news/,Only eight posts in the static archive.
+/newsroom/post-64-in-the-news/,menu+page,200,missing,,Press coverage is distinct from the blog.
+/newsroom/post-64s-monthly-newsletter/,menu+page,200,needs approved equivalent,/newsletter/,Static signup opens email. Verify signup and access to past issues and minutes.
+/home/privacy-policy/,footer+page+extras,200,needs approved equivalent,/privacy-policy/,Both Privacy and Terms footer labels point here. Review policy.
+/home/privacy-policy/ada-compliance/,footer+page,200,needs approved equivalent,/ada-compliance/,Review accessibility statements and reporting route.
+/sitemap.xml,footer+extras+discovery,200,already covered,/sitemap.xml,Static URL list replaces the WordPress index.
+/home/privacy-policy/data-collection-data-usage/,page,200,needs approved equivalent,/privacy-policy/,Verify actual data use and retention.
+/home/privacy-policy/terms-conditions/,page,200,needs approved equivalent,/terms-of-service/,Sitemap lists standalone terms. Confirm controlling text.
+/home/privacy-policy/we-dont-share-your-information/,page,200,needs approved equivalent,/privacy-policy/,Verify sharing terms before consolidating.
+/landing-page/,page,200,unverified,,Placeholder copy. Confirm whether this page is in scope.
+/memorial-wall/,page,200,needs approved equivalent,,Submission and donation flow. Confirm consent and owner.
+/2019-boys-state/,post+extras,200,missing,,Archive post.
+/2019-june-executive-meeting/,post+extras,200,missing,,Archive post.
+/2681-2/,post+extras,200,missing,,Archive post.
+/4-20-street-clean-up-day/,post+extras,200,missing,,Archive post.
+/a-place-to-write-memories-of-pete/,post,200,missing,/news/a-place-to-write-memories-of-pete/,Retold under /news/. Original URL absent.
+/adopt-a-street-1st-quarter-2024/,post+extras,200,missing,,Archive post.
+/afn-article-50th-arc/,post,200,missing,,Archive post.
+/afn-article-alice/,post,200,missing,,Archive post.
+/afn-article-saying-farewell/,post,200,missing,,Archive post.
+/afn-article-second-female-commander/,post,200,missing,,Archive post.
+/ahwatukee-veterans-day-car-show/,post+extras,200,missing,,Archive post.
+/alice-maynards-celebration-of-life/,post+extras,200,missing,,Archive post.
+/american-flag-retirement-boxes/,post,200,missing,/news/american-flag-retirement-boxes/,Retold under /news/. Original URL absent.
+/american-legion-medallion-program-2024/,post,200,missing,,Archive post.
+/annoucment-of-candidates-for-the-2024-2025-year/,post+extras,200,missing,,Archive post.
+/annual-remembrance-ceremony-2024/,post+extras,200,missing,,Archive post.
+/april-2026-events-highlights/,post,200,missing,/news/april-2026-events-highlights/,Retold under /news/. Original URL absent.
+/arc-craft-show/,post+extras,200,missing,,Archive post.
+/arc-open-house/,post+extras,200,missing,,Archive post.
+/auxiliarys-merry-christmas-concert-ft-marcos-de-niza-choir/,post+extras,200,missing,,Archive post.
+/brenda-smulls-final-salute-2023-2024/,post,200,missing,,Archive post.
+/certificate-for-post-growth/,post,200,missing,,Archive post.
+/community-engagement-brandon-riggs/,post,200,missing,,Archive post.
+/day-of-infamy/,post+extras,200,missing,,Archive post.
+/elections-2024/,post,200,missing,,Archive post.
+/fall-fest-2024/,post,200,missing,,Archive post.
+/fathers-day-2019/,post+extras,200,missing,,Archive post.
+/fifth-friday-veterans-social-mixer/,post,200,missing,/news/fifth-friday-veterans-social-mixer/,Retold under /news/. Original URL absent.
+/first-meeting-back-for-the-year-2024-2025/,post,200,missing,,Archive post.
+/letters-received-from-mark-kelly-and-mayor-kate-gallego/,post,200,missing,/news/letters-received-from-mark-kelly-and-mayor-kate-gallego/,Retold under /news/. Original URL absent.
+/medical-equipment-donations/,post+extras,200,missing,,Archive post.
+/memorial-day-2023/,post,200,missing,,Archive post.
+/national-poppy-day/,post,200,missing,,Archive post.
+/post-64-announces-change-to-annual-fundraising-events/,post,200,missing,,Archive post.
+/post-64s-first-female-commander/,post+extras,200,missing,,Archive post.
+/press-release-buddy-check-program/,post+extras,200,missing,,Archive post.
+/press-releasee-announcement-of-meeting-time-change1630hrs/,post,200,missing,,Archive post.
+/purchase-tickets-for-auxiliary-merry-christmas-concert/,post+extras,200,missing,,Archive post.
+/remembering-legionnarie-jack-armstrong/,post+extras,200,missing,,Archive post.
+/run-for-the-fallen/,post+extras,200,missing,,Archive post.
+/somebody-cares/,post+extras,200,missing,,Archive post.
+/stand-tall-stand-bright-be-the-light/,post+extras,200,missing,,Archive post.
+/the-deeper-meaning-of-veterans-day/,post,200,missing,/news/the-deeper-meaning-of-veterans-day/,Retold under /news/. Original URL absent.
+/the-forever-gi-bill/,post,200,missing,,Archive post.
+/the-power-of-presence/,post,200,missing,/news/the-power-of-presence/,Retold under /news/. Original URL absent.
+/veteran-social-mixer-01-2024/,post+extras,200,missing,,Archive post.
+/veteran-social-mixer-09-2023/,post+extras,200,missing,,Archive post.
+/veteran-social-mixer-11-2023/,post+extras,200,missing,,Archive post.
+/veteran-social-mixer-april-2023/,post,200,missing,,Archive post.
+/veteran-social-mixer-january-31-2025/,post,200,missing,,Archive post.
+/veterans-legislative-outlook-for-2026/,post,200,missing,/news/veterans-legislative-outlook-for-2026/,Retold under /news/. Original URL absent.
+/project/1st-vice-commander/,project,200,needs approved equivalent,/leadership/,Confirm current public role information.
+/project/2nd-vice-commander/,project,200,needs approved equivalent,/leadership/,Confirm current public role information.
+/project/adjutant/,project,200,needs approved equivalent,/leadership/,Confirm current public role information.
+/project/allied-missions/,project,200,unverified,,Check for missing or placeholder project content.
+/project/annual-honor-remembrance/,project,200,unverified,,Check for missing or placeholder project content.
+/project/capitol-hill-actions/,project,200,unverified,,Check for missing or placeholder project content.
+/project/chaplain/,project,200,needs approved equivalent,/leadership/,Confirm current public role information.
+/project/memorial-day-veterans-day-poppy-drive-frys/,project,200,unverified,,Check for missing or placeholder project content.
+/project/monthly-meetings/,project,200,needs approved equivalent,/calendar/,Confirm meeting data and editor.
+/project/national-american-legion-2/,project,200,unverified,,Check for missing or placeholder project content.
+/project/national-state-conventions/,project,200,unverified,,Check for missing or placeholder project content.
+/project/post-64-calendar/,project,200,needs approved equivalent,/calendar/,Calendar linked from Our Organization. Static data ends in June 2026.
+/project/post-history/,project,200,unverified,/history/,No readable history body in initial HTML.
+/project/post_commander/,project,200,needs approved equivalent,/leadership/,Confirm current public role information.
+/project/public-affairs-officer/,project,200,needs approved equivalent,/leadership/,Confirm current public role information.
+/project/quaterly-phoenix-street-cleaning/,project,200,unverified,,Check for missing or placeholder project content.
+/project/school-award-medal-program/,project,200,unverified,,Check for missing or placeholder project content.
+/project/sgt-arms/,project,200,needs approved equivalent,/leadership/,Confirm current public role information.
+/project/the-fifth-fridays-veterans-social-mixer/,project,200,unverified,,Check for missing or placeholder project content.
+/project/treasurer/,project,200,needs approved equivalent,/leadership/,Confirm current public role information.
+/project/veteran-service-officer/,project,200,needs approved equivalent,/leadership/,Confirm current public role information.
+/robots.txt,discovery,200,already covered,/robots.txt,Points to /sitemap.xml.
+/extras-sitemap.xml,index,200,needs approved equivalent,/sitemap.xml,Decide whether to consolidate the WordPress child sitemap.
+/layout_category-sitemap.xml,index,200,needs approved equivalent,/sitemap.xml,Decide whether to consolidate the WordPress child sitemap.
+/page-sitemap.xml,index,200,needs approved equivalent,/sitemap.xml,Decide whether to consolidate the WordPress child sitemap.
+/post-sitemap.xml,index,200,needs approved equivalent,/sitemap.xml,Decide whether to consolidate the WordPress child sitemap.
+/post_tag-sitemap.xml,index,200,needs approved equivalent,/sitemap.xml,Decide whether to consolidate the WordPress child sitemap.
+/project-sitemap.xml,index,200,needs approved equivalent,/sitemap.xml,Decide whether to consolidate the WordPress child sitemap.
+/project_category-sitemap.xml,index,200,needs approved equivalent,/sitemap.xml,Decide whether to consolidate the WordPress child sitemap.
+/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/a-place-to-write-memories-of-pete/#respond,link,,needs approved equivalent,,WordPress comments. Decide whether to retire.
+/ada-compliance/,link+static,200,needs approved equivalent,/ada-compliance/,Resolves to /home/privacy-policy/ada-compliance/.
+/american-flag-retirement-boxes/#respond,link,,needs approved equivalent,,WordPress comments. Decide whether to retire.
+/american-legion-post-honor-guard-and-color-guard/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/april-2026-events-highlights/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/april-2026-events-highlights/#respond,link,,needs approved equivalent,,WordPress comments. Decide whether to retire.
+/author/america1/,link,200,needs approved equivalent,/news/,Confirm whether to keep public author archives.
+/author/publicaffairs/,link,200,needs approved equivalent,/news/,Confirm whether to keep public author archives.
+/community-engagement-brandon-riggs/#respond,link,,needs approved equivalent,,WordPress comments. Decide whether to retire.
+/donate,link,200,needs approved equivalent,/donate/,Resolves to /support-veterans/donate/.
+/events,link,404,unverified,/calendar/,WordPress returned 404.
+/fifth-friday-veterans-social-mixer/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/fifth-friday-veterans-social-mixer/#respond,link,,needs approved equivalent,,WordPress comments. Decide whether to retire.
+/how-we-can-help/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/letters-received-from-mark-kelly-and-mayor-kate-gallego/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/letters-received-from-mark-kelly-and-mayor-kate-gallego/#respond,link,,needs approved equivalent,,WordPress comments. Decide whether to retire.
+/memorial-wall/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/newsroom/ahwatukee-post-64-press-releases-and-blogs/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/2/,link,200,needs approved equivalent,/news/,Choose archive scope and pagination.
+/newsroom/post-64-in-the-news/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/onlineservices,link,404,unverified,,WordPress returned 404.
+/peter-h-meier,link,200,needs approved equivalent,/history/#memorial,Redirects to /support-veterans/peter-h-meier/. Confirm the separate gift route.
+/privacy-policy,link,200,needs approved equivalent,/privacy-policy/,Resolves to /home/privacy-policy/.
+/topics/2019/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/2022/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/2023/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/2024/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/2025/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/2026/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/adopt-a-street/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/all-blog-post/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/annual-election/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/auxiliary/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/buddy-check-program/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/color-guard/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/community-events/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/community-events/honor-flights/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/executive-committee-meeting/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/flag-retirement-program/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/fundraisers/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/meetings/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/newspaper-article/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/phoenix/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/poppies/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/r-i-p/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/remembrance-ceremony/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/sky-harbor/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/social-mixer/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/us-holidays/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/topics/vets-helping-vets/,link,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/veteran-social-mixer-01-2024/#respond,link,,needs approved equivalent,,WordPress comments. Decide whether to retire.
+/veterans-legislative-outlook-for-2026/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/veterans-legislative-outlook-for-2026/#respond,link,,needs approved equivalent,,WordPress comments. Decide whether to retire.
+/what-we-do/in-ahwatukee/#contactus,link,,needs approved equivalent,/contact/,Contact anchor. Confirm intake.
+/who-we-are/#Learn_More,link,,unverified,,Page fragment.
+/who-we-are/#cotact_id,link,,unverified,,Page fragment.
+/who-we-are/our-leadership/#1stvicecommander,link,,needs approved equivalent,/leadership/,Officer anchor. Confirm roster.
+/who-we-are/our-leadership/#2ndvicecommander,link,,needs approved equivalent,/leadership/,Officer anchor. Confirm roster.
+/who-we-are/our-leadership/#adjutant,link,,needs approved equivalent,/leadership/,Officer anchor. Confirm roster.
+/who-we-are/our-leadership/#chaplain,link,,needs approved equivalent,/leadership/,Officer anchor. Confirm roster.
+/who-we-are/our-leadership/#commander,link,,needs approved equivalent,/leadership/,Officer anchor. Confirm roster.
+/who-we-are/our-leadership/#publicaffairsofficer&webmaster,link,,needs approved equivalent,/leadership/,Officer anchor. Confirm roster.
+/who-we-are/our-leadership/#sgt@arms,link,,needs approved equivalent,/leadership/,Officer anchor. Confirm roster.
+/who-we-are/our-leadership/#treasurer,link,,needs approved equivalent,/leadership/,Officer anchor. Confirm roster.
+/who-we-are/our-leadership/#veteranserviceofficer,link,,needs approved equivalent,/leadership/,Officer anchor. Confirm roster.
+/sitemap/,probe+static,404,unverified,/sitemap/,WordPress returned 404.
+/wp-sitemap.xml,probe,404,unverified,,WordPress returned 404.
+/about/,extras+static,404,unverified,/about/,WordPress returned 404.
+/calendar/,static,404,unverified,/calendar/,Static route exists. WordPress returned 404.
+/contact/,static,200,needs approved equivalent,/contact/,WordPress redirects to /who-we-are/contact-us/. Confirm form or email intake.
+/cookie-policy/,static,404,unverified,/cookie-policy/,Static route exists. Its Privacy Policy link now keeps the project prefix. WordPress returned 404 here.
+/donate/,extras+static,200,needs approved equivalent,/donate/,WordPress redirects to /support-veterans/donate/. Confirm destination.
+/history/,static,404,unverified,/history/,Static route exists. WordPress returned 404.
+/leadership/,static,404,unverified,/leadership/,Static route exists. WordPress returned 404.
+/members/,static,200,needs approved equivalent,/members/,WordPress redirects to /membership/members-resources/. Confirm access to local resources.
+/news/,static,200,already covered,/news/,WordPress redirects to /newsroom/. The static list has eight articles.
+/news/a-place-to-write-memories-of-pete/,static,200,already covered,/news/a-place-to-write-memories-of-pete/,WordPress redirects to /a-place-to-write-memories-of-pete/. Static retelling here.
+/news/american-flag-retirement-boxes/,static,200,already covered,/news/american-flag-retirement-boxes/,WordPress redirects to /american-flag-retirement-boxes/. Static retelling here.
+/news/april-2026-events-highlights/,static,200,already covered,/news/april-2026-events-highlights/,WordPress redirects to /april-2026-events-highlights/. Static retelling here.
+/news/fifth-friday-veterans-social-mixer/,static,200,already covered,/news/fifth-friday-veterans-social-mixer/,WordPress redirects to /fifth-friday-veterans-social-mixer/. Static retelling here.
+/news/letters-received-from-mark-kelly-and-mayor-kate-gallego/,static,200,already covered,/news/letters-received-from-mark-kelly-and-mayor-kate-gallego/,WordPress redirects to /letters-received-from-mark-kelly-and-mayor-kate-gallego/. Static retelling here.
+/news/the-deeper-meaning-of-veterans-day/,static,200,already covered,/news/the-deeper-meaning-of-veterans-day/,WordPress redirects to /the-deeper-meaning-of-veterans-day/. Static retelling here.
+/news/the-power-of-presence/,static,200,already covered,/news/the-power-of-presence/,WordPress redirects to /the-power-of-presence/. Static retelling here.
+/news/veterans-legislative-outlook-for-2026/,static,200,already covered,/news/veterans-legislative-outlook-for-2026/,WordPress redirects to /veterans-legislative-outlook-for-2026/. Static retelling here.
+/newsletter/,static,404,unverified,/newsletter/,Static route exists. WordPress returned 404.
+/privacy-policy/,static,200,needs approved equivalent,/privacy-policy/,WordPress redirects to /home/privacy-policy/. Review policy text.
+/terms-of-service/,static,404,unverified,/terms-of-service/,Static route exists. Its contact link now keeps the project prefix. WordPress returned 404 here.
+/project_category/chain_of_command/,project_category,200,needs approved equivalent,,Confirm whether to keep this archive.
+/project_category/programs/,project_category,200,needs approved equivalent,,Confirm whether to keep this archive.
+/project_category/projects/,project_category,200,needs approved equivalent,,Confirm whether to keep this archive.
+/layout_category/hero-sections/,layout_category,200,needs approved equivalent,,Resolves to /.
+/layout_category/homepage/,layout_category,200,needs approved equivalent,,Resolves to /.
+/layout_category/progress-bars/,layout_category,200,needs approved equivalent,,Resolves to /.
+/tag/2019/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/2025-honor-flight/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/2025/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/2026/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/adopt-a-street/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/afn-article/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/afn-newspaper/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/ahwatukee-community/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/ahwatukee-post-64/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/ahwatukee-realtor/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/ahwatukee-recreation-center/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/american-flag/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/boys-state/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/death-notification/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/december/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/elliot-warner-loop/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/event/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/events/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/exe-meeting/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/flag-retirement/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/great-man/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/heart/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/june-2019/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/june/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/love/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/nau/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/october-2025/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/phoenix-community/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/press-release/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/programs/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/ruggieros-ace-hardware/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/street-clean-up/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/veteran/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/veterans-day/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/veterans/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/tag/vietnam-veterans/,post_tag,200,needs approved equivalent,/news/,Confirm whether to keep this archive.
+/?et_blog,extras,200,unverified,/,Home title. Check whether the query changes what visitors see.
+/?post_type=tribe_events&eventDisplay=day&tribe_events_cat=all-events&paged=2,extras,,unverified,/calendar/,
+/category/adopt-a-street/,extras,200,needs approved equivalent,/news/,Resolves to /adopt-a-street-1st-quarter-2024/.
+/category/all-blog-post/,extras,404,unverified,,WordPress returned 404.
+/category/annual-election/,extras,404,unverified,,WordPress returned 404.
+/category/auxiliary/,extras,200,needs approved equivalent,/news/,Resolves to /auxiliarys-merry-christmas-concert-ft-marcos-de-niza-choir/.
+/category/buddy-check-program/,extras,404,unverified,,WordPress returned 404.
+/category/community-events/,extras,404,unverified,,WordPress returned 404.
+/category/executive-committee-meeting/,extras,404,unverified,,WordPress returned 404.
+/category/fundraisers/,extras,404,unverified,,WordPress returned 404.
+/category/meetings/,extras,404,unverified,,WordPress returned 404.
+/category/newspaper-article/,extras,404,unverified,,WordPress returned 404.
+/category/remembrance-ceremony/,extras,404,unverified,,WordPress returned 404.
+/category/social-mixer/,extras,404,unverified,,WordPress returned 404.
+/category/us-holidays/,extras,404,unverified,,WordPress returned 404.
+/category/vets-helping-vets/,extras,404,unverified,,WordPress returned 404.
+/cdn-cgi/l/email-protection,extras,,unverified,,"Email protection endpoint, not an editorial page."
+/event/04-10-executive-meeting/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/04-17-member-meeting-nominations/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/05-08-executive-meeting/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/adopt-a-street-clean-up/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/adopt-a-street-cleanup-12-23/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/american-legions-birthday/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/day-of-infamy-pearl-harbor-2024/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/easter-day-parade/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/executive-committee-august/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/executive-committee-june/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/executive-committee-meeting-august/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/executive-committee-meeting-december/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/executive-committee-meeting-november/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/executive-committee-meeting-october/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/executive-committee-meeting-september/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/executive-community-meeting/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/executive-meeting-03-2024/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/flag-day-2024/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/membership-meeting-august-2/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/membership-meeting-december/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/membership-meeting-november/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/membership-meeting-october/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/membership-meeting-september/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/memorial-day-2024/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/monthly-members-business-meeting/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/monthly-members-meeting-03-2024/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/monthly-membership-meeting-05-2024/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/national-poppy-day-2024/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/national-poppy-day/,extras,200,needs approved equivalent,,Resolves to /national-poppy-day/.
+/event/oktober-fest-fundraiser-2024/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/pow-mia-observance-day-2024/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/springfest/,extras,404,unverified,/calendar/,WordPress returned 404.
+/event/veteran-social-mixer-01-31-2024/,extras,404,unverified,/calendar/,WordPress returned 404.
+/events/,extras,404,unverified,/calendar/,WordPress returned 404.
+/events/2024-04-01/,extras,,unverified,/calendar/,
+/events/2024-04-10/,extras,,unverified,/calendar/,
+/events/2024-04-17/,extras,,unverified,/calendar/,
+/events/2024-04-20/,extras,,unverified,/calendar/,
+/events/2024-05-07/,extras,,unverified,/calendar/,
+/events/2024-05-08/,extras,,unverified,/calendar/,
+/events/2024-05-08/?ical=1,extras,,unverified,/calendar/,
+/events/2024-05-08/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/2024-05-09/,extras,,unverified,/calendar/,
+/events/2024-05-13/,extras,,unverified,/calendar/,
+/events/2024-05-14/,extras,,unverified,/calendar/,
+/events/2024-05-14/?ical=1,extras,,unverified,/calendar/,
+/events/2024-05-14/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/2024-05-15/,extras,,unverified,/calendar/,
+/events/2024-05-16/,extras,,unverified,/calendar/,
+/events/2024-05-16/?ical=1,extras,,unverified,/calendar/,
+/events/2024-05-16/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/2024-05-17/,extras,,unverified,/calendar/,
+/events/2024-05-23/,extras,,unverified,/calendar/,
+/events/2024-05-24/,extras,,unverified,/calendar/,
+/events/2024-05-24/?ical=1,extras,,unverified,/calendar/,
+/events/2024-05-24/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/2024-05-25/,extras,,unverified,/calendar/,
+/events/2024-05-26/,extras,,unverified,/calendar/,
+/events/2024-05-27/,extras,,unverified,/calendar/,
+/events/2024-05-27/?ical=1,extras,,unverified,/calendar/,
+/events/2024-05-27/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/2024-05-28/,extras,,unverified,/calendar/,
+/events/2024-06-01/,extras,,unverified,/calendar/,
+/events/2024-06-12/,extras,,unverified,/calendar/,
+/events/2024-06-14/,extras,,unverified,/calendar/,
+/events/category/adopt-a-street-clean-up/,extras,,unverified,/calendar/,
+/events/category/adopt-a-street-clean-up/list/,extras,,unverified,/calendar/,
+/events/category/adopt-a-street-clean-up/list/?eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/adopt-a-street-clean-up/list/?ical=1,extras,,unverified,/calendar/,
+/events/category/adopt-a-street-clean-up/list/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/adopt-a-street-clean-up/month/,extras,,unverified,/calendar/,
+/events/category/adopt-a-street-clean-up/today/,extras,,unverified,/calendar/,
+/events/category/all-events/,extras,,unverified,/calendar/,
+/events/category/all-events/2024-03/,extras,,unverified,/calendar/,
+/events/category/all-events/2024-04/,extras,,unverified,/calendar/,
+/events/category/all-events/2024-04/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/2024-04/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/2024-05/,extras,,unverified,/calendar/,
+/events/category/all-events/2024-06/,extras,,unverified,/calendar/,
+/events/category/all-events/2024-06/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/2024-06/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/2024-07/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-04-01/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-04-10/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-04-17/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-04-20/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-01/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-07/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-08/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-08/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-08/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-09/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-12/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-13/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-13/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-13/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-14/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-14/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-14/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-15/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-16/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-16/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-16/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-17/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-17/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-17/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-18/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-23/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-24/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-24/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-24/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-25/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-25/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-25/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-26/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-27/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-27/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-27/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-05-28/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-06-01/,extras,,unverified,/calendar/,
+/events/category/all-events/day/2024-06-14/,extras,,unverified,/calendar/,
+/events/category/all-events/list/,extras,404,unverified,/calendar/,WordPress returned 404.
+/events/category/all-events/list/?eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/all-events/list/?eventDisplay=past&ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?eventDisplay=past&outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-04-01,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-01,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-08,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-08&eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-08&ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-13,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-14,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-14&eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-14&ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-14&outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-15,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-15&eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-15&ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-15&outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-16,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-16&eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-16&ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-16&outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-17,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-24,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-24&eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-24&ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-24&outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-25,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-05-27,extras,,unverified,/calendar/,
+/events/category/all-events/list/?tribe-bar-date=2024-06-01,extras,,unverified,/calendar/,
+/events/category/all-events/month/,extras,,unverified,/calendar/,
+/events/category/all-events/month/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/month/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/today/,extras,,unverified,/calendar/,
+/events/category/all-events/today/?ical=1,extras,,unverified,/calendar/,
+/events/category/all-events/today/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/2024-03/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/2024-04/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/2024-04/?ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/2024-04/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/2024-05/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/2024-06/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/2024-06/?ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/2024-06/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/2024-07/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/2024-08/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-04-01/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-04-10/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-07/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-08/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-08/?ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-08/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-09/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-13/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-14/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-14/?ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-14/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-15/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-16/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-16/?ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-16/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-05-17/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-06-01/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-08-13/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-08-14/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-08-14/?ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-08-14/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/day/2024-08-15/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?eventDisplay=past&ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?eventDisplay=past&outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?tribe-bar-date=2024-04-01,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?tribe-bar-date=2024-05-08,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?tribe-bar-date=2024-05-14,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?tribe-bar-date=2024-05-16,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?tribe-bar-date=2024-06-01,extras,,unverified,/calendar/,
+/events/category/executive-meetings/list/?tribe-bar-date=2024-08-14,extras,,unverified,/calendar/,
+/events/category/executive-meetings/month/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/month/?ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/month/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/today/,extras,,unverified,/calendar/,
+/events/category/executive-meetings/today/?ical=1,extras,,unverified,/calendar/,
+/events/category/executive-meetings/today/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/fundraiser/,extras,,unverified,/calendar/,
+/events/category/fundraiser/2024-04/,extras,,unverified,/calendar/,
+/events/category/fundraiser/2024-06/,extras,,unverified,/calendar/,
+/events/category/fundraiser/2024-10/,extras,,unverified,/calendar/,
+/events/category/fundraiser/day/2024-05-14/,extras,,unverified,/calendar/,
+/events/category/fundraiser/day/2024-05-16/,extras,,unverified,/calendar/,
+/events/category/fundraiser/day/2024-10-19/,extras,,unverified,/calendar/,
+/events/category/fundraiser/list/,extras,,unverified,/calendar/,
+/events/category/fundraiser/list/?eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/fundraiser/list/?eventDisplay=past&ical=1,extras,,unverified,/calendar/,
+/events/category/fundraiser/list/?eventDisplay=past&outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/fundraiser/list/?ical=1,extras,,unverified,/calendar/,
+/events/category/fundraiser/list/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/fundraiser/month/,extras,,unverified,/calendar/,
+/events/category/fundraiser/month/?ical=1,extras,,unverified,/calendar/,
+/events/category/fundraiser/month/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/fundraiser/today/,extras,,unverified,/calendar/,
+/events/category/fundraiser/today/?ical=1,extras,,unverified,/calendar/,
+/events/category/fundraiser/today/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/2024-03/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/2024-04/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/2024-04/?ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/2024-04/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/2024-05/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/2024-06/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/2024-06/?ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/2024-06/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/2024-07/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/2024-08/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-04-01/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-04-17/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-05-13/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-05-14/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-05-14/?ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-05-14/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-05-15/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-05-16/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-05-16/?ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-05-16/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-05-17/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-06-01/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/day/2024-08-21/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/?eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/?eventDisplay=past&ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/?eventDisplay=past&outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/?ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/?tribe-bar-date=2024-04-01,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/?tribe-bar-date=2024-05-14,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/?tribe-bar-date=2024-05-15,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/?tribe-bar-date=2024-05-16,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/list/?tribe-bar-date=2024-06-01,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/month/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/month/?ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/month/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/today/,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/today/?ical=1,extras,,unverified,/calendar/,
+/events/category/monthly-meetings/today/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/pr-events/,extras,,unverified,/calendar/,
+/events/category/pr-events/list/,extras,,unverified,/calendar/,
+/events/category/pr-events/list/?eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/pr-events/list/?ical=1,extras,,unverified,/calendar/,
+/events/category/pr-events/list/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/pr-events/month/,extras,,unverified,/calendar/,
+/events/category/pr-events/today/,extras,,unverified,/calendar/,
+/events/category/social-mixer/,extras,,unverified,/calendar/,
+/events/category/us-holidays/,extras,,unverified,/calendar/,
+/events/category/us-holidays/2024-03/,extras,,unverified,/calendar/,
+/events/category/us-holidays/2024-04/,extras,,unverified,/calendar/,
+/events/category/us-holidays/2024-04/?ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/2024-04/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/2024-05/,extras,,unverified,/calendar/,
+/events/category/us-holidays/2024-06/,extras,,unverified,/calendar/,
+/events/category/us-holidays/2024-06/?ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/2024-06/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/2024-07/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-04-01/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-13/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-14/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-14/?ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-14/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-15/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-16/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-16/?ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-16/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-17/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-23/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-24/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-24/?ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-24/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-25/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-26/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-27/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-27/?ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-27/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-05-28/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-06-01/,extras,,unverified,/calendar/,
+/events/category/us-holidays/day/2024-06-14/,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?eventDisplay=past,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?eventDisplay=past&ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?eventDisplay=past&outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?tribe-bar-date=2024-04-01,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?tribe-bar-date=2024-05-14,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?tribe-bar-date=2024-05-16,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?tribe-bar-date=2024-05-24,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?tribe-bar-date=2024-05-27,extras,,unverified,/calendar/,
+/events/category/us-holidays/list/?tribe-bar-date=2024-06-01,extras,,unverified,/calendar/,
+/events/category/us-holidays/month/,extras,,unverified,/calendar/,
+/events/category/us-holidays/month/?ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/month/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/today/,extras,,unverified,/calendar/,
+/events/category/us-holidays/today/?ical=1,extras,,unverified,/calendar/,
+/events/category/us-holidays/today/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/list/,extras,404,unverified,/calendar/,WordPress returned 404.
+/events/list/?eventDisplay=past,extras,,unverified,/calendar/,
+/events/list/?eventDisplay=past&ical=1,extras,,unverified,/calendar/,
+/events/list/?eventDisplay=past&outlook-ical=1,extras,,unverified,/calendar/,
+/events/list/?ical=1,extras,,unverified,/calendar/,
+/events/list/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/list/?tribe-bar-date=2024-04-01,extras,,unverified,/calendar/,
+/events/list/?tribe-bar-date=2024-05-08,extras,,unverified,/calendar/,
+/events/list/?tribe-bar-date=2024-05-14,extras,,unverified,/calendar/,
+/events/list/?tribe-bar-date=2024-05-15,extras,,unverified,/calendar/,
+/events/list/?tribe-bar-date=2024-05-16,extras,,unverified,/calendar/,
+/events/list/?tribe-bar-date=2024-05-24,extras,,unverified,/calendar/,
+/events/list/?tribe-bar-date=2024-05-27,extras,,unverified,/calendar/,
+/events/list/?tribe-bar-date=2024-06-01,extras,,unverified,/calendar/,
+/events/month/,extras,200,needs approved equivalent,/calendar/,Redirects to /project/monthly-meetings/.
+/events/month/2024-03/,extras,,unverified,/calendar/,
+/events/month/2024-04/,extras,,unverified,/calendar/,
+/events/month/2024-04/?ical=1,extras,,unverified,/calendar/,
+/events/month/2024-04/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/month/2024-05/,extras,,unverified,/calendar/,
+/events/month/2024-06/,extras,,unverified,/calendar/,
+/events/month/2024-06/?ical=1,extras,,unverified,/calendar/,
+/events/month/2024-06/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/month/2024-07/,extras,,unverified,/calendar/,
+/events/month/?ical=1,extras,,unverified,/calendar/,
+/events/month/?outlook-ical=1,extras,,unverified,/calendar/,
+/events/today/,extras,,unverified,/calendar/,
+/events/today/?ical=1,extras,,unverified,/calendar/,
+/events/today/?outlook-ical=1,extras,,unverified,/calendar/,
+/get-in-touch/,extras,404,unverified,,WordPress returned 404.
+/home/a-veteran-is-a-veteran/,extras,404,unverified,,WordPress returned 404.
+/home/advancing-the-vision/,extras,404,unverified,,WordPress returned 404.
+/home/american-values-patriotism/,extras,404,unverified,,WordPress returned 404.
+/home/family-community-engagement/,extras,404,unverified,,WordPress returned 404.
+/home/honor-remembrance/,extras,404,unverified,,WordPress returned 404.
+/home/selfless-service/,extras,404,unverified,,WordPress returned 404.
+/home/the-4-pillars/,extras,404,unverified,,WordPress returned 404.
+/home/the-4-pillars/americanism/,extras,404,unverified,,WordPress returned 404.
+/home/the-4-pillars/national-security/,extras,404,unverified,,WordPress returned 404.
+/home/the-4-pillars/veterans-affairs-rehabilitation/,extras,404,unverified,,WordPress returned 404.
+/home/the-4-pillars/youth-children/,extras,404,unverified,,WordPress returned 404.
+/page-layout1/,extras,404,unverified,,WordPress returned 404.
+/pete-history-arc/,extras,404,unverified,,WordPress returned 404.
+/post-64-blog/,extras,404,unverified,,WordPress returned 404.
+/post-blog/,extras,404,unverified,,WordPress returned 404.
+/post-blog/?et_blog,extras,404,unverified,,WordPress returned 404.
+/post-officers/,extras,404,unverified,,WordPress returned 404.
+/previous-post-officers/,extras,404,unverified,,WordPress returned 404.
+/veterans-helping-veterans/,extras,404,unverified,,WordPress returned 404.

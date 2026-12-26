@@ -1,5 +1,4 @@
-'use client'
-
+import { CookiePreferencesButton } from '@/components/cookie-consent/CookiePreferencesButton'
 import React from 'react'
 import Link from 'next/link'
 import { Mail, Phone, MapPin } from 'lucide-react'
@@ -8,7 +7,7 @@ import { postInfo } from '@/lib/post-info'
 import { MANAGE_THIS_SITE_TEXT, manageThisSiteHref } from '@/lib/manage-this-site'
 
 const Footer: React.FC = () => {
-  const currentYear = React.useMemo(() => new Date().getFullYear(), [])
+  const currentYear = new Date().getFullYear()
 
   const quickLinks = [
     { name: 'Home', href: '/' },
@@ -167,6 +166,8 @@ const Footer: React.FC = () => {
           >
             Free For Charity
           </Link>
+          {' | '}
+          <CookiePreferencesButton />
           {manageThisSiteHref() && (
             <>
               {' | '}

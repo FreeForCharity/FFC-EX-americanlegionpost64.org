@@ -1,5 +1,7 @@
 /* Fonts are now loaded via next/font in layout.tsx for optimal performance */
 @import 'tailwindcss';
+/* Unused template sections bring external stock-image URLs into the Post 64 stylesheet. */
+@source not '../components/tools-for-success';
 
 :root {
   /* Brand tokens */
@@ -17,6 +19,48 @@
 html,
 body {
   scroll-behavior: smooth !important;
+}
+
+/* Long pages must finish moving to keyboard focus immediately. */
+html:has(:focus-visible),
+html:has(:focus-visible) body {
+  scroll-behavior: auto !important;
+}
+
+/* Keep keyboard focus clear of the fixed header and the first-visit notice. */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+html:has(#cookie-banner) {
+  --notice-space: min(24rem, 100dvh - 8rem);
+  scroll-padding-bottom: var(--notice-space);
+
+  @media (width >= 48rem) {
+    --notice-space: min(14rem, 100dvh - 8rem);
+  }
+
+  /* Leave room for the bar and a wrapped desktop submenu link, including its outline. */
+  @media (width > 1140px) {
+    --notice-space: min(14rem, 100dvh - 11rem);
+  }
+}
+
+#cookie-banner {
+  max-height: var(--notice-space);
+  overflow-y: auto;
+
+  /* Leave room for the focused link on short landscape screens. */
+  @media (height < 28rem) {
+    > div {
+      padding-block: 0.25rem;
+    }
+
+    h3,
+    p {
+      margin-bottom: 0;
+    }
+  }
 }
 
 @theme inline {

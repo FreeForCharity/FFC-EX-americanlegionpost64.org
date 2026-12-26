@@ -1,7 +1,7 @@
 {
   "name": "American Legion Post 64",
   "short_name": "Post 64",
-  "icons": [{ "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" }],
+  "icons": [{ "src": "./icon.svg", "type": "image/svg+xml", "sizes": "any" }],
   "theme_color": "#0a2540",
   "background_color": "#ffffff",
   "display": "standalone"

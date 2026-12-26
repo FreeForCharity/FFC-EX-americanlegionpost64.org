@@ -1,4 +1,5 @@
 import React from 'react'
+import { assetPath } from '@/lib/assetPath'
 import Link from 'next/link'
 import { getLatestNews } from '@/data/news'
 import { formatPostDate } from '@/lib/format-date'
@@ -42,7 +43,7 @@ export const LatestNews: React.FC = () => {
               {post.coverImage ? (
                 /* eslint-disable-next-line @next/next/no-img-element */
                 <img
-                  src={post.coverImage}
+                  src={assetPath(post.coverImage)}
                   alt={post.coverAlt ?? ''}
                   loading="lazy"
                   className="w-full h-44 object-cover"

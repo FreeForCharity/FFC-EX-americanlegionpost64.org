@@ -1,119 +1,76 @@
-/**
- * Static events list for American Legion Post 64.
- *
- * WordPress calendar plugins cannot be exported to a static site, so we
- * publish events as plain TypeScript records. To add or remove an event,
- * edit this file and re-deploy.
- *
- * Conventions:
- *   - `start` and `end` are ISO 8601 datetimes in America/Phoenix (no DST).
- *   - One-time events use a fixed date; recurring events use the `recurrence`
- *     string for human reading (the date itself should be the next upcoming).
- *   - Sort order is computed at read-time in `getUpcomingEvents`.
- */
+import publishedDates from './post-64/calendar.json'
 
 export interface Event {
-  /** Stable slug used as a React key. */
-  id: string
-  /** Human title shown on the calendar card. */
   title: string
-  /** ISO datetime for the event start (America/Phoenix). */
+  /** America/Phoenix, ISO 8601 with offset. All-day ends are exclusive. */
   start: string
-  /** Optional ISO datetime for the event end. */
-  end?: string
-  /** Optional human-readable recurrence description. */
-  recurrence?: string
-  /** Where it happens. */
-  location: string
-  /** One- or two-sentence description shown on the card. */
-  description: string
-  /** Tag shown above the title, e.g. "Meeting", "Social", "Community Service". */
-  category?: string
+  end: string
+  allDay?: boolean
+  location?: string
+  description?: string
+  checkSummerSchedule?: boolean
+  overlappingMeeting?: boolean
+  scheduleNote?: string
 }
 
-const events: Event[] = [
+export const publicCalendar =
+  'https://outlook.office365.com/owa/calendar/c67dd9081f5f42fd83c5a9f88ad05443@americanlegionpost64.org/6cc06ee8d129416d9211f0a4e4c890b014384596194765479388/calendar.html'
+
+// Only the confirmed, public Outlook dates published as of 15 December 2026.
+// The snapshot expands RRULEs through their stated limits, honoring exceptions.
+// The Post's December announcement adds these two dates. Its December 16
+// membership meeting is already in Outlook and is listed just once.
+const announced: Event[] = [
   {
-    id: 'happy-hour-connections-may-2026',
-    title: 'Happy Hour Connections',
-    start: '2026-05-19T15:30:00-07:00',
-    end: '2026-05-19T19:00:00-07:00',
-    recurrence: '1st and 4th Wednesdays each month',
-    location: 'Philly’s Sports Bar, Ahwatukee',
-    description:
-      'An informal social mixer for veterans, members, and guests. Pull up a chair, share a drink, and connect with the Post 64 community.',
-    category: 'Social',
+    title: 'Morning Coffee Connections',
+    start: '2026-12-16T07:00:00-07:00',
+    end: '2026-12-16T09:00:00-07:00',
+    location: 'Parlor Doughnuts, 4025 E. Chandler Blvd.',
+    description: 'All veterans, families and friends are welcome.',
   },
   {
-    id: 'post-64-elections-may-2026',
-    title: 'Post 64 Elections & Monthly Meeting',
-    start: '2026-05-20T16:30:00-07:00',
-    end: '2026-05-20T18:00:00-07:00',
-    location: 'Ahwatukee Recreation Center, 5001 E Cheyenne Dr, Phoenix',
-    description:
-      'Annual election of post officers, held during the regular Members’ Business Meeting on the third Wednesday. All members in good standing are encouraged to attend and vote.',
-    category: 'Meeting',
-  },
-  {
-    id: 'coffee-connection-may-2026',
-    title: 'Coffee Connection',
-    start: '2026-05-13T07:00:00-07:00',
-    end: '2026-05-13T09:00:00-07:00',
-    recurrence: '2nd and 3rd Wednesdays each month',
-    location: 'The Buzzed Goat, Ahwatukee',
-    description:
-      'Early-morning coffee gathering for members and Ahwatukee veterans. A quiet way to start the day in good company — newcomers always welcome.',
-    category: 'Social',
-  },
-  {
-    id: 'executive-committee-june-2026',
-    title: 'Executive Committee Meeting',
-    start: '2026-06-10T16:00:00-07:00',
-    end: '2026-06-10T17:30:00-07:00',
-    recurrence: '2nd Wednesday each month',
-    location: 'Ahwatukee Recreation Center, 5001 E Cheyenne Dr, Phoenix',
-    description:
-      'Monthly Executive Committee working session. Officers and committee chairs review business in advance of the Members’ Business Meeting.',
-    category: 'Meeting',
-  },
-  {
-    id: 'members-business-june-2026',
-    title: 'Members’ Business Meeting',
-    start: '2026-06-17T16:30:00-07:00',
-    end: '2026-06-17T18:00:00-07:00',
-    recurrence: '3rd Wednesday each month',
-    location: 'Ahwatukee Recreation Center, 5001 E Cheyenne Dr, Phoenix',
-    description:
-      'Our standing monthly business meeting. Committee reports, event planning, and a Commander’s update. Open to all members in good standing.',
-    category: 'Meeting',
-  },
-  {
-    id: 'adopt-a-street-cleanup-2026',
-    title: 'Adopt-A-Street Cleanup',
-    start: '2026-05-30T07:30:00-07:00',
-    end: '2026-05-30T09:30:00-07:00',
-    recurrence: 'Approximately every other month',
-    location: 'Designated stretch along East Chandler Boulevard, Ahwatukee',
-    description:
-      'Volunteers gather early to keep our adopted stretch of road clean. Gloves, bags, and safety vests provided — bring sturdy shoes and a water bottle.',
-    category: 'Community Service',
+    title: 'Happy Hour',
+    start: '2026-12-23T15:30:00-07:00',
+    end: '2026-12-23T19:00:00-07:00',
+    location: 'Philly’s, 4855 E Warner Rd.',
+    description: 'All veterans, families and friends are welcome.',
   },
 ]
 
-/**
- * Returns events whose start time is today or later, sorted soonest-first.
- *
- * Past events are filtered out at request time so the calendar always
- * shows what is actually upcoming, without needing a content edit.
- */
+export const allEvents: readonly Event[] = [...publishedDates, ...announced].sort(
+  (a, b) => Date.parse(a.start) - Date.parse(b.start)
+)
+
+/** Keep events, including multi-day observances, visible through their last day. */
 export function getUpcomingEvents(now: Date = new Date()): Event[] {
-  return events
-    .filter((e) => new Date(e.start).getTime() >= now.getTime())
-    .sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime())
+  return allEvents.filter((event) => Date.parse(event.end) > now.getTime())
 }
 
-/** Returns the next `n` upcoming events (default 5). */
 export function getNextUpcomingEvents(n = 5, now: Date = new Date()): Event[] {
   return getUpcomingEvents(now).slice(0, n)
 }
 
-export { events as allEvents }
+const timeZone = 'America/Phoenix'
+const day = new Intl.DateTimeFormat('en-US', {
+  timeZone,
+  weekday: 'short',
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+})
+const time = new Intl.DateTimeFormat('en-US', {
+  timeZone,
+  hour: 'numeric',
+  minute: '2-digit',
+})
+
+export function formatEventRange(event: Event) {
+  const start = Date.parse(event.start)
+  const last = Date.parse(event.end) - (event.allDay ? 1 : 0)
+  const firstDay = day.format(start)
+  const lastDay = day.format(last)
+  const dateRange = firstDay === lastDay ? firstDay : firstDay + ' – ' + lastDay
+  if (event.allDay) return dateRange + ' · All day'
+  const end = firstDay === lastDay ? time.format(last) : lastDay + ', ' + time.format(last)
+  return firstDay + ', ' + time.format(start) + ' – ' + end
+}

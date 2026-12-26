@@ -44,8 +44,10 @@ describe('Footer component', () => {
   it('should have email contact link', () => {
     render(<Footer />)
     const links = screen.getAllByRole('link')
-    const emailLink = links.find((link) => link.getAttribute('href')?.includes('mailto:'))
-    expect(emailLink).toBeDefined()
+    const emailLinks = links.filter((link) => link.getAttribute('href')?.includes('mailto:'))
+    expect(emailLinks).toHaveLength(1)
+    expect(emailLinks[0]).toHaveAttribute('href', 'mailto:admin@americanlegionpost64.org')
+    expect(emailLinks[0]).toHaveTextContent('admin@americanlegionpost64.org')
   })
 
   it('should not have accessibility violations', async () => {

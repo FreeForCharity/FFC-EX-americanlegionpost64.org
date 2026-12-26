@@ -1,0 +1,846 @@
+{
+  "dimensions": {
+    "/post-64/media/09-10-00-o0kxgo-8b45bc5f7e.webp": [526, 526],
+    "/post-64/media/24-01-15-medical-equipment-team-nu5hbx-6c5bb28c13.webp": [1920, 1440],
+    "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg": [1635, 1080],
+    "/post-64/media/carlthaydenphoenixva-kplfel-f09673d8d7.jpg": [1360, 853],
+    "/post-64/media/preview-9a3609b9ef33.webp": [2976, 1984],
+    "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp": [1620, 1080],
+    "/post-64/media/23-11-11-car-show-ahwatukee-park-zdspd2-56b7f9a31c.webp": [1080, 752],
+    "/post-64/media/street-cleaning-ru1ufx-65af70431a.webp": [1235, 725],
+    "/post-64/media/image000002-1-yx8g03-f3fae4318a.jpg": [1200, 1600],
+    "/post-64/media/preview-8ffc746cbe3a.webp": [2048, 1536],
+    "/post-64/media/img-2402-nc3dbk-e3a460c5ca.webp": [1440, 1080],
+    "/post-64/media/24-05-15-colorguard-easvk9-3009e51d73.webp": [526, 789],
+    "/post-64/media/img-5600-kivp72-c891f7e0b4.webp": [2976, 1984],
+    "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp": [640, 470],
+    "/post-64/media/preview-5bb28349e575.webp": [2976, 1984],
+    "/post-64/media/20250219-0392-ugbt6n-75a983eb39.webp": [2976, 1984],
+    "/post-64/media/23-09-27-flag-veteran-social-mixer-hkj4l2-a718992ee6.webp": [960, 640],
+    "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp": [720, 540],
+    "/post-64/media/preview-076f7b6f6b00.webp": [960, 640],
+    "/post-64/media/img-6334-ddisqs-f7a20c4c30.webp": [2976, 1984],
+    "/post-64/media/preview-2af55924ce08.webp": [2976, 1984],
+    "/post-64/media/img-5954-etgfla-05b902cb00.webp": [2976, 1984],
+    "/post-64/media/chatgpt-image-sep-29-2025-12-10-03-am-c694f609d0.webp": [1536, 1024],
+    "/post-64/media/ahwatukee-sign-stk3be-075dc26939.webp": [1920, 1280],
+    "/post-64/media/preview-af88fd7a735b.webp": [960, 640],
+    "/post-64/media/preview-949d9a8080cd.webp": [960, 640],
+    "/post-64/media/img-6042-oztghp-980ea296f0.webp": [2976, 1984],
+    "/post-64/media/download-s3m4hh-ba7468c2b9.webp": [270, 186],
+    "/post-64/media/23-02-00-og-springfestival-fgjqom-8b3bd06523.webp": [4032, 3024],
+    "/post-64/media/download-3-h95ytn-d1e70c919c.webp": [275, 183],
+    "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp": [2048, 1366],
+    "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp": [1366, 2048],
+    "/post-64/media/518287277-10166003830137782-49476584639020715-711cf84e8a.jpg": [1545, 1080],
+    "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp": [1290, 1838],
+    "/post-64/media/preview-4e3cf74495f6.webp": [2048, 1536],
+    "/post-64/media/img-1436-dbgrkg-44032de202.webp": [720, 1080],
+    "/post-64/media/572075310-122246174786177691-2023536841328028-2b34b5746e.webp": [1440, 1078],
+    "/post-64/media/569131409-122246174756177691-8216387183124375-3c816fae45.webp": [1440, 1080],
+    "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp": [860, 627],
+    "/post-64/media/20250219-0379-ubbr3b-feeb693292.webp": [1620, 1080],
+    "/post-64/media/preview-4ccfa61cb75c.webp": [918, 1080],
+    "/post-64/media/img-0097-r4zmp6-cd8d419ed3.webp": [1440, 1080],
+    "/post-64/media/121f8166-7988-4b4e-8705-75df208dee04-mphasz-66ed6a38d2.webp": [240, 320],
+    "/post-64/media/20250219-0505-yafb8x-c794ac345e.webp": [1620, 1080],
+    "/post-64/media/az-veterans-letter-r9sehb-f5b7556603.webp": [835, 1080],
+    "/post-64/media/img-8017-copy-npwr1h-7a5fd2c95f.webp": [1620, 1080]
+  },
+  "routes": {
+    "/": [
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/preview-af88fd7a735b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp"
+    ],
+    "/2019-boys-state/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/2019-june-executive-meeting/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/2681-2/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/4-20-street-clean-up-day/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/a-place-to-write-memories-of-pete/": ["/post-64/media/img-0097-r4zmp6-cd8d419ed3.webp"],
+    "/adopt-a-street-1st-quarter-2024/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/afn-article-50th-arc/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/afn-article-alice/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/afn-article-saying-farewell/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/afn-article-second-female-commander/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/ahwatukee-veterans-day-car-show/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/alice-maynards-celebration-of-life/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/american-flag-retirement-boxes/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/american-legion-medallion-program-2024/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/american-legion-post-honor-guard-and-color-guard/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/annoucment-of-candidates-for-the-2024-2025-year/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/annual-remembrance-ceremony-2024/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/april-2026-events-highlights/": ["/post-64/media/img-8017-copy-npwr1h-7a5fd2c95f.webp"],
+    "/arc-craft-show/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/arc-open-house/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/auxiliarys-merry-christmas-concert-ft-marcos-de-niza-choir/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/brenda-smulls-final-salute-2023-2024/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/certificate-for-post-growth/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/community-engagement-brandon-riggs/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/day-of-infamy/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/elections-2024/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/fall-fest-2024/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/fathers-day-2019/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/fifth-friday-veterans-social-mixer/": [
+      "/post-64/media/121f8166-7988-4b4e-8705-75df208dee04-mphasz-66ed6a38d2.webp"
+    ],
+    "/first-meeting-back-for-the-year-2024-2025/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/home/privacy-policy/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/home/privacy-policy/ada-compliance/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/home/privacy-policy/data-collection-data-usage/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/home/privacy-policy/terms-conditions/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/home/privacy-policy/we-dont-share-your-information/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/how-we-can-help/": ["/post-64/media/24-01-15-medical-equipment-team-nu5hbx-6c5bb28c13.webp"],
+    "/how-we-can-help/benefits-from-the-department-of-veterans-affairs/": [
+      "/post-64/media/download-s3m4hh-ba7468c2b9.webp"
+    ],
+    "/how-we-can-help/helping-you-access-va-healthcare/": [
+      "/post-64/media/carlthaydenphoenixva-kplfel-f09673d8d7.jpg"
+    ],
+    "/how-we-can-help/national-resources/": ["/post-64/media/preview-4ccfa61cb75c.webp"],
+    "/how-we-can-help/national-resources/national-american-legion-advocacy/": [
+      "/post-64/media/23-09-27-flag-veteran-social-mixer-hkj4l2-a718992ee6.webp"
+    ],
+    "/how-we-can-help/national-resources/national-emergency-fund/": [
+      "/post-64/media/image000002-1-yx8g03-f3fae4318a.jpg"
+    ],
+    "/how-we-can-help/national-resources/national-temporary-financial-assistance/": [
+      "/post-64/media/preview-949d9a8080cd.webp"
+    ],
+    "/how-we-can-help/post-resources/": [
+      "/post-64/media/23-11-11-car-show-ahwatukee-park-zdspd2-56b7f9a31c.webp"
+    ],
+    "/how-we-can-help/post-resources/post-64s-list-of-financial-resources/": [
+      "/post-64/media/20250219-0392-ugbt6n-75a983eb39.webp"
+    ],
+    "/landing-page/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/letters-received-from-mark-kelly-and-mayor-kate-gallego/": [
+      "/post-64/media/az-veterans-letter-r9sehb-f5b7556603.webp"
+    ],
+    "/medical-equipment-donations/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/membership/": ["/post-64/media/preview-9a3609b9ef33.webp"],
+    "/membership/benefits-of-membership/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/membership/meet-our-members/": ["/post-64/media/preview-076f7b6f6b00.webp"],
+    "/membership/members-resources/": ["/post-64/media/preview-af88fd7a735b.webp"],
+    "/membership/membership-types/": ["/post-64/media/img-5954-etgfla-05b902cb00.webp"],
+    "/membership/membership-types/join-today/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/membership/membership-types/renew-your-membership/": [
+      "/post-64/media/23-02-00-og-springfestival-fgjqom-8b3bd06523.webp"
+    ],
+    "/memorial-day-2023/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/memorial-wall/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/national-poppy-day/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/newsroom/": ["/post-64/media/518287277-10166003830137782-49476584639020715-711cf84e8a.jpg"],
+    "/newsroom/ahwatukee-post-64-press-releases-and-blogs/": [
+      "/post-64/media/preview-5bb28349e575.webp"
+    ],
+    "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/2/": [
+      "/post-64/media/preview-5bb28349e575.webp"
+    ],
+    "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/3/": [
+      "/post-64/media/preview-5bb28349e575.webp"
+    ],
+    "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/4/": [
+      "/post-64/media/preview-5bb28349e575.webp"
+    ],
+    "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/5/": [
+      "/post-64/media/preview-5bb28349e575.webp"
+    ],
+    "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/6/": [
+      "/post-64/media/preview-5bb28349e575.webp"
+    ],
+    "/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/7/": [
+      "/post-64/media/preview-5bb28349e575.webp"
+    ],
+    "/newsroom/post-64-in-the-news/": ["/post-64/media/street-cleaning-ru1ufx-65af70431a.webp"],
+    "/newsroom/post-64s-monthly-newsletter/": [
+      "/post-64/media/chatgpt-image-sep-29-2025-12-10-03-am-c694f609d0.webp"
+    ],
+    "/post-64-announces-change-to-annual-fundraising-events/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/post-64s-first-female-commander/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/press-release-buddy-check-program/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/press-releasee-announcement-of-meeting-time-change1630hrs/": [
+      "/post-64/media/img-5600-kivp72-c891f7e0b4.webp"
+    ],
+    "/project/1st-vice-commander/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/2nd-vice-commander/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/adjutant/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/allied-missions/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/annual-honor-remembrance/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/capitol-hill-actions/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/chaplain/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/memorial-day-veterans-day-poppy-drive-frys/": [
+      "/post-64/media/preview-8ffc746cbe3a.webp"
+    ],
+    "/project/monthly-meetings/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/national-american-legion-2/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/national-state-conventions/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/post-64-calendar/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/post-history/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/post_commander/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/public-affairs-officer/": ["/post-64/media/img-2402-nc3dbk-e3a460c5ca.webp"],
+    "/project/quaterly-phoenix-street-cleaning/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/school-award-medal-program/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/sgt-arms/": ["/post-64/media/24-05-15-colorguard-easvk9-3009e51d73.webp"],
+    "/project/the-fifth-fridays-veterans-social-mixer/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/treasurer/": [
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp",
+      "/post-64/media/23-09-20-three-generations-of-veterans-zd5l1s-ce18eb32d7.webp",
+      "/post-64/media/img-5588-lgqnnf-d04678dbfb.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp"
+    ],
+    "/project/veteran-service-officer/": ["/post-64/media/preview-5bb28349e575.webp"],
+    "/purchase-tickets-for-auxiliary-merry-christmas-concert/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/remembering-legionnarie-jack-armstrong/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/run-for-the-fallen/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/somebody-cares/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/spring-fling/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/stand-tall-stand-bright-be-the-light/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/support-veterans/": ["/post-64/media/img-6334-ddisqs-f7a20c4c30.webp"],
+    "/support-veterans/donate/": [
+      "/post-64/media/569131409-122246174756177691-8216387183124375-3c816fae45.webp"
+    ],
+    "/support-veterans/peter-h-meier/": ["/post-64/media/img-0097-r4zmp6-cd8d419ed3.webp"],
+    "/support-veterans/planned-giving/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/support-veterans/volunteer/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/the-deeper-meaning-of-veterans-day/": ["/post-64/media/09-10-00-o0kxgo-8b45bc5f7e.webp"],
+    "/the-forever-gi-bill/": ["/post-64/media/download-3-h95ytn-d1e70c919c.webp"],
+    "/the-power-of-presence/": [
+      "/post-64/media/572075310-122246174786177691-2023536841328028-2b34b5746e.webp"
+    ],
+    "/veteran-social-mixer-01-2024/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/veteran-social-mixer-09-2023/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/veteran-social-mixer-11-2023/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/veteran-social-mixer-april-2023/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/veteran-social-mixer-january-31-2025/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/474109331-122196589358177691-4975836935460349-b798c8e120.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/preview-2af55924ce08.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp",
+      "/post-64/media/flags-arc-scadjj-5c4c8abe17.jpg"
+    ],
+    "/veterans-legislative-outlook-for-2026/": [
+      "/post-64/media/20250219-0505-yafb8x-c794ac345e.webp"
+    ],
+    "/what-we-do/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/what-we-do/engaging-young-leaders/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/what-we-do/in-ahwatukee/": ["/post-64/media/ahwatukee-sign-stk3be-075dc26939.webp"],
+    "/what-we-do/legislative-priorities/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/what-we-do/serving-veterans-military/": ["/post-64/media/img-6042-oztghp-980ea296f0.webp"],
+    "/who-we-are/": ["/post-64/media/24-01-15-medical-equipment-team-nu5hbx-6c5bb28c13.webp"],
+    "/who-we-are/contact-us/": [
+      "/post-64/media/img-1436-dbgrkg-44032de202.webp",
+      "/post-64/media/preview-4e3cf74495f6.webp",
+      "/post-64/media/img-1018-u4j7d1-eb2b913f6f.webp",
+      "/post-64/media/505773839-10236770064969624-22397507300143526-e228ae7b6b.webp",
+      "/post-64/media/img-6042-oztghp-980ea296f0.webp",
+      "/post-64/media/preview-949d9a8080cd.webp",
+      "/post-64/media/img-1434-c6ogrl-9793e54aa0.webp"
+    ],
+    "/who-we-are/our-leadership/": ["/post-64/media/20250219-0379-ubbr3b-feeb693292.webp"],
+    "/who-we-are/our-mission/": [
+      "/post-64/media/24-01-15-medical-equipment-team-nu5hbx-6c5bb28c13.webp"
+    ],
+    "/who-we-are/our-organization/": ["/post-64/media/23-12-07-flagpole-llbjuy-af4ed230d5.webp"],
+    "/who-we-are/our-partnerships/": ["/post-64/media/img-6042-oztghp-980ea296f0.webp"]
+  }
+}

@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test'
 import { testConfig } from './test.config'
 
+const home = (process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/'
+
 /**
  * Copyright Notice Tests
  *
@@ -15,32 +17,30 @@ import { testConfig } from './test.config'
 test.describe('Footer Copyright Notice', () => {
   test('should display copyright notice with current year', async ({ page }) => {
     // Navigate to the homepage
-    await page.goto('/')
+    await page.goto(home)
 
     // Get the current year
     const currentYear = new Date().getFullYear()
 
-    // Find the footer paragraph containing the copyright text
-    const footerText = page.locator(`footer p:has-text("${testConfig.copyright.searchText}")`)
+    // Find the footer element containing the copyright text
+    const footerText = page.locator(`footer small:has-text("${testConfig.copyright.searchText}")`)
 
     // Verify the copyright notice is visible
     await expect(footerText).toBeVisible()
 
     // Verify it contains the copyright symbol and current year
-    await expect(footerText).toContainText(`© ${currentYear}`)
+    await expect(footerText).toContainText(`© Copyright ${currentYear}`)
 
     // Verify the complete copyright text is present
     await expect(footerText).toContainText(testConfig.copyright.text)
   })
 
-  test('should display link to organization website in copyright notice', async ({ page }) => {
+  test('should display footer credit for Free For Charity', async ({ page }) => {
     // Navigate to the homepage
-    await page.goto('/')
+    await page.goto(home)
 
-    // Find the link within the copyright notice
-    const copyrightLink = page.locator(
-      `footer p:has-text("${testConfig.copyright.searchText}") a[href="${testConfig.copyright.linkUrl}"]`
-    )
+    // Find the management credit in the footer
+    const copyrightLink = page.locator(`footer a[href="${testConfig.copyright.linkUrl}"]`)
 
     // Verify the link is visible
     await expect(copyrightLink).toBeVisible()

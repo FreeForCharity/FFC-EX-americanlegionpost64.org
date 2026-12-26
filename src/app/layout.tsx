@@ -1,7 +1,7 @@
+import { previewImages } from '@/lib/post-64-previews'
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
-import Header from './../components/header'
-import Footer from './../components/footer'
+import SiteFrame from '@/components/SiteFrame'
 import CookieConsent from './../components/cookie-consent'
 import GoogleTagManager, { GoogleTagManagerNoScript } from './../components/google-tag-manager'
 import {
@@ -14,9 +14,10 @@ import {
   montserrat,
   cinzel,
 } from '@/lib/fonts'
+import { assetPath } from '@/lib/assetPath'
 
-// Get basePath for GitHub Pages deployment
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ''
+// The static export emits the Post 64 mark at /icon.svg for both uses.
+const postIcon = { url: assetPath('/icon.svg'), type: 'image/svg+xml' }
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://americanlegionpost64.org'),
@@ -58,26 +59,16 @@ export const metadata: Metadata = {
     title: 'American Legion Post 64 | Ahwatukee, Phoenix, AZ',
     description:
       "Ahwatukee's only local veterans' organization. Veterans Helping Veterans since 1919.",
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'American Legion Post 64',
-      },
-    ],
+    images: previewImages('/'),
   },
   twitter: {
     card: 'summary_large_image',
     title: 'American Legion Post 64 | Ahwatukee',
     description: 'Veterans Helping Veterans while strengthening the community around us.',
-    images: ['/og-image.png'],
+    images: previewImages('/').slice(0, 1),
   },
-  icons: {
-    icon: [{ url: `${basePath}/icon.svg`, type: 'image/svg+xml' }],
-    apple: [{ url: `${basePath}/apple-icon.svg`, type: 'image/svg+xml' }],
-  },
-  manifest: `${basePath}/site.webmanifest`,
+  icons: { icon: postIcon, apple: postIcon },
+  manifest: assetPath('/site.webmanifest'),
 }
 
 export const viewport: Viewport = {
@@ -111,13 +102,11 @@ export default function RootLayout({
         <GoogleTagManagerNoScript />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-black focus:shadow-lg"
+          className="fixed top-2 left-2 z-[60] -translate-y-[150%] rounded bg-white px-4 py-2 text-black shadow-lg focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-white"
         >
           Skip to main content
         </a>
-        <Header />
-        {children}
-        <Footer />
+        <SiteFrame copyrightYear={new Date().getFullYear()}>{children}</SiteFrame>
         <CookieConsent />
       </body>
     </html>

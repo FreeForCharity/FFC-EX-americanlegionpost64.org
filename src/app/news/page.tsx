@@ -1,4 +1,7 @@
+import { socialMetadata } from '@/lib/post-64-previews'
+import { Archive } from '@/components/post-64/PublicPage'
 import type { Metadata } from 'next'
+import { assetPath } from '@/lib/assetPath'
 import Link from 'next/link'
 import { PageHeader } from '@/components/ui/page-shell'
 import { newsPosts } from '@/data/news'
@@ -8,25 +11,35 @@ export const metadata: Metadata = {
   title: 'Newsroom',
   description:
     'News, event recaps, and reflections from the members of American Legion Post 64 in Ahwatukee, Phoenix.',
-  alternates: { canonical: '/news' },
-  openGraph: {
-    title: 'Newsroom — American Legion Post 64',
-    description:
-      'News, event recaps, and reflections from the members of American Legion Post 64 in Ahwatukee, Phoenix.',
-    type: 'website',
-  },
+  alternates: { canonical: '/news/' },
+  ...socialMetadata('/news/', '/newsroom/'),
+}
+
+// Keep the subjects in frame in the existing 12rem cards. The document and
+// the small portrait photograph need their full height at every card width.
+const coverClasses: Record<string, string> = {
+  'the-deeper-meaning-of-veterans-day': 'object-cover object-top',
+  'a-place-to-write-memories-of-pete': 'object-cover object-[50%_8%]',
+  'veterans-legislative-outlook-for-2026': 'object-cover object-[50%_15%]',
+  'letters-received-from-mark-kelly-and-mayor-kate-gallego': 'object-contain',
+  'fifth-friday-veterans-social-mixer': 'object-contain',
 }
 
 export default function NewsArchivePage() {
   return (
-    <>
+    <main>
       <PageHeader
         eyebrow="Newsroom"
         title="Post 64 News & Stories"
         intro="Event recaps, member reflections, and updates from the work we do for Ahwatukee veterans. Newest posts first."
       />
-      <main className="bg-white py-12 md:py-16">
+      <div className="bg-white py-12 md:py-16">
         <div className="mx-auto max-w-[1100px] px-6">
+          <p>
+            <Link className="underline font-bold text-[#8b1024]" href="/newsroom/">
+              Post 64 Newsroom
+            </Link>
+          </p>
           {newsPosts.length === 0 ? (
             <p className="text-gray-700">No posts yet. Check back soon.</p>
           ) : (
@@ -42,10 +55,10 @@ export default function NewsArchivePage() {
                   {post.coverImage ? (
                     /* eslint-disable-next-line @next/next/no-img-element */
                     <img
-                      src={post.coverImage}
+                      src={assetPath(post.coverImage)}
                       alt={post.coverAlt ?? ''}
                       loading="lazy"
-                      className="w-full h-48 object-cover"
+                      className={`w-full h-48 min-[580px]:max-md:h-64 ${coverClasses[post.slug] ?? 'object-cover'}`}
                     />
                   ) : (
                     <div
@@ -71,9 +84,9 @@ export default function NewsArchivePage() {
                     <Link
                       href={`/news/${post.slug}`}
                       className="text-sm font-bold text-[#b71c1c] uppercase tracking-wide hover:underline self-start"
-                      aria-label={`Read full post: ${post.title}`}
+                      aria-label={`Read summary of ${post.title}`}
                     >
-                      Read the full story →
+                      Read summary →
                     </Link>
                   </div>
                 </li>
@@ -81,7 +94,8 @@ export default function NewsArchivePage() {
             </ul>
           )}
         </div>
-      </main>
-    </>
+        <Archive />
+      </div>
+    </main>
   )
 }

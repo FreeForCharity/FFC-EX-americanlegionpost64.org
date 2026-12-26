@@ -1,12 +1,17 @@
+import { socialMetadata } from '@/lib/post-64-previews'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { newsPosts } from '@/data/news'
+import { archives } from '@/lib/post-64-archives'
+import pages from '@/data/post-64/pages.json'
+import { PostLink } from '@/components/post-64/PostLink'
 import { PageHeader, PageBody } from '@/components/ui/page-shell'
 import { postInfo } from '@/lib/post-info'
 
 export const metadata: Metadata = {
   title: 'Sitemap',
   description: 'Human-readable sitemap for the American Legion Post 64 website.',
-  alternates: { canonical: '/sitemap' },
+  alternates: { canonical: '/sitemap/' },
+  ...socialMetadata('/sitemap/', '/'),
 }
 
 interface LinkItem {
@@ -26,6 +31,20 @@ const groups: { title: string; items: LinkItem[] }[] = [
         label: 'About Post 64',
         href: '/about',
         description: 'Our mission, the Four Pillars, and where we meet.',
+      },
+      {
+        label: 'Who We Are',
+        href: '/who-we-are/',
+      },
+      {
+        label: 'Our Mission',
+        href: '/who-we-are/our-mission',
+        description: 'How Post 64 supports veterans and their families in Ahwatukee.',
+      },
+      {
+        label: 'Our Organization',
+        href: '/who-we-are/our-organization',
+        description: 'Post 64’s roots in Ahwatukee, local projects and sister post in Guadalupe.',
       },
       {
         label: 'Leadership',
@@ -65,15 +84,40 @@ const groups: { title: string; items: LinkItem[] }[] = [
       {
         label: 'Donate & Support',
         href: '/donate',
-        description: 'Mail-in, online, in-kind, and planned giving.',
+        description: 'Check, in-kind, and planned giving information.',
       },
     ],
+  },
+  {
+    title: 'Post 64 pages and archive',
+    items: pages
+      .filter(({ path }) => !['/', '/who-we-are/our-mission/'].includes(path))
+      .map(({ title, path }) => ({ label: title, href: path })),
+  },
+  {
+    title: 'News summaries',
+    items: newsPosts.map((post) => ({ label: post.title, href: '/news/' + post.slug + '/' })),
+  },
+  {
+    title: 'Topics and authors',
+    items: archives.map(({ title, path }) => {
+      const section = path.split('/')[1]
+      const kind = {
+        topics: 'Topic',
+        tag: 'Tag',
+        author: 'Author',
+        project_category: 'Project category',
+      }[section]
+      return { label: kind + ' · ' + title, href: path }
+    }),
   },
   {
     title: 'Legal & Accessibility',
     items: [
       { label: 'ADA Compliance', href: '/ada-compliance' },
       { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Cookie Policy', href: '/cookie-policy/' },
+      { label: 'Terms of Service', href: '/terms-of-service/' },
       { label: 'Sitemap (this page)', href: '/sitemap' },
     ],
   },
@@ -92,7 +136,7 @@ const groups: { title: string; items: LinkItem[] }[] = [
       },
       {
         label: 'myLegion Member Portal',
-        href: 'https://www.legion.org/myLegion',
+        href: 'https://mylegion.org/',
         external: true,
       },
       {
@@ -106,7 +150,7 @@ const groups: { title: string; items: LinkItem[] }[] = [
 
 export default function SitemapPage() {
   return (
-    <>
+    <main>
       <PageHeader
         eyebrow="Find Your Way"
         title="Sitemap"
@@ -123,7 +167,7 @@ export default function SitemapPage() {
             </h2>
             <ul className="list-none p-0 space-y-3">
               {g.items.map((item) => (
-                <li key={item.label} className="border-l-4 border-[#c8a04a] pl-4 py-1">
+                <li key={item.href} className="border-l-4 border-[#c8a04a] pl-4 py-1">
                   {item.external ? (
                     <a
                       href={item.href}
@@ -134,9 +178,9 @@ export default function SitemapPage() {
                       {item.label} ↗
                     </a>
                   ) : (
-                    <Link href={item.href} className="text-[#b71c1c] font-bold hover:underline">
+                    <PostLink href={item.href} className="text-[#b71c1c] font-bold hover:underline">
                       {item.label}
-                    </Link>
+                    </PostLink>
                   )}
                   {item.description ? (
                     <p className="text-sm text-gray-700 mt-1">{item.description}</p>
@@ -150,6 +194,6 @@ export default function SitemapPage() {
           </section>
         ))}
       </PageBody>
-    </>
+    </main>
   )
 }

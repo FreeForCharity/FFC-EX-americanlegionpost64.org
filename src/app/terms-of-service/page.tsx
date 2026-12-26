@@ -1,7 +1,11 @@
+import { socialMetadata } from '@/lib/post-64-previews'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
+  alternates: { canonical: '/terms-of-service/' },
+  ...socialMetadata('/terms-of-service/', '/home/privacy-policy/terms-conditions/'),
   description:
     'Terms of Service for the American Legion Post 64 website in Ahwatukee, Phoenix, AZ.',
 }
@@ -87,7 +91,7 @@ export default function TermsOfService() {
           The Site is hosted as a volunteer-maintained project by{' '}
           <a
             href="https://freeforcharity.org"
-            className="text-[#007bff] underline"
+            className="text-[#005ea8] underline"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -109,9 +113,9 @@ export default function TermsOfService() {
         </h2>
         <p className="text-[14px] text-[#666] pb-[16px] leading-[24px] font-[500]">
           Questions about these Terms can be directed to the Post via the{' '}
-          <a href="/contact" className="text-[#007bff] underline">
+          <Link href="/contact" className="text-[#005ea8] underline">
             contact page
-          </a>
+          </Link>
           .
         </p>
       </div>
