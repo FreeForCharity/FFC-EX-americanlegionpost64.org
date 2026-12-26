@@ -95,7 +95,7 @@ test.describe('Google Tag Manager Integration', () => {
     await page.reload()
     await expect.poll(consent).toEqual(['default denied denied', 'update denied denied'])
     await page.getByRole('contentinfo').getByRole('button', { name: 'Cookie preferences' }).click()
-    await page.getByRole('checkbox', { name: 'Enable analytics cookies' }).check()
+    await page.getByRole('checkbox', { name: 'Enable analytics cookies' }).press('Space')
     await page.getByRole('button', { name: 'Save Preferences' }).click()
     await expect.poll(async () => (await consent()).at(-1)).toBe('update granted denied')
   })
