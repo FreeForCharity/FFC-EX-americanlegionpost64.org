@@ -18,7 +18,7 @@ export default function LeadershipPage() {
       <PageHeader
         eyebrow="Officers & Service"
         title="Post 64 Leadership"
-        intro="Contact the Commander or Veteran Service Officer at Ahwatukee Post 64."
+        intro="Who leads Ahwatukee Post 64, and how to reach them."
       />
       <PageBody>
         <p>
@@ -33,49 +33,20 @@ export default function LeadershipPage() {
           <h2 id="post-officers" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
             Post Officers
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {postInfo.leadership.map((p) => {
-              const initials = p.name
-                .split(' ')
-                .map((n) => n[0])
-                .slice(0, 2)
-                .join('')
-              return (
-                <article
-                  key={p.name}
-                  className="bg-white border border-gray-200 border-t-4 border-t-[#b71c1c] rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow"
-                >
-                  <div className="flex items-center gap-4 mb-4">
-                    <div
-                      className="w-14 h-14 rounded-full bg-gradient-to-br from-[#0a2647] via-[#0e3a6f] to-[#102a4c] text-white flex items-center justify-center text-[20px] font-bold flex-shrink-0"
-                      aria-hidden="true"
-                    >
-                      {initials}
-                    </div>
-                    <div>
-                      <p className="uppercase text-[#b71c1c] tracking-[0.2em] text-xs font-bold aria-font">
-                        {p.title}
-                      </p>
-                      <p className="text-xl font-bold text-[#0a2647] mt-0.5">{p.name}</p>
-                    </div>
-                  </div>
-                  <dl className="space-y-1 text-sm border-t border-gray-100 pt-3">
-                    <div>
-                      <dt className="sr-only">Phone</dt>
-                      <dd>
-                        <a
-                          href={`tel:+${p.tel}`}
-                          className="text-[#0a2647] hover:text-[#b71c1c] font-semibold"
-                        >
-                          {p.phone}
-                        </a>
-                      </dd>
-                    </div>
-                  </dl>
-                </article>
-              )
-            })}
-          </div>
+          <p>
+            The Post’s members elect its officers. The{' '}
+            <Link className="underline" href={postInfo.officersPage}>
+              Executive Committee page
+            </Link>{' '}
+            says what each officer does and who holds the office.
+          </p>
+          <p>
+            To reach any of them, call the Post at{' '}
+            <a href={postInfo.phone.href} className="text-[#b71c1c] font-semibold">
+              {postInfo.phone.label}
+            </a>
+            .
+          </p>
         </section>
 
         <section aria-labelledby="vso-role">
@@ -88,7 +59,7 @@ export default function LeadershipPage() {
           </p>
           <p>
             If you or a loved one needs help understanding or filing for VA benefits, please call
-            our VSO directly.
+            the Post and ask for the VSO.
           </p>
         </section>
 
@@ -96,7 +67,7 @@ export default function LeadershipPage() {
           <h2 id="get-involved" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
             Want to Get Involved?
           </h2>
-          <p>Contact the Commander to ask about committee work or volunteering.</p>
+          <p>Call the Post to ask about committee work or volunteering.</p>
         </section>
       </PageBody>
     </main>

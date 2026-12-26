@@ -129,21 +129,13 @@ const Footer: React.FC = () => {
               {postInfo.address.line2}
             </span>
           </a>
-          {postInfo.leadership.map((p) => (
-            <a
-              key={p.name}
-              href={`tel:${p.tel}`}
-              className="flex items-start gap-3 hover:text-[#c8a04a] transition-colors"
-            >
-              <Phone className="w-5 h-5 text-[#c8a04a] flex-shrink-0 mt-0.5" />
-              <span className="text-sm">
-                <span className="block font-[600]">{p.title}</span>
-                <span className="block">
-                  {p.name} · {p.phone}
-                </span>
-              </span>
-            </a>
-          ))}
+          <a
+            href={postInfo.phone.href}
+            className="flex items-start gap-3 hover:text-[#c8a04a] transition-colors"
+          >
+            <Phone className="w-5 h-5 text-[#c8a04a] flex-shrink-0 mt-0.5" />
+            <span className="text-sm">{postInfo.phone.label}</span>
+          </a>
           <a
             href={`mailto:${postInfo.email}`}
             className="flex items-start gap-3 hover:text-[#c8a04a] transition-colors break-all"

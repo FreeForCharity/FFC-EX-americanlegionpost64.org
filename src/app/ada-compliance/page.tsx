@@ -80,13 +80,9 @@ export default function AdaCompliancePage() {
             </li>
             <li>
               <strong>Phone:</strong>{' '}
-              <a
-                href={`tel:+${postInfo.leadership[0].tel}`}
-                className="text-[#b71c1c] font-semibold"
-              >
-                {postInfo.leadership[0]?.phone}
-              </a>{' '}
-              (Commander {postInfo.leadership[0]?.name})
+              <a href={postInfo.phone.href} className="text-[#b71c1c] font-semibold">
+                {postInfo.phone.label}
+              </a>
             </li>
             <li>
               <strong>Mail:</strong> {postInfo.address.full}

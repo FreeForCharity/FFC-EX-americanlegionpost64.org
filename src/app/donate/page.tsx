@@ -87,9 +87,9 @@ export default function DonatePage() {
             <li>Corporate sponsorships</li>
           </ul>
           <p>
-            To discuss a gift, contact our Commander, {postInfo.leadership[0]?.name} at{' '}
-            <a href={`tel:+${postInfo.leadership[0].tel}`} className="text-[#b71c1c] font-semibold">
-              {postInfo.leadership[0]?.phone}
+            To discuss a gift, call the Post at{' '}
+            <a href={postInfo.phone.href} className="text-[#b71c1c] font-semibold">
+              {postInfo.phone.label}
             </a>
             .
           </p>
@@ -125,14 +125,12 @@ export default function DonatePage() {
             contact:
           </p>
           <ul className="list-none p-0 space-y-2">
-            {postInfo.leadership.map((p) => (
-              <li key={p.name}>
-                <strong>{p.title}:</strong> {p.name} —{' '}
-                <a href={`tel:+${p.tel}`} className="text-[#b71c1c] font-semibold">
-                  {p.phone}
-                </a>
-              </li>
-            ))}
+            <li>
+              <strong>Phone:</strong>{' '}
+              <a href={postInfo.phone.href} className="text-[#b71c1c] font-semibold">
+                {postInfo.phone.label}
+              </a>
+            </li>
             <li>
               <strong>Email:</strong>{' '}
               <a
