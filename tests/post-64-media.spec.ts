@@ -71,8 +71,9 @@ for (const width of [390, 1440]) {
         expect(bounds.title).toBeGreaterThanOrEqual(bounds.header - 1)
         expect(bounds.calendar).toBeGreaterThan(bounds.paragraph)
       }
-      // WordPress home repeats the events row three times, each with its own
-      // news slider; every copy uses the same controls, so drive the first.
+      // WordPress home showed the events row three times, the last two left over
+      // from November. This site shows the current one once.
+      if (route === '/') await expect(page.locator('main .et_pb_post_slider')).toHaveCount(1)
       const slider = page.locator('main .et_pb_post_slider').first()
       const track = slider.locator('.et_pb_slides')
       const slides = track.locator(':scope > .et_pb_slide')
