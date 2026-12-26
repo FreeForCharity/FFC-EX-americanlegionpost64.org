@@ -1793,7 +1793,11 @@
     letter-spacing: 1px !important;
   }
 }
-/* A phone number beside its label needs more than its colour to look like a link. */
+/* A phone number beside its label needs more than its colour to look like a link:
+   the number is underlined and the label isn't. */
+.page :global(#main-content) :global(.et_pb_module_header):has(a[href^='tel:']) {
+  text-decoration: none !important;
+}
 .page :global(#main-content) :global(.et_pb_module_header) a[href^='tel:'] {
   text-decoration: underline !important;
 }
