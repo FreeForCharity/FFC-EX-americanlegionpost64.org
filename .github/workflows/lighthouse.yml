@@ -36,7 +36,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -124,6 +124,8 @@ jobs:
         with:
           name: lighthouse-reports
           path: .lighthouseci
+          # upload-artifact leaves out dot folders unless asked, so nothing was kept.
+          include-hidden-files: true
           retention-days: 30
 
       - name: Comment PR with Lighthouse results
@@ -143,7 +145,7 @@ jobs:
             }
 
             // Find all JSON report files
-            const files = fs.readdirSync(resultsDir).filter(f => f.endsWith('.json'));
+            const files = fs.readdirSync(resultsDir).filter(f => /^lhr-.*\.json$/.test(f));
             if (files.length === 0) {
               console.log('No Lighthouse JSON reports found');
               return;

@@ -58,7 +58,7 @@ if (process.env.SMOKE_BASE_URL) {
 
     await page.goto('donate/')
     const online = page.getByRole('region', { name: 'Online', exact: true })
-    await expect(online.getByRole('link', { name: /donate/i })).toHaveAttribute(
+    await expect(online.getByRole('link', { name: 'Open the donation page' })).toHaveAttribute(
       'href',
       new RegExp('/' + donatePage + '$')
     )

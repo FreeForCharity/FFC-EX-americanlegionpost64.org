@@ -1793,7 +1793,11 @@
     letter-spacing: 1px !important;
   }
 }
-/* A phone number beside its label needs more than its colour to look like a link. */
+/* A phone number beside its label needs more than its colour to look like a link:
+   the number is underlined and the label isn't. */
+.page :global(#main-content) :global(.et_pb_module_header):has(a[href^='tel:']) {
+  text-decoration: none !important;
+}
 .page :global(#main-content) :global(.et_pb_module_header) a[href^='tel:'] {
   text-decoration: underline !important;
 }
@@ -1808,12 +1812,55 @@
   :global(.et_pb_blurb_0) {
   background: none !important;
 }
-/* The shadow behind these small red links blurs into the letters. */
+/* The same happens to a heading and two footer lines: white boxes under white text. */
 .page
-  :global(.page-how-we-can-help--post-resources)
+  :is(
+    :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs),
+    :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--3)
+  )
   :global(#main-content)
-  :is(:global(.et_pb_text_10), :global(.et_pb_text_11), :global(.et_pb_text_17))
-  :is(h2, h3, p, li, a, strong, b),
+  :global(.et_pb_text_76),
+.page
+  :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--3)
+  :global(#main-content)
+  :global(.et_pb_heading_37) {
+  background: none !important;
+}
+.page
+  :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--3)
+  :global(#page-container)
+  :global(#main-content)
+  :is(:global(.et_pb_blurb_7), :global(.et_pb_blurb_8), :global(.et_pb_blurb_9))
+  :global(.et-pb-icon) {
+  color: #002868 !important;
+}
+/* These links took the colour of the panel they sit on. */
+.page :global(#page-container) :global(#main-content) :global(.post-zeffy-fallback) a,
+.page :global(#page-container) :global(#main-content) a:global(.post-blog-address) {
+  color: inherit !important;
+}
 .page :global(#main-content) :global(.post-locations) :is(li, a, strong) {
   text-shadow: none !important;
+}
+/* The archive lists show the same button, white on white. */
+.index
+  :global(#main-content)
+  :global(.entry-content)
+  :global(.et_pb_section)
+  a:global(.et_pb_button)[href*='freeforcharity.org'] {
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  color: white !important;
+  background-color: #002868 !important;
+}
+/* On a phone these navy headings ran from the white half onto the photo. */
+@media (max-width: 980px) {
+  .page
+    :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--6)
+    :global(#page-container)
+    :global(#main-content)
+    :is(:global(.et_pb_section_9), :global(.et_pb_column_19)) {
+    background: white !important;
+  }
 }

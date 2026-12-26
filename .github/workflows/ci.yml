@@ -21,6 +21,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Every job here only reads the code.
+permissions:
+  contents: read
+
 jobs:
   test-and-build:
     name: Test and Build
@@ -36,7 +40,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -64,6 +68,15 @@ jobs:
         env:
           CI: true
 
+      # The suite the deployed site gets, so what would fail there fails here first.
+      - name: Run the post-deploy checks on this build
+        run: |
+          pnpm exec serve out --listen tcp://127.0.0.1:3100 --no-clipboard > /dev/null 2>&1 &
+          timeout 30 bash -c 'until curl -sfo /dev/null http://127.0.0.1:3100/; do sleep 1; done'
+          pnpm exec playwright test --config playwright.smoke.config.ts --reporter=list
+        env:
+          SMOKE_BASE_URL: http://127.0.0.1:3100
+
       - name: Test policy links under the GitHub Pages project path
         run: bash scripts/test-policy-links-project-path.sh
 
@@ -76,3 +89,34 @@ jobs:
             .next/
             out/
           retention-days: 7
+
+  # The Donate, Memorial Wall and newsletter forms stay hidden until the Post names
+  # its own. This builds the site with fictional ones, so the day a real form is
+  # added is not the first time anything checks how it shows.
+  form-fixtures:
+    name: Giving and newsletter forms
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Check the forms with fictional campaigns
+        run: bash scripts/test-post-64-fixtures.sh
