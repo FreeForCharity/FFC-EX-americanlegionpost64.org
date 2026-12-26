@@ -3,7 +3,7 @@ on:
   push:
     branches: ['scratch/post-64-audit']
 permissions:
-  contents: read
+  contents: write
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -40,9 +40,14 @@ jobs:
         run: |
           tar czf audit-out/html.tgz --exclude='*.webp' --exclude='*.jpg' --exclude='*.png' --exclude='*.mp4' --exclude='*.jpeg' --exclude='*.pdf' out
           find out -type f -printf '%s %P\n' > audit-out/files.txt
-      - uses: actions/upload-artifact@v7
+      - name: Save results to a scratch branch
         if: always()
-        with:
-          name: audit-${{ matrix.part }}
-          path: audit-out/
-          retention-days: 5
+        env:
+          PART: ${{ matrix.part }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd audit-out && rm -f html.tgz.tmp
+          git init -q -b "scratch/audit-out-$PART"
+          git config user.name github-actions && git config user.email actions@github.com
+          git add -A && git commit -qm "scratch audit output"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "scratch/audit-out-$PART"
