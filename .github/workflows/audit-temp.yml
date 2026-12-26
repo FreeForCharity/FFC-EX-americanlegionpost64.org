@@ -1,0 +1,53 @@
+name: Scratch site audit
+on:
+  push:
+    branches: ['scratch/post-64-audit']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [desktop-0, desktop-1, desktop-2, desktop-3, phone-0, phone-1, phone-2, phone-3]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run build
+        env:
+          NEXT_PUBLIC_GITHUB_REPOSITORY: ${{ github.repository }}
+      - name: Audit
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          pnpm exec serve out --listen tcp://127.0.0.1:3000 --no-clipboard >/dev/null 2>&1 &
+          sleep 3
+          mkdir -p audit-out
+          case "$PART" in
+            links|live) node audit/external.cjs 2>&1 | tee audit-out/$PART.log ;;
+            *) node audit/browser.cjs 2>&1 | tee audit-out/$PART.log ;;
+          esac
+      - name: Pack html
+        if: always() && matrix.part == 'links'
+        run: |
+          tar czf audit-out/html.tgz --exclude='*.webp' --exclude='*.jpg' --exclude='*.png' --exclude='*.mp4' --exclude='*.jpeg' --exclude='*.pdf' out
+          find out -type f -printf '%s %P\n' > audit-out/files.txt
+      - name: Save results to a scratch branch
+        if: always()
+        env:
+          PART: ${{ matrix.part }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd audit-out && rm -f html.tgz.tmp
+          git init -q -b "scratch/audit-out-$PART"
+          git config user.name github-actions && git config user.email actions@github.com
+          git add -A && git commit -qm "scratch audit output"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "scratch/audit-out-$PART"
