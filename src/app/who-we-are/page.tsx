@@ -454,7 +454,7 @@ function ContactUs() {
             </li>
             <li>
               <DetailIcon name="phone-alt" />
-              Veteran Service Officer: <a href="tel:+14802340755">(480) 234-0755</a>
+              Veteran Service Officer: <a href="tel:+14807577779">(480) 757-7779</a>
             </li>
             <li>
               <DetailIcon name="envelope" />

@@ -188,11 +188,12 @@ test('Donate and Memorial Wall say their forms are not open yet; Contact opens t
   await expect(page).toHaveURL(mount + '/memorial-wall/')
   await expect(main.locator('[data-pending-form="memorial"]')).toHaveCount(1)
 
-  // The FFC /donate/ page keeps its button to the Post's donate page.
+  // The FFC /donate/ page sends donors to this site's donate page, never to the
+  // WordPress one that this site replaces.
   await page.goto(mount + '/donate/')
-  await expect(main.getByRole('link', { name: 'Donate Online (current site)' })).toHaveAttribute(
+  await expect(main.getByRole('link', { name: 'Open the donation page' })).toHaveAttribute(
     'href',
-    canonical + '/support-veterans/donate/'
+    mount + '/support-veterans/donate/'
   )
 })
 

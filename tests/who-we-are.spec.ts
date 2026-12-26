@@ -155,10 +155,10 @@ test('direct visits keep the original fragment spellings and the contact popup',
         return [inner.left - panel.left, panel.right - inner.right].map(Math.round)
       })
       expect(gaps).toEqual([25, 25])
-      // The WordPress popup lists the VSO at (480) 234-0755 (checked 2026-12-17).
-      await expect(dialog.getByRole('link', { name: '(480) 234-0755' })).toHaveAttribute(
+      // Every page sends VSO calls to the Post's own line, as the footer does.
+      await expect(dialog.getByRole('link', { name: '(480) 757-7779' })).toHaveAttribute(
         'href',
-        'tel:+14802340755'
+        'tel:+14807577779'
       )
     }
     await dialog.getByRole('button', { name: 'Close' }).click()
