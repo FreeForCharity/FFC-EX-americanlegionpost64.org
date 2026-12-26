@@ -1842,3 +1842,21 @@
 .page :global(#main-content) :global(.post-locations) :is(li, a, strong) {
   text-shadow: none !important;
 }
+/* The archive lists show the same footer copies. */
+.index :global(#main-content) :global([data-post-footer-copy]) :global(a.et_pb_button) {
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  color: white !important;
+  background-color: #002868 !important;
+}
+/* On a phone these navy headings ran from the white half onto the photo. */
+@media (max-width: 980px) {
+  .page
+    :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--6)
+    :global(#page-container)
+    :global(#main-content)
+    :is(:global(.et_pb_section_9), :global(.et_pb_column_19)) {
+    background: white !important;
+  }
+}
