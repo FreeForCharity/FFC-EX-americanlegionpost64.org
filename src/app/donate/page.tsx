@@ -51,18 +51,16 @@ export default function DonatePage() {
             Online
           </h2>
           <p>
-            We are migrating our website in phases. Until our new on-site donation experience is
-            live, you can give online through our current site:
+            The Post&rsquo;s donation page shows whether its online form is open, and how to give
+            until then.
           </p>
           <p>
-            <a
-              href={postInfo.externalLinks.donatePage}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/support-veterans/donate/"
               className="inline-flex items-center px-6 py-3 rounded-full bg-[#b71c1c] hover:bg-[#9b1414] text-white font-bold uppercase tracking-wide transition-colors"
             >
-              Donate Online (current site)
-            </a>
+              Open the donation page
+            </Link>
           </p>
         </section>
 
@@ -87,9 +85,9 @@ export default function DonatePage() {
             <li>Corporate sponsorships</li>
           </ul>
           <p>
-            To discuss a gift, contact our Commander, {postInfo.leadership[0]?.name} at{' '}
-            <a href={`tel:+${postInfo.leadership[0].tel}`} className="text-[#b71c1c] font-semibold">
-              {postInfo.leadership[0]?.phone}
+            To discuss a gift, call the Post at{' '}
+            <a href={postInfo.phone.href} className="text-[#b71c1c] font-semibold">
+              {postInfo.phone.label}
             </a>
             .
           </p>
@@ -125,14 +123,12 @@ export default function DonatePage() {
             contact:
           </p>
           <ul className="list-none p-0 space-y-2">
-            {postInfo.leadership.map((p) => (
-              <li key={p.name}>
-                <strong>{p.title}:</strong> {p.name} —{' '}
-                <a href={`tel:+${p.tel}`} className="text-[#b71c1c] font-semibold">
-                  {p.phone}
-                </a>
-              </li>
-            ))}
+            <li>
+              <strong>Phone:</strong>{' '}
+              <a href={postInfo.phone.href} className="text-[#b71c1c] font-semibold">
+                {postInfo.phone.label}
+              </a>
+            </li>
             <li>
               <strong>Email:</strong>{' '}
               <a

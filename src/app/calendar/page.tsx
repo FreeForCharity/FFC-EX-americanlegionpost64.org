@@ -94,14 +94,12 @@ export default function CalendarPage() {
           </h2>
           <p>Contact Post 64 to confirm meeting dates, times and locations.</p>
           <ul className="list-none p-0 space-y-2">
-            {postInfo.leadership.map((p) => (
-              <li key={p.name}>
-                <strong>{p.title}:</strong> {p.name} —{' '}
-                <a href={`tel:+${p.tel}`} className="text-[#b71c1c] font-semibold">
-                  {p.phone}
-                </a>
-              </li>
-            ))}
+            <li>
+              <strong>Phone:</strong>{' '}
+              <a href={postInfo.phone.href} className="text-[#b71c1c] font-semibold">
+                {postInfo.phone.label}
+              </a>
+            </li>
           </ul>
         </section>
       </PageBody>

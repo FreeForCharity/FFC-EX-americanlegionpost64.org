@@ -108,14 +108,12 @@ export default function MembersPage() {
             your dues are current, reach out to the Post directly and we will help you sort it out:
           </p>
           <ul className="list-none p-0 space-y-2">
-            {postInfo.leadership.map((p) => (
-              <li key={p.name}>
-                <strong>{p.title}:</strong> {p.name} —{' '}
-                <a href={`tel:+${p.tel}`} className="text-[#b71c1c] font-semibold">
-                  {p.phone}
-                </a>
-              </li>
-            ))}
+            <li>
+              <strong>Phone:</strong>{' '}
+              <a href={postInfo.phone.href} className="text-[#b71c1c] font-semibold">
+                {postInfo.phone.label}
+              </a>
+            </li>
             <li className="flex items-start gap-2">
               <Mail className="w-4 h-4 text-[#c8a04a] flex-shrink-0 mt-1" aria-hidden="true" />
               <span>
