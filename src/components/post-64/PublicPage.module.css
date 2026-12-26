@@ -1842,8 +1842,12 @@
 .page :global(#main-content) :global(.post-locations) :is(li, a, strong) {
   text-shadow: none !important;
 }
-/* The archive lists show the same footer copies. */
-.index :global(#main-content) :global([data-post-footer-copy]) :global(a.et_pb_button) {
+/* The archive lists show the same button, white on white. */
+.index
+  :global(#main-content)
+  :global(.entry-content)
+  :global(.et_pb_section)
+  a:global(.et_pb_button)[href*='freeforcharity.org'] {
   max-width: 100%;
   box-sizing: border-box;
   white-space: normal;
