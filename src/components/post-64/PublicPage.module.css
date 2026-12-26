@@ -1006,6 +1006,7 @@
     :global(a:where(:not(.et_pb_button))),
     em,
     i,
+    :global(.et_pb_text_inner),
     :global(.et_pb_blurb_description)
   ) {
   color: var(--post-ink) !important;
@@ -1650,6 +1651,27 @@
   right: 22px;
   opacity: 1;
 }
+/* A touch screen has no hover to bring the arrows out. */
+@media (hover: none) {
+  .page :global(.et_pb_slider .et-pb-arrow-prev) {
+    left: 6px;
+    opacity: 1;
+  }
+  .page :global(.et_pb_slider .et-pb-arrow-next) {
+    right: 6px;
+    opacity: 1;
+  }
+}
+/* The dots stay 7px wide inside a 24px target (WCAG 2.5.8). */
+.page :global(#main-content) :global(.et_pb_slider .et-pb-controllers a) {
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 8.5px solid transparent;
+  border-radius: 50%;
+  background-clip: padding-box;
+}
 .page :global(.et-pb-slider-arrows a:focus-visible),
 .page :global(.et-pb-controllers a:focus-visible) {
   outline: 3px solid #002868;
@@ -1720,4 +1742,51 @@
   color: black;
   font-size: 16px;
   font-weight: 700;
+}
+
+/* Text that WordPress shows in nearly its own background colour. An accordion's
+   panel changes colour as it opens, so its text follows the state. */
+.page
+  :global(.page-newsroom)
+  :global(#page-container)
+  :global(#main-content)
+  :global(details.et_pb_accordion_item):not([open])
+  > summary {
+  color: #9b1030 !important;
+}
+.page
+  :global(.page-membership--benefits-of-membership)
+  :global(#page-container)
+  :global(#main-content)
+  :global(details.et_pb_accordion_item)[open]
+  :is(summary, div, p, strong, li) {
+  color: white !important;
+  text-shadow: none !important;
+}
+.page :global(#page-container) :global(#main-content) :global(.et_pb_button) {
+  text-shadow: none !important;
+}
+
+/* WordPress's own copy of the site footer inside a page: its copyright line was
+   pulled 100px left, over the button beside it or off a phone's screen, and the
+   button's wide letters ran past a narrow phone. */
+.page :global(#page-container) :global(#main-content) :global([data-post-footer-copy] .et_pb_text) {
+  margin-left: 0 !important;
+}
+.page
+  :global(#page-container)
+  :global(#main-content)
+  :global([data-post-footer-copy] .et_pb_button) {
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+}
+@media (max-width: 480px) {
+  .page
+    :global(#page-container)
+    :global(#main-content)
+    :global([data-post-footer-copy] .et_pb_button) {
+    padding-inline: 0.5em !important;
+    letter-spacing: 1px !important;
+  }
 }
