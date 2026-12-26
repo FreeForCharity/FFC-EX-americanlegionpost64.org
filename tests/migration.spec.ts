@@ -81,15 +81,13 @@ test('service destinations stay separate from WordPress and from each other', as
   }
   await page.goto(mount + '/members/')
   await expect(page.locator('main a[href="https://mylegion.org/"]')).toBeVisible()
-  // Until the Post names their own Zeffy forms, Donate and Memorial Wall keep their own
-  // WordPress forms. Neither reaches the Meier memorial, Spring Fling or any other campaign.
+  // Until the Post names their own Zeffy forms, Donate and Memorial Wall say so.
+  // Neither reaches the Meier memorial, Spring Fling or any other campaign.
   for (const path of ['/support-veterans/donate/', '/memorial-wall/']) {
     await page.goto(mount + path)
-    await expect(page.locator('main form[id^="forminator-module-"]')).toHaveCount(1)
+    await expect(page.locator('main [data-pending-form]')).toHaveCount(1)
     await expect(
-      page.locator(
-        'main form:not([id^="forminator-module-"]), main iframe, main [href*="zeffy.com"], main [href*="peter-h-meier"]'
-      )
+      page.locator('main form, main iframe, main [href*="zeffy.com"], main [href*="peter-h-meier"]')
     ).toHaveCount(0)
   }
   // FFC's Ways to Give page links to the Post's Donate page and embeds nothing.
@@ -111,10 +109,10 @@ test('historic aliases serve the original destination with its own canonical URL
   }
 })
 
-test('Donate and Memorial Wall keep their own WordPress forms; Contact opens the Post’s Zeffy page', async ({
+test('Donate and Memorial Wall say their forms are not open yet; Contact opens the Post’s Zeffy page', async ({
   page,
 }) => {
-  // Tests run offline: record what each page asks the Post's WordPress forms backend for.
+  // Tests run offline: record what each page asks the Post's WordPress site for.
   const backend: string[] = []
   page.on('request', (request) => {
     const url = new URL(request.url())
@@ -136,35 +134,34 @@ test('Donate and Memorial Wall keep their own WordPress forms; Contact opens the
   await giving.click()
   await expect(page).toHaveURL(mount + '/support-veterans/donate/')
 
-  for (const [route, form, details] of [
-    ['/support-veterans/donate/', '987542841', ''],
+  for (const [route, text] of [
+    [
+      '/support-veterans/donate/',
+      'Online donations aren’t open on this page yet. Until they are, you can give by check or email Admin@AmericanLegionPost64.org.',
+    ],
     [
       '/memorial-wall/',
-      '987543095',
-      ' with your veteran’s name and branch of service, and the name and mailing address for your poppy',
+      'The Memorial Wall form isn’t open on this page yet. To honor a veteran now, email Admin@AmericanLegionPost64.org with your veteran’s name and branch of service, and the name and mailing address for your poppy. For the donation, you can give by check.',
     ],
   ]) {
     backend.length = 0
     if (new URL(page.url()).pathname !== mount + route) await page.goto(mount + route)
-    const placeholder = main.locator('form#forminator-module-' + form)
-    await expect(placeholder).toHaveCount(1)
-    await expect(placeholder).toHaveAttribute('data-forminator-render', '0')
-    // With WordPress unreachable, visitors get the Post's published address instead of a
-    // blank space, and on the Memorial Wall what the Post needs from them.
-    const note = main.locator('.post-form-unavailable')
-    await expect(note).toHaveText(
-      'This form could not be loaded. Please try again later, or email Admin@AmericanLegionPost64.org' +
-        details +
-        '.'
-    )
+    const note = main.locator('.post-form-pending')
+    await expect(note).toHaveText(text)
     await expect(
       note.getByRole('link', { name: 'Admin@AmericanLegionPost64.org' })
     ).toHaveAttribute('href', 'mailto:Admin@AmericanLegionPost64.org')
-    expect(backend, route).toContain('/wp-includes/js/jquery/jquery.min.js')
-    await expect(
-      page.locator('link[href="' + mount + '/post-64/forms/' + form + '.min.css"]')
-    ).toHaveCount(1)
+    await expect(note.getByRole('link', { name: 'give by check' })).toHaveAttribute(
+      'href',
+      mount + '/donate/#check'
+    )
+    await expect(main.locator('form, iframe')).toHaveCount(0)
+    expect(backend, route).toEqual([])
   }
+  // The check link reaches the mailing address.
+  await main.getByRole('link', { name: 'give by check' }).click()
+  await expect(page).toHaveURL(mount + '/donate/#check')
+  await expect(main.getByText('Make checks payable to')).toBeVisible()
 
   for (const route of ['/who-we-are/contact-us/', '/membership/']) {
     backend.length = 0
@@ -177,8 +174,7 @@ test('Donate and Memorial Wall keep their own WordPress forms; Contact opens the
     await expect(
       contact.getByRole('link', { name: 'Admin@AmericanLegionPost64.org' })
     ).toHaveAttribute('href', 'mailto:Admin@AmericanLegionPost64.org')
-    await expect(main.locator('form, .post-form-unavailable')).toHaveCount(0)
-    await expect(page.locator('link[href*="/post-64/forms/"]')).toHaveCount(0)
+    await expect(main.locator('form, .post-form-pending')).toHaveCount(0)
     // These pages ask the Post's WordPress for nothing.
     expect(backend, route).toEqual([])
   }
@@ -190,7 +186,7 @@ test('Donate and Memorial Wall keep their own WordPress forms; Contact opens the
     await expect(link).toHaveAccessibleName('Ahwatukee Post 64 Press Release & Blogs')
   await wall.first().click()
   await expect(page).toHaveURL(mount + '/memorial-wall/')
-  await expect(main.locator('form#forminator-module-987543095')).toHaveCount(1)
+  await expect(main.locator('[data-pending-form="memorial"]')).toHaveCount(1)
 
   // The FFC /donate/ page keeps its button to the Post's donate page.
   await page.goto(mount + '/donate/')
@@ -200,13 +196,13 @@ test('Donate and Memorial Wall keep their own WordPress forms; Contact opens the
   )
 })
 
-test('the note that replaces an unavailable WordPress form stays readable and reachable by keyboard', async ({
+test('the note in place of a form that is not open yet stays readable and reachable by keyboard', async ({
   page,
 }) => {
   // Both forms sit in headings, whose small caps, underline and shadow the note must not take.
   for (const route of ['/support-veterans/donate/', '/memorial-wall/']) {
     await page.goto(mount + route)
-    const note = page.getByRole('main').locator('.post-form-unavailable')
+    const note = page.getByRole('main').locator('.post-form-pending')
     await expect(note).toBeVisible()
     const link = note.getByRole('link', { name: 'Admin@AmericanLegionPost64.org' })
     const contrast = await note.evaluate((element) => {

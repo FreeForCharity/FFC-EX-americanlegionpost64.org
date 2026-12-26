@@ -33,8 +33,8 @@ import styles from './NewsletterPopup.module.css'
 // - The close button removes it until the next page.
 // - A sign-up shows "You have Successfully Subscribed!", is remembered for 365
 //   days with Bloom's own cookie, and closes the pop-up 1.4 seconds later.
-// - An empty email only marks the field; other problems show Bloom's messages
-//   above the fields. A request that fails leaves the button loading, as on live,
+// - An empty email marks the field, as on live, and also says so in words. Other
+//   problems show Bloom's messages above the fields. A request that fails leaves the button loading, as on live,
 //   and another click sends it again.
 // It covers the whole page, so unlike Bloom's it is a real modal dialog: named,
 // focused when it opens, with the page behind it inert, Tab kept inside, Escape
@@ -298,7 +298,8 @@ export function NewsletterPopup({ action }: { action: string }) {
     setWarn(false)
     if (address === '') {
       setWarn(true)
-      return
+      email.current?.focus()
+      return fail('Please enter your email address.')
     }
     const fields = bloomFields({
       first: first.current?.value ?? '',
@@ -379,7 +380,12 @@ export function NewsletterPopup({ action }: { action: string }) {
               {!done && (
                 <form method="post" className="clearfix" onSubmit={submit}>
                   {error && (
-                    <h2 key={attempt} className="et_bloom_error_message">
+                    <h2
+                      key={attempt}
+                      id="post-newsletter-error"
+                      role="alert"
+                      className="et_bloom_error_message"
+                    >
                       {error}
                     </h2>
                   )}
@@ -405,6 +411,9 @@ export function NewsletterPopup({ action }: { action: string }) {
                         ref={email}
                         placeholder="Email"
                         aria-label="Email"
+                        aria-required="true"
+                        aria-invalid={warn || error === 'Invalid email' || undefined}
+                        aria-describedby={error ? 'post-newsletter-error' : undefined}
                         className={warn ? 'et_bloom_warn_field' : undefined}
                       />
                     </p>

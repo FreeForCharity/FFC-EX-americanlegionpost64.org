@@ -4,7 +4,7 @@ import { zeffyCampaigns } from '../../src/lib/post-64-zeffy'
 
 // General giving is the Post's own Donate page, as on WordPress. It shows the Post's
 // general Zeffy donation form once src/data/post-64/zeffy-campaigns.json names one, and
-// the WordPress Forminator form 987542841 until then.
+// a note on the ways to give that work now until then.
 // The Peter H. Meier campaign is a memorial gift and never a general Donate target.
 const donatePage = 'support-veterans/donate/'
 const campaigns = zeffyCampaigns(
@@ -13,17 +13,17 @@ const campaigns = zeffyCampaigns(
 const { donate } = campaigns
 const donateForm = donate
   ? 'iframe[src="https://www.zeffy.com/embed/donation-form/' + donate.slug + '"]'
-  : 'form#forminator-module-987542841'
+  : '[data-pending-form="donate"]'
 const meier = 'in-the-remembrance-of-peter-h-meier'
 
-// On the Post's own domain the WordPress forms no longer work, and the pages show only a
-// note, so both forms must be on Zeffy by then.
+// Until a form is on Zeffy its page shows only that note, so both must be there before
+// the Post's own domain moves here.
 const domain = /^https:\/\/(www\.)?americanlegionpost64\.org$/
 
 // The fleet runs this configuration after deployment. It only reads pages: it never
 // loads the form, contacts a payment processor or submits anything.
 if (process.env.SMOKE_BASE_URL) {
-  test('Donate opens the Post donate page and its form, apart from the Meier memorial', async ({
+  test('Donate opens the Post donate page, apart from the Meier memorial', async ({
     page,
     baseURL,
   }) => {

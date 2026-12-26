@@ -341,6 +341,7 @@ test('an address WordPress refuses shows "Invalid email" and is not sent', async
   await expect(popup(page).locator('.et_bloom_error_message')).toHaveText('Invalid email')
   await subscribe(page, '')
   await expect(popup(page).getByPlaceholder('Email')).toHaveClass('et_bloom_warn_field')
+  await expect(popup(page).getByRole('alert')).toHaveText('Please enter your email address.')
   expect(seen.signups).toHaveLength(0)
 })
 

@@ -144,12 +144,16 @@ describe('newsletter pop-up', () => {
     expect(popup()).toBeNull()
   })
 
-  test('an empty email only marks the field, as on live', () => {
+  test('an empty email marks the field, as on live, and says what is missing', () => {
     open()
     fill('')
-    expect(document.querySelector('input[aria-label="Email"]')!.className).toBe(
-      'et_bloom_warn_field'
-    )
+    const email = document.querySelector('input[aria-label="Email"]')!
+    expect(email.className).toBe('et_bloom_warn_field')
+    expect(email.getAttribute('aria-invalid')).toBe('true')
+    expect(document.activeElement).toBe(email)
+    const message = document.getElementById(email.getAttribute('aria-describedby')!)!
+    expect(message.getAttribute('role')).toBe('alert')
+    expect(message.textContent).toBe('Please enter your email address.')
     expect(request()).toBeNull()
   })
 

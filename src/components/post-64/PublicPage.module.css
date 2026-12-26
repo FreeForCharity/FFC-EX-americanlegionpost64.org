@@ -534,6 +534,34 @@
   font: inherit;
   color: inherit;
 }
+/* The note in place of a form the Post hasn't opened yet. Both sit in a heading, so
+   inline-block keeps the heading's underline off it, and some of WordPress's module
+   styles colour every link with !important. Navy on white is 14:1. */
+.page :global(#main-content) :global(.post-form-pending) {
+  display: inline-block;
+  width: 100%;
+  border: 2px solid #002868;
+  border-radius: 4px;
+}
+.page :global(#main-content) :global(.post-form-pending) p {
+  margin: 0;
+  padding: 0;
+  font: inherit !important;
+  color: inherit !important;
+  text-shadow: none;
+}
+.page :global(#main-content) :global(.post-form-pending) a[href] {
+  font: inherit;
+  color: #002868 !important;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+.page :global(#main-content) :global(.post-form-pending) a[href]:focus-visible {
+  outline: 2px solid #002868;
+  outline-offset: 1px;
+}
 .page :global(#main-content) :global(.post-transcript) p {
   font: inherit !important;
   color: inherit !important;

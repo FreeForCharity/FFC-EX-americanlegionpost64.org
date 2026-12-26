@@ -501,9 +501,6 @@
 .contactForm > div {
   margin: 0 25px 36px 0;
 }
-.contactForm > [data-wordpress-form] {
-  padding-left: 25px;
-}
 .contactDetails {
   padding: 25px;
   background: white;
@@ -539,31 +536,6 @@
   font-variant: normal;
   color: white;
   text-shadow: 0 4.8px 4.8px rgb(0 0 0 / 40%);
-}
-/* Forminator greys its draft link until the form is touched (2.1:1 on this red);
-   live shows it white throughout (6.3:1). */
-.contactForm :global(.forminator-ui .forminator-save-draft-link) {
-  color: white !important;
-}
-/* The WordPress theme's field style, which this rebuilt page doesn't otherwise load
-   (layout.min.css on the other pages); Forminator's own rules still win. */
-.contactForm
-  :global(
-    :is(
-      input.text,
-      input.title,
-      input[type='email'],
-      input[type='password'],
-      input[type='tel'],
-      input[type='text'],
-      select,
-      textarea
-    )
-  ) {
-  padding: 2px;
-  color: #4e4e4e;
-  background-color: #fff;
-  border: 1px solid #bbb;
 }
 /* The popup's social follow module: 60×40 boxes (the last 40×40) 8px apart, a
    2px navy border with 3px corners, red 18px icons and a soft shadow; 70px below

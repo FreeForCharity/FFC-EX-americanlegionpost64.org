@@ -24,11 +24,10 @@ function sheetHref(id: string, suffix: string) {
   return existsSync(join(process.cwd(), 'public', file)) ? assetPath(file) : null
 }
 
-// Frozen public article bodies only. There is no CMS; the one runtime piece is
-// the Post's WordPress forms, which WordPressForms.tsx renders into their inert
-// data-wordpress-form placeholders, unless zeffy-campaigns.json names the Post's
-// Zeffy for that form (post-64-zeffy.ts). Reject active content even if a
-// future snapshot includes it by mistake.
+// Frozen public article bodies only. There is no CMS and nothing is loaded from
+// WordPress: each data-wordpress-form marker, where WordPress shows a form, becomes
+// the Post's Zeffy form or a note on how to reach the Post (post-64-zeffy.ts).
+// Reject active content even if a future snapshot includes it by mistake.
 export function readArticle(id: string) {
   if (!/^[a-z0-9_-]+$/.test(id)) throw new Error('Invalid article filename: ' + id)
   const directory = join(process.cwd(), 'src/data/post-64')

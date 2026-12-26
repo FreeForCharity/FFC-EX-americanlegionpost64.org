@@ -5,8 +5,8 @@ On [the migration checklist](https://github.com/FreeForCharity/FFC-EX-americanle
 | Form          | Page                        | On the site now                                                                                                                                                                                 | Still needed                                |
 | ------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
 | Contact Us    | `/who-we-are/contact-us/`   | A link to the Post's Zeffy page, whose "Contact us" button opens Zeffy's message form (email and message). Also on every page that carried the WordPress contact form and the Who We Are dialog | Nothing                                     |
-| Donate        | `/support-veterans/donate/` | The WordPress form                                                                                                                                                                              | A general donation form on the Post's Zeffy |
-| Memorial Wall | `/memorial-wall/`           | The WordPress form                                                                                                                                                                              | A Memorial Wall form on the Post's Zeffy    |
+| Donate        | `/support-veterans/donate/` | A note that online donations aren't open there yet, with giving by check and the Post's email                                                                                                   | A general donation form on the Post's Zeffy |
+| Memorial Wall | `/memorial-wall/`           | A note that the form isn't open there yet, with what to email the Post to honor a veteran                                                                                                       | A Memorial Wall form on the Post's Zeffy    |
 
 The Peter H. Meier memorial keeps its own campaign, and Spring Fling keeps its own link on `/spring-fling/`.
 
@@ -40,7 +40,7 @@ Then the Post sends the address of each form, and confirms that each belongs to 
 
 `donate` and `memorial` take a donation form's slug, the last part of `https://www.zeffy.com/en-US/donation-form/<slug>`, and an optional `height` (400 to 4,000 pixels, 1,200 by default). `contact` takes the Post's Zeffy page slug, the last part of `https://www.zeffy.com/en-US/organizations/<slug>`. Each form switches on its own.
 
-Three tests record that Donate and Memorial Wall are still on WordPress: `__tests__/lib/post-64-zeffy.test.ts`, `tests/migration.spec.ts` and `tests/post-64-forms.spec.ts`. Update them when a form is named.
+Two tests record that Donate and Memorial Wall are not open yet: `__tests__/lib/post-64-zeffy.test.ts` and `tests/migration.spec.ts`. Update them when a form is named.
 
 The build stops on an unknown form, a full address instead of a slug, one form used for both Donate and Memorial Wall, a campaign with another purpose (Peter H. Meier, Spring Fling, the Free For Charity endowment), or a fictional test campaign. It cannot see what a Zeffy form asks, so check the Memorial Wall questions on the form itself before naming it.
 
@@ -48,8 +48,10 @@ Under each embedded form are a link to the same form on Zeffy and the Post's ema
 
 `bash scripts/test-post-64-fixtures.sh` builds the site with the fictional campaigns in `tests/fixtures/post-64-zeffy-campaigns.json` and checks Donate and Memorial Wall at the root and at the Pages project path. It answers every request for the fictional campaigns itself and blocks every other outside request, so it says nothing about the real forms. CI does not run it.
 
-## A form that is still on WordPress
+## A form that is not open yet
 
-WordPress renders its forms only for a page served from `https://americanlegionpost64.org`. Anywhere else (a local preview, `staging.americanlegionpost64.org` or `github.io`), and on GitHub Pages after the domain moves, the page shows a note with the Post's email instead. With JavaScript off there is no form and no note, as on WordPress. On the Memorial Wall the note also asks for the veteran's name and branch and the mailing address for the poppy. `tests/smoke/post-64-giving.spec.ts` fails on the Post's own domain while either form is missing. So the domain should not move until both forms above are named, unless the paths listed in `src/components/post-64/WordPressForms.tsx` still reach WordPress.
+Nothing on this site loads WordPress's forms: they answer only on a page WordPress itself serves, so here they could never open. The live WordPress site keeps its Donate and Memorial Wall forms, untouched, until the domain moves. A form not named in `zeffy-campaigns.json` shows a note in its place, written into the page at build time, so it needs no JavaScript. The note says the form isn't open yet and gives only ways that work now: a check, or the Post's email.
+
+`tests/smoke/post-64-giving.spec.ts` fails on the Post's own domain while either form is missing. The domain should not move until both forms above are named.
 
 Past WordPress entries stay in WordPress. Nothing is imported.

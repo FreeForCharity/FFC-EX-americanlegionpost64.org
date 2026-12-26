@@ -8,16 +8,13 @@ import { SocialLinks } from '@/components/post-64/PostNavigation'
 import { wordpressTitle } from '@/components/post-64/PublicPage'
 import { assetPath } from '@/lib/assetPath'
 import { postInfo } from '@/lib/post-info'
-import { WordPressForms } from '@/components/post-64/WordPressForms'
 import { Newsletter } from '@/components/post-64/Newsletter'
-import { loadZeffyCampaigns, zeffyEmbed } from '@/lib/post-64-zeffy'
+import { formHtml, loadZeffyCampaigns } from '@/lib/post-64-zeffy'
 import InformationDialog from './InformationDialog'
 import { SectionMenu } from './SectionMenu'
 import styles from './WhoWeAre.module.css'
 
 const pagePath = '/who-we-are/'
-// WordPress page-id of /who-we-are/ (body class page-id-987525295), sent with the form as WordPress does.
-const wordpressPageId = '987525295'
 const description =
   'Ahwatukee Community’s only local veteran organization, American Legion Post 64 is committed to supporting veterans and their families within the community while actively promoting suicide prevention through the Be the One campaign.'
 
@@ -430,8 +427,8 @@ function DetailIcon({ name }: { name: string }) {
 }
 
 function ContactUs() {
-  // The Post's Zeffy contact link when one is named, as on the Contact Us page.
-  const zeffy = loadZeffyCampaigns().contact
+  // The Post's Zeffy contact link, as on the Contact Us page.
+  const contact = formHtml('contact', loadZeffyCampaigns())
   return (
     <InformationDialog id="contact_id" alias="cotact_id" trigger="contact-link">
       {/* WordPress's contact_id popup: the contact form beside the Post's details. */}
@@ -439,11 +436,7 @@ function ContactUs() {
         <div className={styles.contactForm}>
           <span className={styles.contactRule} aria-hidden="true" />
           <h2 id="contact_id-title">Contact Us</h2>
-          {zeffy ? (
-            <div dangerouslySetInnerHTML={{ __html: zeffyEmbed('contact', zeffy) }} />
-          ) : (
-            <div className="post-wordpress-form" data-wordpress-form="987530557" />
-          )}
+          <div dangerouslySetInnerHTML={{ __html: contact }} />
         </div>
         <div className={styles.contactDetails}>
           <SocialLinks
@@ -474,7 +467,6 @@ function ContactUs() {
           </ul>
         </div>
       </div>
-      <WordPressForms pageId={wordpressPageId} />
     </InformationDialog>
   )
 }

@@ -206,10 +206,17 @@ test('the Meier memorial keeps its own campaign', async ({ page, baseURL }) => {
     await expect(main.locator(`[src*="${slug}"], [href*="${slug}"]`)).toHaveCount(0)
 })
 
-test('Contact Us keeps its WordPress form', async ({ page, baseURL }) => {
+test('Contact Us, not named in the test file, gives the Post’s email', async ({
+  page,
+  baseURL,
+}) => {
   await guard(page, baseURL!, true)
   await open(page, '/who-we-are/contact-us/')
   const main = page.locator('main')
-  await expect(main.locator('[data-wordpress-form="987530557"]')).toHaveCount(1)
+  await expect(
+    main
+      .locator('[data-pending-form="contact"]')
+      .getByRole('link', { name: 'Admin@AmericanLegionPost64.org' })
+  ).toBeVisible()
   await expect(main.locator('iframe[src*="zeffy.com"]')).toHaveCount(0)
 })

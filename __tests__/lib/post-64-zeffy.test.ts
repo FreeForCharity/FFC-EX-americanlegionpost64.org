@@ -4,6 +4,7 @@ import { activeContent, readArticle } from '@/lib/post-64-articles'
 import {
   loadZeffyCampaigns,
   otherCampaigns,
+  pendingForm,
   withZeffyForms,
   zeffyCampaigns,
   zeffyEmbed,
@@ -25,10 +26,11 @@ afterEach(() => {
 test('Donate and Memorial Wall wait for their own Zeffy forms; Contact Us links the Post’s Zeffy page', () => {
   expect(loadZeffyCampaigns()).toEqual({ contact: { slug: 'american-legion-23' } })
   for (const [id, form] of [
-    ['support-veterans--donate', '987542841'],
-    ['memorial-wall', '987543095'],
+    ['support-veterans--donate', 'donate'],
+    ['memorial-wall', 'memorial'],
   ]) {
-    expect(readArticle(id)).toContain('data-wordpress-form="' + form + '"')
+    expect(readArticle(id).split('data-pending-form="' + form + '"')).toHaveLength(2)
+    expect(readArticle(id)).not.toContain('data-wordpress-form')
     expect(readArticle(id)).not.toContain('zeffy.com')
   }
   for (const id of ['who-we-are--contact-us', 'membership', 'what-we-do']) {
@@ -76,9 +78,11 @@ test.each(mounts)('puts each campaign only in its own form’s place on %s', (ba
   expect(meierPage).not.toContain(donate)
   expect(meierPage).not.toContain(memorial)
 
-  // Contact Us is not in the test file, so here it keeps the WordPress form.
+  // Contact Us is not in the test file, so here it gives the Post's email instead.
   for (const id of ['who-we-are--contact-us', 'membership', 'what-we-do']) {
-    expect(page(id)).toContain('data-wordpress-form="987530557"')
+    expect(page(id)).toContain('data-pending-form="contact"')
+    expect(page(id)).toContain('href="mailto:Admin@AmericanLegionPost64.org"')
+    expect(page(id)).not.toContain('data-wordpress-form')
     expect(page(id)).not.toContain('zeffy.com/embed')
   }
 })
@@ -107,10 +111,26 @@ test('the embed names the form and gives a plain link and the Post’s email', a
   expect(await axe(document.body, { iframes: false })).toHaveNoViolations()
 })
 
-test('a page without a confirmed campaign is left as it is', () => {
-  const page = '<p><div class="post-wordpress-form" data-wordpress-form="987542841"></div></p>'
-  expect(withZeffyForms(page, {})).toBe(page)
-  expect(withZeffyForms(page, { memorial: fictional.memorial })).toBe(page)
+test('a form without a confirmed campaign says so and gives ways that work now', async () => {
+  const spot = '<div class="post-wordpress-form" data-wordpress-form="987542841"></div>'
+  for (const campaigns of [{}, { memorial: fictional.memorial }])
+    expect(withZeffyForms(spot, campaigns)).toBe(pendingForm('donate'))
+
+  document.body.innerHTML =
+    '<main>' + pendingForm('donate') + pendingForm('memorial') + pendingForm('contact') + '</main>'
+  const notes = [...document.querySelectorAll('.post-form-pending')]
+  expect(notes.map((note) => note.textContent)).toEqual([
+    'Online donations aren’t open on this page yet. Until they are, you can give by check or email Admin@AmericanLegionPost64.org.',
+    'The Memorial Wall form isn’t open on this page yet. To honor a veteran now, email Admin@AmericanLegionPost64.org with your veteran’s name and branch of service, and the name and mailing address for your poppy. For the donation, you can give by check.',
+    'To reach the Post, email Admin@AmericanLegionPost64.org.',
+  ])
+  for (const link of document.querySelectorAll('a'))
+    expect(['/donate/#check', 'mailto:Admin@AmericanLegionPost64.org']).toContain(
+      link.getAttribute('href')
+    )
+  for (const base of mounts)
+    expect(activeContent(document.body.innerHTML.replaceAll('"/', '"' + base + '/'), base)).toBe('')
+  expect(await axe(document.body)).toHaveNoViolations()
 })
 
 test.each<[unknown, string]>([

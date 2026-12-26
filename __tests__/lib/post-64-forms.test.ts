@@ -1,12 +1,10 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { readFileSync } from 'node:fs'
 import { readArticle } from '@/lib/post-64-articles'
-import { FORMS_BACKEND, wordpressForms } from '@/components/post-64/WordPressForms'
-import { wordpressPostId } from '@/components/post-64/PublicPage'
+import { zeffyForms } from '@/lib/post-64-zeffy'
 import pages from '@/data/post-64/pages.json'
 
-// Each page that shows a Forminator form on WordPress (checked 2026-12-17), by form:
-// 987542841 Donate, 987543095 Memorial Wall, 987530557 Contact.
+// Each page that shows a form on WordPress (checked 2026-12-17), by WordPress's form
+// number: 987542841 Donate, 987543095 Memorial Wall, 987530557 Contact.
 const forms: Record<string, string> = {
   '/support-veterans/donate/': '987542841',
   '/memorial-wall/': '987543095',
@@ -23,57 +21,41 @@ const forms: Record<string, string> = {
   '/what-we-do/legislative-priorities/': '987530557',
 }
 
-function placeholders(html: string) {
-  return Array.from(html.matchAll(/data-wordpress-form="([^"]*)"/g), (m) => m[1])
-}
+const nameOf = Object.fromEntries(
+  Object.entries(zeffyForms).map(([name, { wordpressForm }]) => [wordpressForm, name])
+)
 
-// Where WordPress puts each form, without the Zeffy forms that replace them
-// (those are tested in post-64-zeffy.test.ts).
-describe('the WordPress forms', () => {
+// Where WordPress puts each form. The build puts the Post's Zeffy form, or a note on
+// how to reach the Post, in each spot (post-64-zeffy.test.ts).
+test('every form keeps its place on the same page, and only there', () => {
+  expect(new Set(Object.values(forms))).toEqual(new Set(Object.keys(nameOf)))
   const saved = process.env.POST64_ZEFFY_CAMPAIGNS
-  beforeAll(() => {
-    process.env.POST64_ZEFFY_CAMPAIGNS = 'tests/fixtures/post-64-zeffy-none.json'
-  })
-  afterAll(() => {
+  process.env.POST64_ZEFFY_CAMPAIGNS = 'tests/fixtures/post-64-zeffy-none.json'
+  try {
+    for (const page of pages) {
+      const source = readFileSync('src/data/post-64/' + page.id + '.html', 'utf8')
+      const marked = Array.from(source.matchAll(/data-wordpress-form="([^"]*)"/g), (m) => m[1])
+      const wanted = forms[page.path] ? [forms[page.path]] : []
+      expect([page.path, marked]).toEqual([page.path, wanted])
+      const shown = Array.from(
+        readArticle(page.id).matchAll(/data-pending-form="([^"]*)"/g),
+        (m) => m[1]
+      )
+      expect([page.path, shown]).toEqual([page.path, wanted.map((form) => nameOf[form])])
+    }
+  } finally {
     if (saved === undefined) delete process.env.POST64_ZEFFY_CAMPAIGNS
     else process.env.POST64_ZEFFY_CAMPAIGNS = saved
-  })
-
-  test('every WordPress form keeps its place on the same page, and only there', () => {
-    for (const page of pages) {
-      const found = placeholders(readArticle(page.id))
-      expect([page.path, found]).toEqual([page.path, forms[page.path] ? [forms[page.path]] : []])
-    }
-  })
-
-  test('each form spot is an inert marker for a known form, with its WordPress styles alongside', () => {
-    expect([...new Set(Object.values(forms))].sort()).toEqual([...wordpressForms].sort())
-    for (const id of wordpressForms) {
-      const page = pages.find(({ path }) => forms[path] === id)!
-      expect(readArticle(page.id)).toContain(
-        `<div class="post-wordpress-form" data-wordpress-form="${id}"></div>`
-      )
-      const css = readFileSync(join(process.cwd(), 'public/post-64/forms', id + '.min.css'), 'utf8')
-      expect(css).toContain('#forminator-module-' + id)
-      expect(css).not.toMatch(/url\(|@import/)
-    }
-    expect(existsSync(join(process.cwd(), 'public/post-64/forms'))).toBe(true)
-  })
-})
-
-test('pages carry the WordPress forms, not stand-in notices', () => {
-  for (const page of pages) {
-    const html = readArticle(page.id)
-    expect([page.path, html.includes('Email or call Post 64')]).toEqual([page.path, false])
-    expect([page.path, /form[^.]* is unavailable\./i.test(html)]).toEqual([page.path, false])
   }
 })
 
-test('the forms backend is the Post WordPress site and posts come from page classes', () => {
-  expect(FORMS_BACKEND).toBe('https://americanlegionpost64.org')
-  const donate = pages.find(({ path }) => path === '/support-veterans/donate/')!
-  expect(wordpressPostId(donate.classes)).toMatch(/^\d+$/)
-  expect(wordpressPostId('home page-template-default page')).toBe('0')
+test('no page is left with an empty spot where WordPress showed a form', () => {
+  for (const page of pages) {
+    expect([page.path, readArticle(page.id).includes('data-wordpress-form')]).toEqual([
+      page.path,
+      false,
+    ])
+  }
 })
 
 test('general Donate links never open the Peter H. Meier memorial campaign', () => {

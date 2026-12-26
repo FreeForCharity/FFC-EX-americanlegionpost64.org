@@ -9,7 +9,6 @@ import { getUpcomingEvents } from '@/data/events'
 import { readArticle, usedCssHref } from '@/lib/post-64-articles'
 import { CarouselControls } from './CarouselControls'
 import { PublishedEvents } from './PublishedEvents'
-import { WordPressForms } from './WordPressForms'
 import { Newsletter } from './Newsletter'
 import { postFonts } from './PostFonts'
 import styles from './PublicPage.module.css'
@@ -51,11 +50,6 @@ export function bodyClass(path: string) {
 // archives.
 export function wordpressTitle(path: string, fallback: string) {
   return (titles as Record<string, string>)[path] ?? fallback
-}
-
-// The WordPress post ID a page's forms were embedded in, from its body classes.
-export function wordpressPostId(classes: string) {
-  return (/\b(?:page-id|postid)-(\d+)\b/.exec(classes) ?? [])[1] ?? '0'
 }
 
 function findPage(path: string) {
@@ -128,9 +122,6 @@ export function PublicPage({ path }: { path: string }) {
         <div id="page-container">
           <div id="et-main-area" dangerouslySetInnerHTML={{ __html: article }} />
           {/et_pb_slides|post-gallery-items/.test(article) && <CarouselControls key={page.id} />}
-          {article.includes('data-wordpress-form=') && (
-            <WordPressForms key={page.id} pageId={wordpressPostId(page.classes)} />
-          )}
         </div>
       </div>
       {path === '/project/post-64-calendar/' && (

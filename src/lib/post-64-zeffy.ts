@@ -5,8 +5,8 @@ import { join } from 'node:path'
 // src/data/post-64/zeffy-campaigns.json. Donate and Memorial Wall each embed their
 // own Zeffy donation form once the Post has made and approved it; neither exists
 // yet. Contact Us links to the Post's Zeffy page, whose "Contact us" button sends
-// the Post a message. A form not named there keeps its WordPress form
-// (docs/post-64-zeffy.md).
+// the Post a message. Until a form is named there, its page says so plainly and
+// gives the ways that work now (docs/post-64-zeffy.md).
 export const zeffyForms = {
   donate: {
     wordpressForm: '987542841',
@@ -41,6 +41,7 @@ export const otherCampaigns = [
 
 const postEmail = 'Admin@AmericanLegionPost64.org'
 const defaultHeight = 1200
+const byCheck = '<a href="/donate/#check">give by check</a>'
 
 function fail(problem: string): never {
   throw new Error('Zeffy campaigns: ' + problem)
@@ -130,15 +131,49 @@ export function zeffyEmbed(form: ZeffyForm, { slug, height = defaultHeight }: Ze
   )
 }
 
-// Puts each confirmed campaign where its page shows the WordPress form.
+// A form with no Zeffy campaign yet: say so, and give only ways that work now. It is
+// part of the page itself, so it needs no script and no request to anyone.
+const pending: Record<ZeffyForm, string> = {
+  donate:
+    'Online donations aren’t open on this page yet. Until they are, you can ' +
+    byCheck +
+    ' or email ' +
+    emailLink +
+    '.',
+  memorial:
+    'The Memorial Wall form isn’t open on this page yet. To honor a veteran now, email ' +
+    emailLink +
+    ' with your veteran’s name and branch of service, and the name and mailing address for ' +
+    'your poppy. For the donation, you can ' +
+    byCheck +
+    '.',
+  contact: 'To reach the Post, email ' + emailLink + '.',
+}
+
+export function pendingForm(form: ZeffyForm) {
+  return (
+    '<div class="post-zeffy-form post-form-pending" data-pending-form="' +
+    form +
+    '"><p>' +
+    pending[form] +
+    '</p></div>'
+  )
+}
+
+export function formHtml(form: ZeffyForm, campaigns: ZeffyCampaigns) {
+  const campaign = campaigns[form]
+  return campaign ? zeffyEmbed(form, campaign) : pendingForm(form)
+}
+
+// Puts each confirmed campaign, or its pending note, where WordPress shows the form.
 export function withZeffyForms(article: string, campaigns: ZeffyCampaigns) {
   let output = article
-  for (const [form, campaign] of Object.entries(campaigns) as [ZeffyForm, ZeffyCampaign][]) {
+  for (const form of Object.keys(zeffyForms) as ZeffyForm[]) {
     const placeholder =
       '<div class="post-wordpress-form" data-wordpress-form="' +
       zeffyForms[form].wordpressForm +
       '"></div>'
-    output = output.split(placeholder).join(zeffyEmbed(form, campaign))
+    output = output.split(placeholder).join(formHtml(form, campaigns))
   }
   return output
 }

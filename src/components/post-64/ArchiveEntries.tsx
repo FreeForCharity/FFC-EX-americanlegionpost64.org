@@ -11,7 +11,6 @@ import {
   usedCssHref,
 } from '@/lib/post-64-articles'
 import { CarouselControls } from './CarouselControls'
-import { WordPressForms } from './WordPressForms'
 import { Newsletter } from './Newsletter'
 import { postFonts } from './PostFonts'
 import styles from './PublicPage.module.css'
@@ -127,7 +126,6 @@ export function ArchiveEntries({ group }: { group: PostArchive }) {
   const modulesCss = modulesCssHref(sheet)
   const isProject = group.path.startsWith('/project_category/')
   const tracks = items.some(({ body }) => /et_pb_slides|post-gallery-items/.test(body))
-  const forms = items.some(({ body }) => body.includes('data-wordpress-form='))
   return (
     <main
       data-project-index={isProject || undefined}
@@ -184,7 +182,6 @@ export function ArchiveEntries({ group }: { group: PostArchive }) {
               </div>
             </div>
             {tracks && <CarouselControls key={group.path} />}
-            {forms && <WordPressForms key={group.path} pageId="0" />}
           </div>
         </div>
       </div>
