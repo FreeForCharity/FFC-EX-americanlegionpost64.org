@@ -1,0 +1,76 @@
+const fs = require('fs'), path = require('path')
+const { chromium, firefox, webkit } = require('@playwright/test')
+const axeSource = fs.readFileSync(
+  require.resolve('axe-core/axe.min.js', { paths: [fs.realpathSync('node_modules/jest-axe'), process.cwd()] }), 'utf8')
+const base = 'http://127.0.0.1:3000'
+const routes = []
+;(function walk(d) {
+  for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+    const p = path.join(d, f.name)
+    if (f.isDirectory()) walk(p)
+    else if (f.name === 'index.html') routes.push('/' + path.relative('out', d).replaceAll(path.sep, '/') + (d === 'out' ? '' : '/'))
+  }
+})('out')
+routes.sort()
+const key = ['/', '/who-we-are/', '/who-we-are/our-organization/', '/who-we-are/our-leadership/', '/who-we-are/contact-us/', '/support-veterans/donate/', '/memorial-wall/', '/support-veterans/peter-h-meier/', '/membership/', '/newsroom/', '/spring-fling/', '/project/post-64-calendar/', '/donate/', '/contact/', '/leadership/', '/calendar/', '/about/', '/news/', '/members/', '/newsletter/', '/history/', '/sitemap/', '/privacy-policy/', '/topics/2026/', '/fall-fest-2024/', '/what-we-do/', '/how-we-can-help/post-resources/']
+const out = { routes, pages: [] }
+async function pass(type, name, list, width, height, axe, shots) {
+  const browser = await type.launch()
+  const ctx = await browser.newContext({ viewport: { width, height }, ...(name !== 'firefox' && width < 500 ? { isMobile: true, hasTouch: true } : {}) })
+  let i = 0
+  async function worker() {
+    while (i < list.length) {
+      const route = list[i++]
+      const page = await ctx.newPage()
+      const r = { browser: name, width, route, console: [], failed: [], bad: [], external: [] }
+      page.on('console', (m) => ['error', 'warning'].includes(m.type()) && r.console.push(m.type() + ': ' + m.text().slice(0, 300)))
+      page.on('pageerror', (e) => r.console.push('pageerror: ' + String(e).slice(0, 300)))
+      page.on('response', (x) => x.status() >= 400 && r.bad.push(x.status() + ' ' + x.url()))
+      page.on('request', (q) => { if (!q.url().startsWith(base) && !q.url().startsWith('data:')) r.external.push(q.method() + ' ' + q.url().slice(0, 160)) })
+      page.on('requestfailed', (q) => r.failed.push(q.url().slice(0, 200) + ' ' + (q.failure() || {}).errorText))
+      try {
+        const resp = await page.goto(base + route, { waitUntil: 'load', timeout: 45000 })
+        r.status = resp.status()
+        await page.waitForTimeout(400)
+        const decline = page.getByRole('button', { name: 'Decline All' })
+        if (await decline.isVisible().catch(() => false)) await decline.click()
+        await page.waitForTimeout(150)
+        Object.assign(r, await page.evaluate(() => {
+          const vis = (e) => { const b = e.getBoundingClientRect(), s = getComputedStyle(e); return b.width > 0 && b.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' }
+          const sel = (e) => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + '.' + String(e.className).split(' ').slice(0, 3).join('.')
+          const over = document.documentElement.scrollWidth - innerWidth
+          const wide = over > 0 ? [...document.querySelectorAll('body *')].filter((e) => vis(e) && e.getBoundingClientRect().right > innerWidth + 1).slice(0, 5).map(sel) : []
+          const clipped = [...document.querySelectorAll('main h1,main h2,main h3,main p,main a,main li')].filter((e) => vis(e) && (e.getBoundingClientRect().right > innerWidth + 2 || e.getBoundingClientRect().left < -2) && e.textContent.trim() && !e.closest('.et_pb_slides,[class*=carousel],[class*=gallery]')).slice(0, 5).map((e) => sel(e) + ' "' + e.textContent.trim().slice(0, 50) + '"')
+          const tiny = [...document.querySelectorAll('main p, main li, main a, main span')].filter((e) => vis(e) && e.childElementCount === 0 && e.textContent.trim() && parseFloat(getComputedStyle(e).fontSize) < 12).slice(0, 5).map((e) => sel(e) + ' ' + getComputedStyle(e).fontSize + ' "' + e.textContent.trim().slice(0, 40) + '"')
+          const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(vis).map((e) => e.tagName[1] + ':' + e.textContent.trim().slice(0, 60))
+          const imgs = [...document.images].filter((e) => !e.hasAttribute('alt')).map((e) => e.src).slice(0, 5)
+          const broken = [...document.images].filter((e) => e.complete && e.naturalWidth === 0 && e.currentSrc).map((e) => e.src).slice(0, 5)
+          return { over, wide, clipped, tiny, heads, noalt: imgs, broken, title: document.title, desc: (document.querySelector('meta[name=description]') || {}).content, canonical: (document.querySelector('link[rel=canonical]') || {}).href, h1: document.querySelectorAll('h1').length, main: document.querySelectorAll('main').length, dom: document.querySelectorAll('*').length }
+        }))
+        if (axe) {
+          await page.evaluate(axeSource)
+          const res = await page.evaluate(() => axe.run(document, { resultTypes: ['violations', 'incomplete'], runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }))
+          r.axe = res.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, ex: v.nodes.slice(0, 4).map((n) => ({ t: n.target.join(' ').slice(0, 160), h: n.html.slice(0, 160), s: (n.any[0] || n.all[0] || n.none[0] || {}).message }) ) }))
+        }
+        if (shots) { fs.mkdirSync('audit-out/shots', { recursive: true }); await page.screenshot({ path: 'audit-out/shots/' + name + width + route.replaceAll('/', '_') + '.jpg', type: 'jpeg', quality: 55, fullPage: true }).catch((e) => (r.shot = String(e).slice(0, 100))) }
+      } catch (e) { r.error = String(e).slice(0, 300) }
+      out.pages.push(r)
+      await page.close()
+    }
+  }
+  await Promise.all([worker(), worker(), worker(), worker()])
+  await browser.close()
+  fs.writeFileSync('audit-out/browser.json', JSON.stringify(out))
+  console.log(name, width, 'done', list.length)
+}
+;(async () => {
+  const have = key.filter((k) => routes.includes(k))
+  await pass(chromium, 'chromium', routes, 1366, 900, true, false)
+  await pass(chromium, 'chromium', routes, 360, 740, true, false)
+  await pass(chromium, 'chromium', have, 1366, 900, false, true)
+  await pass(chromium, 'chromium', have, 390, 844, false, true)
+  await pass(chromium, 'chromium', have, 768, 1024, false, true)
+  await pass(firefox, 'firefox', have, 1366, 900, false, false)
+  await pass(webkit, 'webkit', have, 1366, 900, false, true)
+  await pass(webkit, 'webkit', have, 390, 844, false, true)
+})()

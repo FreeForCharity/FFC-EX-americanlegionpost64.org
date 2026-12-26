@@ -1,0 +1,37 @@
+name: Scratch site audit
+on:
+  push:
+    branches: ['scratch/post-64-audit']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm run build
+        env:
+          NEXT_PUBLIC_GITHUB_REPOSITORY: ${{ github.repository }}
+      - name: Audit
+        run: |
+          pnpm exec serve out --listen tcp://127.0.0.1:3000 --no-clipboard >/dev/null 2>&1 &
+          sleep 3
+          mkdir -p audit-out
+          node audit/browser.cjs > audit-out/browser.log 2>&1 || true
+          node audit/external.cjs > audit-out/external.log 2>&1 || true
+          tail -5 audit-out/*.log
+      - name: Pack html
+        run: tar czf audit-out/html.tgz --exclude='*.webp' --exclude='*.jpg' --exclude='*.png' --exclude='*.mp4' --exclude='*.jpeg' --exclude='*.pdf' out && find out -type f -printf '%s %P\n' > audit-out/files.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: audit
+          path: audit-out/
+          retention-days: 5
