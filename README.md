@@ -157,9 +157,11 @@ The site features two primary CTAs accessible throughout the experience via glob
 
 ## Deployment
 
-- **Live Site**: [https://ffcworkingsite1.org](https://ffcworkingsite1.org)
-- **GitHub Pages**: [https://freeforcharity.github.io/FFC_Single_Page_Template/](https://freeforcharity.github.io/FFC_Single_Page_Template/)
-- **Hosting**: GitHub Pages
+- **Live site today**: [https://americanlegionpost64.org](https://americanlegionpost64.org) is WordPress on the Post's own
+  InterServer account. It is not on a Free For Charity InterServer account, and not on HostPapa.
+- **GitHub version (this repository)**: [https://staging.americanlegionpost64.org](https://staging.americanlegionpost64.org), on
+  GitHub Pages
+- **DNS**: the Post's own Cloudflare account
 - **Deployment**: Automated via GitHub Actions on push to `main` branch
 
 ## Development Status
@@ -727,8 +729,8 @@ The site is configured for static export and deployed to GitHub Pages:
 
 **Production:**
 
-- Live at: [https://ffcworkingsite1.org](https://ffcworkingsite1.org)
-- GitHub Pages URL: [https://freeforcharity.github.io/FFC_Single_Page_Template/](https://freeforcharity.github.io/FFC_Single_Page_Template/)
+- Published at: [https://staging.americanlegionpost64.org](https://staging.americanlegionpost64.org)
+- The live site, americanlegionpost64.org, is still WordPress (see [Deployment](#deployment))
 - Deployment: Automatic via GitHub Actions (`.github/workflows/deploy.yml`)
 - Trigger: Push to `main` branch
 - Build output: Static files in `./out` directory
