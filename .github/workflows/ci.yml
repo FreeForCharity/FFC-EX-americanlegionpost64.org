@@ -68,6 +68,15 @@ jobs:
         env:
           CI: true
 
+      # The suite the deployed site gets, so what would fail there fails here first.
+      - name: Run the post-deploy checks on this build
+        run: |
+          pnpm exec serve out --listen tcp://127.0.0.1:3100 --no-clipboard > /dev/null 2>&1 &
+          timeout 30 bash -c 'until curl -sfo /dev/null http://127.0.0.1:3100/; do sleep 1; done'
+          pnpm exec playwright test --config playwright.smoke.config.ts --reporter=list
+        env:
+          SMOKE_BASE_URL: http://127.0.0.1:3100
+
       - name: Test policy links under the GitHub Pages project path
         run: bash scripts/test-policy-links-project-path.sh
 
