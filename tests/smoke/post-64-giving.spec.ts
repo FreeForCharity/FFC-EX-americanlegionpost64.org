@@ -10,10 +10,13 @@ const donatePage = 'support-veterans/donate/'
 const campaigns = zeffyCampaigns(
   JSON.parse(readFileSync('src/data/post-64/zeffy-campaigns.json', 'utf8'))
 )
-const { donate } = campaigns
+const { donate, memorial } = campaigns
 const donateForm = donate
   ? 'iframe[src="https://www.zeffy.com/embed/donation-form/' + donate.slug + '"]'
   : '[data-pending-form="donate"]'
+const memorialForm = memorial
+  ? 'iframe[src="https://www.zeffy.com/embed/donation-form/' + memorial.slug + '"]'
+  : '[data-pending-form="memorial"]'
 const meier = 'in-the-remembrance-of-peter-h-meier'
 
 // Until a form is on Zeffy its page shows only that note, so both must be there before
@@ -46,6 +49,11 @@ if (process.env.SMOKE_BASE_URL) {
     expect(response?.status()).toBe(200)
     const main = page.getByRole('main')
     await expect(main.locator(donateForm)).toHaveCount(1)
+    await expect(main.locator('[href*="' + meier + '"], [src*="' + meier + '"]')).toHaveCount(0)
+
+    // The Memorial Wall shows its own form, or its own note, on the deployed page too.
+    expect((await page.goto('memorial-wall/'))?.status()).toBe(200)
+    await expect(main.locator(memorialForm)).toHaveCount(1)
     await expect(main.locator('[href*="' + meier + '"], [src*="' + meier + '"]')).toHaveCount(0)
 
     await page.goto('donate/')
