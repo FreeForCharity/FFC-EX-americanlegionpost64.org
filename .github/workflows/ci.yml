@@ -21,6 +21,10 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Every job here only reads the code.
+permissions:
+  contents: read
+
 jobs:
   test-and-build:
     name: Test and Build
@@ -36,7 +40,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'pnpm'
 
       - name: Install dependencies
@@ -76,3 +80,34 @@ jobs:
             .next/
             out/
           retention-days: 7
+
+  # The Donate, Memorial Wall and newsletter forms stay hidden until the Post names
+  # its own. This builds the site with fictional ones, so the day a real form is
+  # added is not the first time anything checks how it shows.
+  form-fixtures:
+    name: Giving and newsletter forms
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Check the forms with fictional campaigns
+        run: bash scripts/test-post-64-fixtures.sh
