@@ -1768,25 +1768,29 @@
 }
 
 /* WordPress's own copy of the site footer inside a page: its copyright line was
-   pulled 100px left, over the button beside it or off a phone's screen, and the
-   button's wide letters ran past a narrow phone. */
-.page :global(#page-container) :global(#main-content) :global([data-post-footer-copy] .et_pb_text) {
+   pulled 100px left, over the button beside it or off a phone's screen. On phones
+   the button was white on white and too wide, and two pages set its white links
+   on a pale column. */
+.page :global(#page-container) :global([data-post-footer-copy]) :global(.et_pb_text) {
   margin-left: 0 !important;
 }
-.page
-  :global(#page-container)
-  :global(#main-content)
-  :global([data-post-footer-copy] .et_pb_button) {
+.page :global(#page-container) :global([data-post-footer-copy]) > :global(.et_pb_column) {
+  background: none !important;
+}
+.page :global(#page-container) :global([data-post-footer-copy]) :global(a.et_pb_button) {
   max-width: 100%;
   box-sizing: border-box;
   white-space: normal;
+  color: white !important;
+  background-color: #002868 !important;
 }
 @media (max-width: 480px) {
-  .page
-    :global(#page-container)
-    :global(#main-content)
-    :global([data-post-footer-copy] .et_pb_button) {
+  .page :global(#page-container) :global([data-post-footer-copy]) :global(a.et_pb_button) {
     padding-inline: 0.5em !important;
     letter-spacing: 1px !important;
   }
+}
+/* A phone number beside its label needs more than its colour to look like a link. */
+.page :global(#main-content) :global(.et_pb_module_header) a[href^='tel:'] {
+  text-decoration: underline !important;
 }
