@@ -51,18 +51,16 @@ export default function DonatePage() {
             Online
           </h2>
           <p>
-            We are migrating our website in phases. Until our new on-site donation experience is
-            live, you can give online through our current site:
+            The Post&rsquo;s donation page shows whether its online form is open, and how to give
+            until then.
           </p>
           <p>
-            <a
-              href={postInfo.externalLinks.donatePage}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/support-veterans/donate/"
               className="inline-flex items-center px-6 py-3 rounded-full bg-[#b71c1c] hover:bg-[#9b1414] text-white font-bold uppercase tracking-wide transition-colors"
             >
-              Donate Online (current site)
-            </a>
+              Open the donation page
+            </Link>
           </p>
         </section>
 

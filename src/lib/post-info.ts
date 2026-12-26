@@ -24,14 +24,7 @@ export const postInfo = {
   email: 'admin@americanlegionpost64.org',
   officersPage: '/who-we-are/our-leadership/',
   externalLinks: {
-    wpHome: 'https://americanlegionpost64.org',
     nationalLegion: 'https://www.legion.org',
     beTheOne: 'https://www.legion.org/betheone',
-    newsroom: 'https://americanlegionpost64.org/newsroom/',
-    calendar: 'https://americanlegionpost64.org/what-we-do/',
-    membership: 'https://americanlegionpost64.org/membership/',
-    contactWp: 'https://americanlegionpost64.org/who-we-are/contact-us/',
-    donatePage: 'https://americanlegionpost64.org/support-veterans/donate/',
-    plannedGiving: 'https://americanlegionpost64.org/support-veterans/planned-giving/',
   },
 } as const
