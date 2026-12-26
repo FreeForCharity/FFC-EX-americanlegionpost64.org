@@ -8,7 +8,7 @@ import { postInfo } from '@/lib/post-info'
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
-    'Get in touch with American Legion Post 64 in Ahwatukee, Phoenix. Reach the Commander, the Veteran Service Officer, or send us an email.',
+    'Get in touch with American Legion Post 64 in Ahwatukee, Phoenix. Call the Post, reach the Veteran Service Officer, or send us an email.',
   alternates: { canonical: '/contact/' },
   ...socialMetadata('/contact/', '/who-we-are/contact-us/'),
 }
@@ -77,27 +77,25 @@ export default function ContactPage() {
 
         <section aria-labelledby="leadership-section">
           <h2 id="leadership-section" className="text-2xl md:text-3xl font-bold text-[#0a2647]">
-            Call Leadership Directly
+            Call the Post
           </h2>
           <p>
-            For time-sensitive questions or veteran-services help, the fastest path is a phone call:
+            For time-sensitive questions, or to reach the Veteran Service Officer, the fastest path
+            is a phone call:
           </p>
-          <ul className="list-none p-0 space-y-4">
-            {postInfo.leadership.map((p) => (
-              <li key={p.name} className="bg-[#f7f3e7] border-l-4 border-[#c8a04a] p-5 rounded-r">
-                <p className="uppercase text-[#b71c1c] tracking-[0.2em] text-xs font-bold mb-1 aria-font">
-                  {p.title}
-                </p>
-                <p className="text-lg font-bold text-[#0a2647]">{p.name}</p>
-                <a
-                  href={`tel:+${p.tel}`}
-                  className="inline-flex items-center gap-2 text-[#0a2647] hover:text-[#b71c1c] font-semibold mt-1"
-                >
-                  <Phone className="w-4 h-4" aria-hidden="true" /> {p.phone}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p>
+            <a
+              href={postInfo.phone.href}
+              className="inline-flex items-center gap-2 bg-[#f7f3e7] border-l-4 border-[#c8a04a] p-5 rounded-r text-lg text-[#0a2647] hover:text-[#b71c1c] font-bold"
+            >
+              <Phone className="w-4 h-4" aria-hidden="true" /> {postInfo.phone.label}
+            </a>
+          </p>
+          <p>
+            <Link className="underline" href={postInfo.officersPage}>
+              Meet the Post’s officers
+            </Link>
+          </p>
         </section>
 
         <section aria-labelledby="visit-section">
