@@ -1774,7 +1774,10 @@
 .page :global(#page-container) :global([data-post-footer-copy]) :global(.et_pb_text) {
   margin-left: 0 !important;
 }
-.page :global(#page-container) :global([data-post-footer-copy]) > :global(.et_pb_column) {
+.page
+  :global(#page-container)
+  :global([data-post-footer-copy])
+  > :is(:global(.et_pb_column_40), :global(.et_pb_column_43)) {
   background: none !important;
 }
 .page :global(#page-container) :global([data-post-footer-copy]) :global(a.et_pb_button) {
@@ -1793,4 +1796,24 @@
 /* A phone number beside its label needs more than its colour to look like a link. */
 .page :global(#main-content) :global(.et_pb_module_header) a[href^='tel:'] {
   text-decoration: underline !important;
+}
+/* Another article's pale panel lands on the first tile of these two listings,
+   under white text. */
+.page
+  :is(
+    :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--3),
+    :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--4)
+  )
+  :global(#main-content)
+  :global(.et_pb_blurb_0) {
+  background: none !important;
+}
+/* The shadow behind these small red links blurs into the letters. */
+.page
+  :global(.page-how-we-can-help--post-resources)
+  :global(#main-content)
+  :is(:global(.et_pb_text_10), :global(.et_pb_text_11), :global(.et_pb_text_17))
+  :is(h2, h3, p, li, a, strong, b),
+.page :global(#main-content) :global(.post-locations) :is(li, a, strong) {
+  text-shadow: none !important;
 }
