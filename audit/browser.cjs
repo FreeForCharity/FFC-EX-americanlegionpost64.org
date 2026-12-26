@@ -50,7 +50,7 @@ async function pass(type, name, list, width, height, axe, shots) {
         if (axe) {
           await page.evaluate(axeSource)
           const res = await page.evaluate(() => axe.run(document, { resultTypes: ['violations', 'incomplete'], runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] }))
-          r.axe = res.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, ex: v.nodes.slice(0, 4).map((n) => ({ t: n.target.join(' ').slice(0, 160), h: n.html.slice(0, 160), s: (n.any[0] || n.all[0] || n.none[0] || {}).message }) ) }))
+          r.axe = res.violations.map((v) => ({ id: v.id, impact: v.impact, n: v.nodes.length, ex: v.nodes.slice(0, 80).map((n) => ({ t: n.target.join(' ').slice(0, 160), h: n.html.slice(0, 160), s: (n.any[0] || n.all[0] || n.none[0] || {}).message }) ) }))
         }
         if (shots) { fs.mkdirSync('audit-out/shots', { recursive: true }); await page.screenshot({ path: 'audit-out/shots/' + name + width + route.replaceAll('/', '_') + '.jpg', type: 'jpeg', quality: 55, fullPage: true }).catch((e) => (r.shot = String(e).slice(0, 100))) }
       } catch (e) { r.error = String(e).slice(0, 300) }
@@ -64,14 +64,14 @@ async function pass(type, name, list, width, height, axe, shots) {
   console.log(name, width, 'done', list.length)
 }
 ;(async () => {
-  const have = key.filter((k) => routes.includes(k))
+  const extra = ['/how-we-can-help/','/how-we-can-help/helping-you-access-va-healthcare/','/how-we-can-help/national-resources/national-temporary-financial-assistance/','/landing-page/','/membership/benefits-of-membership/','/newsroom/post-64-in-the-news/','/newsroom/post-64s-monthly-newsletter/','/how-we-can-help/benefits-from-the-department-of-veterans-affairs/','/who-we-are/our-partnerships/','/project/quaterly-phoenix-street-cleaning/','/memorial-day-2023/','/adopt-a-street-1st-quarter-2024/','/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/7/','/newsroom/ahwatukee-post-64-press-releases-and-blogs/page/5/','/membership/','/newsroom/','/who-we-are/contact-us/','/memorial-wall/','/','/who-we-are/','/who-we-are/our-organization/','/how-we-can-help/post-resources/']
+  const have = extra.filter((k) => routes.includes(k))
   const part = process.env.PART
   if (part === 'desktop') await pass(chromium, 'chromium', routes, 1366, 900, true, false)
   if (part === 'phone') await pass(chromium, 'chromium', routes, 360, 740, true, false)
   if (part === 'shots') {
     await pass(chromium, 'chromium', have, 1366, 900, false, true)
     await pass(chromium, 'chromium', have, 390, 844, false, true)
-    await pass(chromium, 'chromium', have, 768, 1024, false, true)
   }
   if (part === 'webkit') {
     await pass(firefox, 'firefox', have, 1366, 900, false, false)
