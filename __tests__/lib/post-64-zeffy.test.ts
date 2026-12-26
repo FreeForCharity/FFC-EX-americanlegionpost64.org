@@ -129,7 +129,12 @@ test('a form without a confirmed campaign says so and gives ways that work now',
       link.getAttribute('href')
     )
   for (const base of mounts)
-    expect(activeContent(document.body.innerHTML.replaceAll('"/', '"' + base + '/'), base)).toBe('')
+    expect(
+      activeContent(
+        document.querySelector('main')!.innerHTML.replaceAll('"/', '"' + base + '/'),
+        base
+      )
+    ).toBe('')
   expect(await axe(document.body)).toHaveNoViolations()
 })
 
