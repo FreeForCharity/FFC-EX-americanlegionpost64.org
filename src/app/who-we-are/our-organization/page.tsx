@@ -210,7 +210,7 @@ export default function OrganizationPage() {
               linkedin.com/company/american-legion-post-64
             </li>
           </ul>
-          <SocialLinks accounts />
+          <SocialLinks />
         </section>
       </div>
       <PostLink className={styles.back} href="/who-we-are/">

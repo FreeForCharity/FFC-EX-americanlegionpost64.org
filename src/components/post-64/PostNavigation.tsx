@@ -286,17 +286,12 @@ const networks = [
   ['X', 'https://twitter.com/64_america1564', FaXTwitter],
 ] as const
 
-// WordPress parity: the live footer and the Who We Are contact dialog send all four
-// icons to the LinkedIn page. Only "Connect With Us Online" on Our Organization links
-// each network. Correcting the footer is listed for Post approval, not changed here.
-const wordpressFooterHref = 'https://www.linkedin.com/company/99175614/'
-
+// Each icon opens the Post's account on that network, as "Connect With Us Online" on
+// Our Organization does on WordPress. The live footer sends all four to LinkedIn.
 export function SocialLinks({
-  accounts = false,
   order,
   className,
 }: {
-  accounts?: boolean
   order?: readonly (typeof networks)[number][0][]
   className?: string
 }) {
@@ -308,7 +303,7 @@ export function SocialLinks({
           key={name}
           aria-label={`Follow on ${name}`}
           title={`Follow on ${name}`}
-          href={accounts ? url : wordpressFooterHref}
+          href={url}
           target="_blank"
           rel="noopener noreferrer"
         >
