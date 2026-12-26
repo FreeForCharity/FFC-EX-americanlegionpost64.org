@@ -275,7 +275,9 @@ test('it is a modal dialog: named, focused, and closed with Escape', async ({ pa
   for (const control of [...controls, controls[0]]) {
     await page.keyboard.press('Tab')
     await expect(control).toBeFocused()
-    await expect(control).toHaveCSS('outline', 'rgb(0, 40, 104) solid 3px')
+    await expect(control).toHaveCSS('outline-color', 'rgb(0, 40, 104)')
+    await expect(control).toHaveCSS('outline-style', 'solid')
+    await expect(control).toHaveCSS('outline-width', '3px')
     await expect(control).toHaveCSS('box-shadow', 'rgb(255, 255, 255) 0px 0px 0px 6px')
   }
   await page.keyboard.press('Shift+Tab')
