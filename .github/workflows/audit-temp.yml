@@ -7,7 +7,11 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [desktop, phone, shots, webkit, links, live]
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v6
@@ -21,17 +25,24 @@ jobs:
         env:
           NEXT_PUBLIC_GITHUB_REPOSITORY: ${{ github.repository }}
       - name: Audit
+        env:
+          PART: ${{ matrix.part }}
         run: |
           pnpm exec serve out --listen tcp://127.0.0.1:3000 --no-clipboard >/dev/null 2>&1 &
           sleep 3
           mkdir -p audit-out
-          node audit/browser.cjs > audit-out/browser.log 2>&1 || true
-          node audit/external.cjs > audit-out/external.log 2>&1 || true
-          tail -5 audit-out/*.log
+          case "$PART" in
+            links|live) node audit/external.cjs 2>&1 | tee audit-out/$PART.log ;;
+            *) node audit/browser.cjs 2>&1 | tee audit-out/$PART.log ;;
+          esac
       - name: Pack html
-        run: tar czf audit-out/html.tgz --exclude='*.webp' --exclude='*.jpg' --exclude='*.png' --exclude='*.mp4' --exclude='*.jpeg' --exclude='*.pdf' out && find out -type f -printf '%s %P\n' > audit-out/files.txt
+        if: always() && matrix.part == 'links'
+        run: |
+          tar czf audit-out/html.tgz --exclude='*.webp' --exclude='*.jpg' --exclude='*.png' --exclude='*.mp4' --exclude='*.jpeg' --exclude='*.pdf' out
+          find out -type f -printf '%s %P\n' > audit-out/files.txt
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
-          name: audit
+          name: audit-${{ matrix.part }}
           path: audit-out/
           retention-days: 5

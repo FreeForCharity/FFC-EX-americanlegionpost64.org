@@ -65,12 +65,17 @@ async function pass(type, name, list, width, height, axe, shots) {
 }
 ;(async () => {
   const have = key.filter((k) => routes.includes(k))
-  await pass(chromium, 'chromium', routes, 1366, 900, true, false)
-  await pass(chromium, 'chromium', routes, 360, 740, true, false)
-  await pass(chromium, 'chromium', have, 1366, 900, false, true)
-  await pass(chromium, 'chromium', have, 390, 844, false, true)
-  await pass(chromium, 'chromium', have, 768, 1024, false, true)
-  await pass(firefox, 'firefox', have, 1366, 900, false, false)
-  await pass(webkit, 'webkit', have, 1366, 900, false, true)
-  await pass(webkit, 'webkit', have, 390, 844, false, true)
+  const part = process.env.PART
+  if (part === 'desktop') await pass(chromium, 'chromium', routes, 1366, 900, true, false)
+  if (part === 'phone') await pass(chromium, 'chromium', routes, 360, 740, true, false)
+  if (part === 'shots') {
+    await pass(chromium, 'chromium', have, 1366, 900, false, true)
+    await pass(chromium, 'chromium', have, 390, 844, false, true)
+    await pass(chromium, 'chromium', have, 768, 1024, false, true)
+  }
+  if (part === 'webkit') {
+    await pass(firefox, 'firefox', have, 1366, 900, false, false)
+    await pass(webkit, 'webkit', have, 1366, 900, false, true)
+    await pass(webkit, 'webkit', have, 390, 844, false, true)
+  }
 })()

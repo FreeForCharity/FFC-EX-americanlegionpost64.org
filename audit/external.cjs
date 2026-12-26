@@ -12,9 +12,11 @@ const links = new Map()
 const ua = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36'
 const get = async (u, o = {}) => fetch(u, { redirect: 'follow', headers: { 'user-agent': ua, accept: 'text/html,*/*' }, signal: AbortSignal.timeout(25000), ...o })
 ;(async () => {
+  if (process.env.PART === 'links') {
   const res = []; const list = [...links.keys()].filter((u) => !/list-manage|\.ics|admin-ajax/.test(u)); let i = 0
   await Promise.all(Array.from({ length: 8 }, async () => { while (i < list.length) { const u = list[i++]; try { const r = await get(u); await r.body?.cancel(); res.push({ u, s: r.status, to: r.url !== u ? r.url : undefined, on: [...links.get(u)].slice(0, 6), n: links.get(u).size }) } catch (e) { res.push({ u, s: 0, e: String(e.cause || e).slice(0, 120), on: [...links.get(u)].slice(0, 6), n: links.get(u).size }) } } }))
   fs.writeFileSync('audit-out/external.json', JSON.stringify(res)); console.log('links', res.length)
+  return }
   // The live site, read only, one page at a time.
   fs.mkdirSync('audit-out/live', { recursive: true })
   const pages = JSON.parse(fs.readFileSync('src/data/post-64/pages.json', 'utf8')).map((p) => p.path).concat('/who-we-are/', '/who-we-are/our-organization/')
