@@ -4,6 +4,7 @@ import './globals.css'
 import SiteFrame from '@/components/SiteFrame'
 import CookieConsent from './../components/cookie-consent'
 import GoogleTagManager, { GoogleTagManagerNoScript } from './../components/google-tag-manager'
+import { CONSENT_MODE_BOOTSTRAP } from '@/lib/consent-mode'
 import {
   openSans,
   lato,
@@ -83,6 +84,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Must run before any Google tag, so Google may store nothing on a
+            visitor's device until they agree. */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_MODE_BOOTSTRAP }} />
         <GoogleTagManager />
       </head>
       <body

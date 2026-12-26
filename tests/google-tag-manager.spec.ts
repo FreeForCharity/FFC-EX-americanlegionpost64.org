@@ -75,6 +75,31 @@ test.describe('Google Tag Manager Integration', () => {
     await expect.poll(() => page.evaluate(() => Array.isArray(window.dataLayer))).toBe(true)
   })
 
+  test('Google may store nothing until the visitor agrees, or after they decline', async ({
+    page,
+  }) => {
+    // Google reads its consent calls from the queue in order: what each one allows.
+    const consent = () =>
+      page.evaluate(() =>
+        (window.dataLayer as unknown as Array<Record<number, unknown>>)
+          .filter((entry) => entry[0] === 'consent')
+          .map((entry) => {
+            const state = entry[2] as Record<string, string>
+            return [entry[1], state.analytics_storage, state.ad_storage].join(' ')
+          })
+      )
+    await page.goto(home)
+    expect(await consent()).toEqual(['default denied denied'])
+    await page.getByRole('button', { name: 'Decline All' }).click()
+    await expect.poll(consent).toEqual(['default denied denied', 'update denied denied'])
+    await page.reload()
+    await expect.poll(consent).toEqual(['default denied denied', 'update denied denied'])
+    await page.getByRole('contentinfo').getByRole('button', { name: 'Cookie preferences' }).click()
+    await page.getByRole('checkbox', { name: 'Enable analytics cookies' }).check()
+    await page.getByRole('button', { name: 'Save Preferences' }).click()
+    await expect.poll(async () => (await consent()).at(-1)).toBe('update granted denied')
+  })
+
   test('should work with cookie consent system', async ({ page, context }) => {
     // Clear cookies and localStorage
     // Keep the newsletter pop-up's signed-up cookie from playwright.config.ts.
