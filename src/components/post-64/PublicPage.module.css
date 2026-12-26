@@ -1812,12 +1812,33 @@
   :global(.et_pb_blurb_0) {
   background: none !important;
 }
-/* The shadow behind these small red links blurs into the letters. */
+/* The same happens to a heading and two footer lines: white boxes under white text. */
 .page
-  :global(.page-how-we-can-help--post-resources)
+  :is(
+    :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs),
+    :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--3)
+  )
   :global(#main-content)
-  :global(.et_pb_text_17)
-  :is(h2, h3, p, li, a, strong, b),
+  :global(.et_pb_text_76),
+.page
+  :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--3)
+  :global(#main-content)
+  :global(.et_pb_heading_37) {
+  background: none !important;
+}
+.page
+  :global(.page-newsroom--ahwatukee-post-64-press-releases-and-blogs--page--3)
+  :global(#page-container)
+  :global(#main-content)
+  :is(:global(.et_pb_blurb_7), :global(.et_pb_blurb_8), :global(.et_pb_blurb_9))
+  :global(.et-pb-icon) {
+  color: #002868 !important;
+}
+/* These links took the colour of the panel they sit on. */
+.page :global(#page-container) :global(#main-content) :global(.post-zeffy-fallback) a,
+.page :global(#page-container) :global(#main-content) a:global(.post-blog-address) {
+  color: inherit !important;
+}
 .page :global(#main-content) :global(.post-locations) :is(li, a, strong) {
   text-shadow: none !important;
 }
