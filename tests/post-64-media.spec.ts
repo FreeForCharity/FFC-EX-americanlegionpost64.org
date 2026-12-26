@@ -132,7 +132,7 @@ for (const width of [390, 1440]) {
         const frame = page.locator('main iframe.post-video')
         await expect(frame).toHaveAttribute(
           'src',
-          'https://www.youtube.com/embed/' + id + '?feature=oembed'
+          'https://www.youtube-nocookie.com/embed/' + id + '?feature=oembed'
         )
         await expect(frame).toHaveAttribute('loading', 'lazy')
         const title = await frame.getAttribute('title')
