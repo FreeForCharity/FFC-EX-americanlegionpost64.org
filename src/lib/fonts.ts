@@ -12,9 +12,9 @@
 // from @fontsource-variable/<family> covering a weight range - the same single
 // file per family the Google loader served. Lato, Cantata One and Fauna One have
 // no variable build, so they load one `<family>-latin-<weight>-normal.woff2` per
-// weight from @fontsource/<family>. Every file is preloaded, so loading the
-// variable families one file per weight (25 files instead of 9) lowered the
-// Lighthouse performance score.
+// weight from @fontsource/<family>. Only the two families that this site's pages
+// show, Open Sans and Faustina, are preloaded. The others are here for the
+// template's own classes and download only if a page uses one.
 //
 // Export names and CSS variable names are unchanged from the Google version, so
 // src/app/layout.tsx and src/app/globals.css need no edits.
@@ -43,6 +43,7 @@ export const lato = localFont({
     { path: '../fonts/lato/lato-latin-700-normal.woff2', weight: '700', style: 'normal' },
   ],
   display: 'swap',
+  preload: false,
   variable: '--font-lato',
   fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
   adjustFontFallback: 'Arial',
@@ -57,6 +58,7 @@ export const raleway = localFont({
     },
   ],
   display: 'swap',
+  preload: false,
   variable: '--font-raleway',
   fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
   adjustFontFallback: 'Arial',
@@ -85,6 +87,7 @@ export const cantataOne = localFont({
     },
   ],
   display: 'swap',
+  preload: false,
   variable: '--font-cantata-one',
   fallback: ['Georgia', 'Times New Roman', 'serif'],
   adjustFontFallback: 'Times New Roman',
@@ -95,6 +98,7 @@ export const faunaOne = localFont({
     { path: '../fonts/fauna-one/fauna-one-latin-400-normal.woff2', weight: '400', style: 'normal' },
   ],
   display: 'swap',
+  preload: false,
   variable: '--font-fauna-one',
   fallback: ['Georgia', 'Times New Roman', 'serif'],
   adjustFontFallback: 'Times New Roman',
@@ -109,6 +113,7 @@ export const montserrat = localFont({
     },
   ],
   display: 'swap',
+  preload: false,
   variable: '--font-montserrat',
   fallback: ['Helvetica Neue', 'Arial', 'sans-serif'],
   adjustFontFallback: 'Arial',
@@ -119,6 +124,7 @@ export const cinzel = localFont({
     { path: '../fonts/cinzel/cinzel-latin-wght-normal.woff2', weight: '400 900', style: 'normal' },
   ],
   display: 'swap',
+  preload: false,
   variable: '--font-cinzel',
   fallback: ['Georgia', 'Times New Roman', 'serif'],
   adjustFontFallback: 'Times New Roman',

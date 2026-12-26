@@ -28,7 +28,11 @@ export async function generateMetadata({ params }: NewsPostPageProps): Promise<M
   return {
     title: post.title,
     description: post.excerpt,
-    alternates: { canonical: `/news/${post.slug}/` },
+    // Most of these retell a post that this site also carries in full, so search
+    // engines should list the full one.
+    alternates: {
+      canonical: post.sourceUrl ? new URL(post.sourceUrl).pathname : `/news/${post.slug}/`,
+    },
     twitter: {
       card: 'summary_large_image',
       images: previewImages('/' + post.slug + '/').slice(0, 1),
