@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import SiteFrame from '@/components/SiteFrame'
 import CookieConsent from './../components/cookie-consent'
-import GoogleTagManager, { GoogleTagManagerNoScript } from './../components/google-tag-manager'
+import GoogleTagManager from './../components/google-tag-manager'
 import { CONSENT_MODE_BOOTSTRAP } from '@/lib/consent-mode'
 import {
   openSans,
@@ -84,8 +84,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Must run before any Google tag, so Google may store nothing on a
-            visitor's device until they agree. */}
+        {/* Must run before any Google tag: it says what Google may store before
+            the visitor answers the cookie notice. See src/lib/consent-mode.ts. */}
         <script dangerouslySetInnerHTML={{ __html: CONSENT_MODE_BOOTSTRAP }} />
         <GoogleTagManager />
       </head>
@@ -103,7 +103,8 @@ export default function RootLayout({
         ].join(' ')}
         suppressHydrationWarning={true}
       >
-        <GoogleTagManagerNoScript />
+        {/* No GTM <noscript> frame, as in FFC's template: without JavaScript there is
+            no consent default, so it would reach Google whatever the visitor's region. */}
         <a
           href="#main"
           className="fixed top-2 left-2 z-[60] -translate-y-[150%] rounded bg-white px-4 py-2 text-black shadow-lg focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-white"

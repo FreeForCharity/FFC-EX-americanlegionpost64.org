@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
-import { updateGoogleConsent } from '@/lib/consent-mode'
+import { hasGlobalPrivacyControl, updateGoogleConsent } from '@/lib/consent-mode'
 
 // The separately configured GTM bootstrap remains in the site layout.
 // Optional trackers need both consent and a real, configured public identifier.
@@ -128,15 +128,18 @@ export default function CookieConsent() {
 
   // Google sets its cookies on the registrable domain (.example.org), and a cookie
   // is only removed by naming the domain it was set on, so try each parent domain.
-  // Reached with a refusal, not only a withdrawal: a visit before this site asked
-  // first may have left cookies behind.
+  // Reached with a refusal, not only a withdrawal: outside the EEA, UK and Switzerland
+  // Google's cookies are set before the visitor answers.
   const deleteTrackingCookies = useCallback((prefs: CookiePreferences) => {
     const present = document.cookie.split(';').map((cookie) => cookie.split('=')[0].trim())
     const names = [
       ...(prefs.analytics
         ? []
         : ['_ga', '_gid', '_clck', '_clsk', ...present.filter((name) => name.startsWith('_ga_'))]),
-      ...(prefs.marketing ? [] : ['_fbp', 'fr']),
+      // Google's advertising cookies by prefix: the full names depend on the ad and account.
+      ...(prefs.marketing
+        ? []
+        : ['_fbp', 'fr', ...present.filter((name) => /^(_gcl_|_gac_)/.test(name))]),
     ]
     const labels = window.location.hostname.split('.')
     const domains = labels.slice(0, -1).map((_, i) => labels.slice(i).join('.'))
@@ -148,13 +151,15 @@ export default function CookieConsent() {
   }, [])
 
   const applyConsent = useCallback(
-    (prefs: CookiePreferences) => {
+    (choice: CookiePreferences) => {
       // Set a cookie to indicate consent status with Secure flag (only on HTTPS)
-      const cookieValue = JSON.stringify(prefs)
+      const cookieValue = JSON.stringify(choice)
       const secureFlag =
         typeof window !== 'undefined' && window.location.protocol === 'https:' ? '; Secure' : ''
       document.cookie = `cookie-consent=${encodeURIComponent(cookieValue)}; path=/; max-age=31536000; SameSite=Lax${secureFlag}`
 
+      // Global Privacy Control turns marketing off here without changing the saved choice.
+      const prefs = { ...choice, marketing: choice.marketing && !hasGlobalPrivacyControl() }
       deleteTrackingCookies(prefs)
 
       // Before the event below, so a tag that fires on it already sees this choice.
@@ -481,8 +486,10 @@ export default function CookieConsent() {
               <div className="flex-1">
                 <h3 className="text-lg font-bold text-gray-900 mb-2">We Value Your Privacy</h3>
                 <p className="text-sm text-gray-600 mb-3">
-                  We save your cookie preferences in this browser. Accept All allows optional
-                  analytics and marketing. Decline All keeps only necessary and functional cookies.
+                  We use cookies to improve your experience on our site, analyze traffic, and enable
+                  certain features. By clicking &quot;Accept All&quot;, you consent to our use of
+                  cookies for analytics and marketing purposes. You can manage your preferences or
+                  decline non-essential cookies.
                 </p>
                 <div className="flex items-center gap-4 text-xs text-gray-600">
                   <Link href="/privacy-policy" className="text-blue-600 hover:underline">

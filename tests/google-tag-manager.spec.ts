@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 import { testConfig } from './test.config'
 
 const home = (process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/'
@@ -9,7 +9,7 @@ const home = (process.env.NEXT_PUBLIC_BASE_PATH ?? '') + '/'
  * These tests verify that Google Tag Manager is properly integrated:
  * 1. GTM script is loaded in the head section
  * 2. dataLayer is initialized
- * 3. GTM noscript fallback exists in body
+ * 3. GTM noscript fallback is absent, since consent can't reach it
  * 4. GTM ID is configured in the component
  *
  * Note: Test expectations use values from test.config.ts for easy customization
@@ -38,14 +38,11 @@ test.describe('Google Tag Manager Integration', () => {
     expect(scriptContent).toContain('dataLayer')
   })
 
-  test('should have GTM noscript fallback in body', async ({ page }) => {
-    await page.goto(home)
-
-    // Check for noscript iframe element
-    // We verify it exists in the HTML even though it won't render with JavaScript enabled
-    const pageContent = await page.content()
-    expect(pageContent).toContain('googletagmanager.com/ns.html')
-    expect(pageContent).toContain('noscript')
+  // Without JavaScript there is no consent default and no notice to answer, so the
+  // frame would reach Google whatever the visitor's region or choice.
+  test('must not ship the GTM noscript fallback', async ({ request }) => {
+    const html = await (await request.get(home)).text()
+    expect(html).not.toContain('googletagmanager.com/ns.html')
   })
 
   test('should push events to dataLayer', async ({ page }) => {
@@ -75,29 +72,61 @@ test.describe('Google Tag Manager Integration', () => {
     await expect.poll(() => page.evaluate(() => Array.isArray(window.dataLayer))).toBe(true)
   })
 
-  test('Google may store nothing until the visitor agrees, or after they decline', async ({
+  // Google reads its consent calls from the queue in order: what each one allows,
+  // and whether it is only for the EEA, the UK and Switzerland.
+  const consent = (page: Page) =>
+    page.evaluate(() =>
+      (window.dataLayer as unknown as Array<Record<number, unknown>>)
+        .filter((entry) => entry[0] === 'consent')
+        .map((entry) => {
+          const state = entry[2] as Record<string, unknown>
+          return [
+            entry[1],
+            ...(state.region ? ['EU'] : []),
+            state.analytics_storage,
+            state.ad_storage,
+          ].join(' ')
+        })
+    )
+  const defaults = ['default EU denied denied', 'default granted granted']
+
+  test('Google waits for a yes in the EU, starts elsewhere, and stops on Decline All', async ({
     page,
+    context,
   }) => {
-    // Google reads its consent calls from the queue in order: what each one allows.
-    const consent = () =>
-      page.evaluate(() =>
-        (window.dataLayer as unknown as Array<Record<number, unknown>>)
-          .filter((entry) => entry[0] === 'consent')
-          .map((entry) => {
-            const state = entry[2] as Record<string, string>
-            return [entry[1], state.analytics_storage, state.ad_storage].join(' ')
-          })
-      )
     await page.goto(home)
-    expect(await consent()).toEqual(['default denied denied'])
+    expect(await consent(page)).toEqual(defaults)
+    // What Google's tags leave behind before the visitor answers.
+    await page.evaluate(() => {
+      for (const name of ['_ga', '_ga_TEST', '_gcl_au']) document.cookie = name + '=1; path=/'
+    })
     await page.getByRole('button', { name: 'Decline All' }).click()
-    await expect.poll(consent).toEqual(['default denied denied', 'update denied denied'])
+    await expect.poll(() => consent(page)).toEqual([...defaults, 'update denied denied'])
+    const names = (await context.cookies()).map((cookie) => cookie.name)
+    expect(names.filter((name) => /^_(ga|gcl)/.test(name))).toEqual([])
     await page.reload()
-    await expect.poll(consent).toEqual(['default denied denied', 'update denied denied'])
+    await expect.poll(() => consent(page)).toEqual([...defaults, 'update denied denied'])
     await page.getByRole('contentinfo').getByRole('button', { name: 'Cookie preferences' }).click()
     await page.getByRole('checkbox', { name: 'Enable analytics cookies' }).press('Space')
     await page.getByRole('button', { name: 'Save Preferences' }).click()
-    await expect.poll(async () => (await consent()).at(-1)).toBe('update granted denied')
+    await expect.poll(async () => (await consent(page)).at(-1)).toBe('update granted denied')
+  })
+
+  test('Global Privacy Control keeps advertising off, even after Accept All', async ({ page }) => {
+    await page.addInitScript(() =>
+      Object.defineProperty(navigator, 'globalPrivacyControl', { value: true })
+    )
+    await page.goto(home)
+    expect(await consent(page)).toEqual(['default EU denied denied', 'default granted denied'])
+    await page.getByRole('button', { name: 'Accept All' }).click()
+    await expect.poll(async () => (await consent(page)).at(-1)).toBe('update granted denied')
+    const published = await page.evaluate(
+      () =>
+        (window.dataLayer as unknown as Array<Record<string, unknown>>).find(
+          (entry) => entry.event === 'consent_update'
+        )?.marketing_consent
+    )
+    expect(published).toBe('denied')
   })
 
   test('should work with cookie consent system', async ({ page, context }) => {

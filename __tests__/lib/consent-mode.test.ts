@@ -1,41 +1,73 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
+  EU_CONSENT_REGIONS,
   CONSENT_WAIT_FOR_UPDATE_MS,
   CONSENT_MODE_BOOTSTRAP,
   updateGoogleConsent,
   type ConsentPreferences,
 } from '../../src/lib/consent-mode'
 
+describe('EU_CONSENT_REGIONS', () => {
+  it('holds the 32 codes Google’s EU User Consent Policy covers, once each', () => {
+    // 27 EU member states + IS/LI/NO (non-EU EEA) + GB + CH
+    expect(new Set(EU_CONSENT_REGIONS).size).toBe(32)
+    expect(EU_CONSENT_REGIONS).toHaveLength(32)
+    expect(EU_CONSENT_REGIONS).toEqual(expect.arrayContaining(['DE', 'IS', 'LI', 'NO', 'GB', 'CH']))
+    expect(EU_CONSENT_REGIONS).not.toContain('US')
+  })
+})
+
 describe('CONSENT_MODE_BOOTSTRAP', () => {
-  it('denies storage in a SINGLE unscoped default call', () => {
-    const defaultCalls = CONSENT_MODE_BOOTSTRAP.split("gtag('consent', 'default'").length - 1
-    expect(defaultCalls).toBe(1)
-    expect(CONSENT_MODE_BOOTSTRAP).toContain("'analytics_storage': 'denied'")
+  // Runs the real script and returns the consent defaults Google would read.
+  function defaults(globalPrivacyControl?: boolean) {
+    const fakeWindow: { dataLayer?: ArrayLike<unknown>[] } = {}
+    new Function(
+      'window',
+      'navigator',
+      'var dataLayer = window.dataLayer = [];' + CONSENT_MODE_BOOTSTRAP
+    )(fakeWindow, { globalPrivacyControl })
+    return fakeWindow
+      .dataLayer!.filter((call) => call[0] === 'consent' && call[1] === 'default')
+      .map((call) => call[2] as Record<string, unknown>)
+  }
+
+  it('denies the EEA, the UK and Switzerland first, then grants everyone else', () => {
+    const [denied, granted, ...rest] = defaults()
+    expect(rest).toEqual([])
+    expect(denied).toMatchObject({
+      region: EU_CONSENT_REGIONS,
+      analytics_storage: 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted',
+    })
+    expect(granted).not.toHaveProperty('region')
+    expect(granted).toMatchObject({
+      analytics_storage: 'granted',
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'denied',
+    })
   })
 
-  it('grants storage to nobody by default, in any region', () => {
-    // Asserted as an absence: reinstating a permissive default is a
-    // one-line edit that every presence-only assertion would still pass.
-    expect(CONSENT_MODE_BOOTSTRAP).not.toContain("'analytics_storage': 'granted'")
-    expect(CONSENT_MODE_BOOTSTRAP).not.toContain("'ad_storage': 'granted'")
-    expect(CONSENT_MODE_BOOTSTRAP).not.toContain("'region'")
+  it('denies advertising everywhere under Global Privacy Control, and keeps analytics', () => {
+    const [denied, granted] = defaults(true)
+    expect(denied).toMatchObject({ analytics_storage: 'denied', ad_storage: 'denied' })
+    expect(granted).toMatchObject({
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+    })
   })
 
-  it('denies every ad signal, not just analytics', () => {
-    for (const signal of ['ad_storage', 'ad_user_data', 'ad_personalization']) {
-      expect(CONSENT_MODE_BOOTSTRAP).toContain(`'${signal}': 'denied'`)
-    }
-    expect(CONSENT_MODE_BOOTSTRAP).toContain("'functionality_storage': 'granted'")
-    expect(CONSENT_MODE_BOOTSTRAP).toContain("'security_storage': 'granted'")
-  })
-
-  it('holds tags with wait_for_update on the one default call', () => {
+  it('holds tags with wait_for_update on both default calls', () => {
     expect(CONSENT_WAIT_FOR_UPDATE_MS).toBe(500)
-    const occurrences =
-      CONSENT_MODE_BOOTSTRAP.split(`'wait_for_update': ${CONSENT_WAIT_FOR_UPDATE_MS}`).length - 1
-    expect(occurrences).toBe(1)
+    expect(defaults().map((state) => state.wait_for_update)).toEqual([500, 500])
   })
+
   it('enables url_passthrough and ads_data_redaction', () => {
     expect(CONSENT_MODE_BOOTSTRAP).toContain("gtag('set', 'url_passthrough', true)")
     expect(CONSENT_MODE_BOOTSTRAP).toContain("gtag('set', 'ads_data_redaction', true)")
@@ -104,6 +136,38 @@ describe('updateGoogleConsent', () => {
       functionality_storage: 'granted',
       security_storage: 'granted',
     })
+  })
+
+  it('accepting everything grants ad storage but never ad personalization', () => {
+    const gtag = jest.fn()
+    window.gtag = gtag
+    updateGoogleConsent(allGranted)
+    expect(gtag.mock.calls[0][2]).toMatchObject({
+      analytics_storage: 'granted',
+      ad_storage: 'granted',
+      ad_user_data: 'granted',
+      ad_personalization: 'denied',
+      personalization_storage: 'denied',
+    })
+  })
+
+  it('keeps advertising denied under Global Privacy Control, even after Accept All', () => {
+    Object.defineProperty(window.navigator, 'globalPrivacyControl', {
+      value: true,
+      configurable: true,
+    })
+    try {
+      const gtag = jest.fn()
+      window.gtag = gtag
+      updateGoogleConsent(allGranted)
+      expect(gtag.mock.calls[0][2]).toMatchObject({
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+      })
+    } finally {
+      delete (window.navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl
+    }
   })
 
   it('always grants security_storage, even on full decline', () => {
